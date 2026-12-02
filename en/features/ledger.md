@@ -1,7 +1,7 @@
 ---
 title: Smart Ledger & Shared Budgets
 description: Multi-book accounting, transfers, budgets, natural-language & receipt AI recognition, shared ledgers, and WeChat MP capture.
-icon: wallet
+icon: layers
 ---
 
 # Smart Ledger & Shared Budgets

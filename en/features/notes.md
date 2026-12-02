@@ -1,7 +1,7 @@
 ---
 title: Git Knowledge Base & Docs Site
 description: Git-native Markdown books with conflict-safe drafts, GitBook rich blocks, LANGS.md localization, and SSR public docs publishing.
-icon: book-open
+icon: feather
 ---
 
 # Git Knowledge Base & Docs Site

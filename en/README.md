@@ -1,7 +1,7 @@
 ---
 title: Yoji Documentation
 description: Little steps, lasting growth. A lightweight, calm, self-hostable personal growth and daily tracking platform.
-icon: sprout
+icon: book
 tags:
   - Yoji
   - Self-Hosting

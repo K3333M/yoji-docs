@@ -1,7 +1,7 @@
 ---
 title: 私有化部署与运维指南
 description: 使用 Docker Compose 在 3 分钟内完成小有纪私有化部署、网页后台在线配置、HTTPS 反代与数据备份升级。
-icon: server
+icon: database
 ---
 
 # 私有化部署与运维指南

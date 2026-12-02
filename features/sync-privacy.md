@@ -1,7 +1,7 @@
 ---
 title: 离线优先与数据自主
 description: 深入了解小有纪的本地优先存储、云端增量同步、BYOS 端到端加密（WebDAV / S3）与自定义服务器切换。
-icon: shield-check
+icon: shield
 ---
 
 # 离线优先与数据自主

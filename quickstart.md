@@ -1,7 +1,7 @@
 ---
 title: 快速开始
 description: 三分钟上手小有纪：免登录体验、登录方式选择、首页小组件与多端同步配置。
-icon: rocket
+icon: compass
 ---
 
 # 快速开始

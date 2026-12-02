@@ -1,7 +1,7 @@
 ---
 title: Git 知识库与多语言文档站
 description: 基于真实 Git 仓库的 GitBook 风格写作、草稿三方合并、多语言 LANGS.md 与公开文档站发布指南。
-icon: book-open
+icon: feather
 ---
 
 # Git 知识库与多语言文档站

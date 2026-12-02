@@ -1,7 +1,7 @@
 ---
 title: 日常记录与成长
 description: 覆盖习惯、运动（含自由运动）、体重、学习、纪念日、下班倒计时、小组与计分板的使用指南。
-icon: calendar-check
+icon: target
 ---
 
 # 日常记录与成长

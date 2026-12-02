@@ -1,7 +1,7 @@
 ---
 title: 应用架构与模块开发
 description: 了解小有纪的「应用 + 小组件 + 宿主」运行时架构、声明式远程模块热上架与内置模块开发规范。
-icon: puzzle
+icon: terminal
 ---
 
 # 应用架构与模块开发

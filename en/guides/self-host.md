@@ -1,7 +1,7 @@
 ---
 title: Self-Hosting & Operations
 description: Deploy Yoji in 3 minutes with Docker Compose, configure everything live in /admin, add HTTPS, and manage backups & upgrades.
-icon: server
+icon: database
 ---
 
 # Self-Hosting & Operations

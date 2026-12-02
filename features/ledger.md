@@ -1,7 +1,7 @@
 ---
 title: 智能记账与共享分账
 description: 多账本、账户转账、预算周期账、一句话与截图 AI 识别、共享分账与微信公众号记账全攻略。
-icon: wallet
+icon: layers
 ---
 
 # 智能记账与共享分账

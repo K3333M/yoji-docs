@@ -1,7 +1,7 @@
 ---
 title: Quick Start
 description: Get up and running with Yoji in 3 minutes — local-only start, home widgets, sign-in options, and multi-device sync.
-icon: rocket
+icon: compass
 ---
 
 # Quick Start

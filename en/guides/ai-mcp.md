@@ -1,7 +1,7 @@
 ---
 title: AI Assistant & Unified MCP
 description: Connect Claude, Cursor, or Antigravity to Yoji via the unified Remote MCP endpoint (POST /mcp) and 5 official methodology Skills.
-icon: sparkles
+icon: spark
 ---
 
 # AI Assistant & Unified MCP

@@ -1,7 +1,7 @@
 ---
 title: Daily Tracking & Growth
 description: How to use Habit, Workout (including Free Workout), Weight, Study, Anniversary, Off-Work Countdown, Group, and Tally.
-icon: calendar-check
+icon: target
 ---
 
 # Daily Tracking & Growth

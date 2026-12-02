@@ -1,7 +1,7 @@
 ---
 title: 小有纪（Yoji）官方文档
 description: 每天一点，小有所成。轻量、克制、可私有化部署的个人成长与生活记录平台。
-icon: sprout
+icon: book
 tags:
   - Yoji
   - 个人成长

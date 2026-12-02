@@ -1,7 +1,7 @@
 ---
 title: Architecture & Module Development
 description: Understand Yoji's Module + Widget + Host runtime, hot-deployed declarative remote modules, and built-in module conventions.
-icon: puzzle
+icon: terminal
 ---
 
 # Architecture & Module Development

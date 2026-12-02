@@ -1,7 +1,7 @@
 ---
 title: AI 助手与统一 MCP 接入
 description: 通过小有纪统一 Remote MCP（POST /mcp）与 5 套方法论 AI Skill，让 Claude、Cursor、Antigravity 等助手协同记账、写笔记与做周月复盘。
-icon: sparkles
+icon: spark
 ---
 
 # AI 助手与统一 MCP 接入

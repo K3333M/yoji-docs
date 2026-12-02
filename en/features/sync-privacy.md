@@ -1,7 +1,7 @@
 ---
 title: Offline-First & Data Sovereignty
 description: How Yoji handles local sharded storage, clock-independent sync queues, BYOS end-to-end encryption (WebDAV / S3), and custom servers.
-icon: shield-check
+icon: shield
 ---
 
 # Offline-First & Data Sovereignty
