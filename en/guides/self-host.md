@@ -111,11 +111,12 @@ Make sure `TRUSTED_PROXIES` in `.env` covers your reverse proxy subnet so rate l
 All sensitive credentials saved in `/admin/` are encrypted at rest with AES-256-GCM derived from `JWT_SECRET`:
 
 - **Site & Self-Hosting**: Set the **Source Repo URL** and **Documentation URL** displayed in the Landing navbar, toggle Web Push (auto-generates persistent VAPID keys), control the unauthenticated BYOS relay, allow private-LAN upstreams (for home NAS WebDAV / MinIO / Gitea), and manage CORS origins.
-- **Login Integrations**:
-  - **OAuth2 / OIDC**: Enable GitHub, Linux.do (with trust-level and silenced-user gates), Gitee, QQ, Google, or any custom OIDC provider with `.well-known/openid-configuration` discovery.
+- **Third-Party Integrations (`/admin/#/integrations`)**:
+  - **Unified GitHub Integration**: Use the one-click **Create GitHub App** manifest flow to automatically register both Notes repository connection callbacks and sign-in callbacks; toggle **"Reuse GitHub App credentials for sign-in"** so you don't need to maintain a separate OAuth App.
+  - **OAuth2 & Multiple Custom OIDC**: Enable Linux.do (with trust-level and silenced-user gates), Gitee, QQ, Google, and add **any number of custom OIDC providers** (`oidc-<slug>`, such as Authentik, Keycloak, Authing, Casdoor, or corporate SSO) with `.well-known/openid-configuration` auto-discovery.
   - **WeChat Integration**: Configure Mini Program and Official Account credentials with one-click connectivity tests.
 - **AI Receipt & Text Recognition**: Enter any OpenAI-compatible endpoint under **Apps → Ledger → Recognition**, or run `docker compose --profile ai up -d` with a local GGUF model in `./models/` and point to `http://ocr:8000` + `http://llm:8080`.
-- **Git Notes Platforms**: GitLab, Gitea, Forgejo, Gitee, and generic HTTPS Git work without server config; GitHub App setup offers a guided one-click manifest flow under **Apps → Notes → Git Platforms**.
+- **Other Git Notes Platforms**: GitLab, self-hosted Gitea / Forgejo, Gitee, and generic HTTPS Git require zero server configuration — users connect directly from **Notes → Accounts & Repos**.
 
 ## 4. Backup, Restore & Upgrades
 

@@ -67,6 +67,13 @@ Designed for deliberate practice and lasting retention:
   </tbody>
 </table>
 
+## 7. Growth View & 20 Milestone Badges
+
+The **Growth** page brings your daily records together into calm, non-judgmental milestones:
+
+- **20 Milestone Badges**: Unlock badges naturally across four tracks — **Total Check-Ins (1 to 1,000)**, **Best Streak (3 to 100 days)**, **Active Days (7 to 365 days)**, and **Modules Explored (2 to 7 apps)** — offering both early encouragement and year-long companionship.
+- **Zero Streak-Shaming**: Yoji preserves your best records and milestones without punishing rest days.
+
 {% content-ref url="ledger.md" %}
 [Smart Ledger & Shared Budgets](ledger.md)
 {% endcontent-ref %}

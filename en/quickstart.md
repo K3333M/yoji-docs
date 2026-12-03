@@ -56,7 +56,7 @@ Yoji never floods your home screen with unrequested widgets. Click **Edit Home**
 
 When ready for cross-device sync or AI access, open **Settings → Account & Security**:
 
-- Sign in with **Username & Password**, **OAuth / OIDC** (GitHub, Linux.do, Gitee, QQ, Google, or custom OIDC depending on instance settings), **WeChat QR**, or **Device Code**.
+- Sign in with **Username & Password**, **OAuth / OIDC** (GitHub, Linux.do, Gitee, QQ, Google, or any number of custom OIDC providers depending on instance settings), **WeChat QR**, or **Device Code**.
 - Bind multiple sign-in methods to the same account, or point the client at your own self-hosted Yoji server.
 {% endstep %}
 {% endstepper %}

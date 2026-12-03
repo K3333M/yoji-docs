@@ -112,11 +112,12 @@ server {
 登录 `/admin/` 后，以下能力均可直接在线配置并热生效（所有敏感密钥均基于 `JWT_SECRET` 派生的 AES-256-GCM 加密落库）：
 
 - **站点与自建配置**：配置 Landing 页导航中的 **开源仓库地址** 与 **系统文档地址**、一键开启浏览器 Web Push（自动生成持久化 VAPID 密钥）、开关未登录 BYOS 同步中继、开启局域网内网上游（连接 NAS WebDAV / MinIO / 自建 Gitea）与配置 CORS 白名单。
-- **登录集成（统一管理）**：
-  - **第三方登录（OAuth2 / OIDC）**：按需启用 GitHub、Linux.do（支持信任等级门禁与沉默账号拦截）、Gitee、QQ 互联、Google 或任意自定义 OIDC（支持 `.well-known/openid-configuration` 自动发现）。
+- **第三方集成（`/admin/#/integrations` 统一管理）**：
+  - **GitHub 一体化集成**：支持在后台点击「一键创建 GitHub App」，Manifest 自动同时注册笔记仓库连接回调与第三方登录回调；配置完成后可一键开启「复用此 GitHub App 凭据用于登录」，无需再单独创建 OAuth App。
+  - **OAuth2 与多自定义 OIDC**：按需启用 Linux.do（支持信任等级门禁与沉默账号拦截）、Gitee、QQ 互联、Google，并支持添加 **任意多个自定义 OIDC 提供商**（如 Authing、Keycloak、Authentik、Casdoor、企业 SSO，独立标识 `oidc-<slug>`，支持 `.well-known/openid-configuration` 自动发现）。
   - **微信集成**：在线填写微信小程序 / 公众号的 AppID、AppSecret、消息推送 Token 与每日提醒模板，支持一键测试连通性。
 - **AI 记账识别**：在「应用 → 记账 → 记账识别」中填写任意 OpenAI 兼容接口（OpenAI / DeepSeek / 通义 / Ollama / vLLM 等）；如需本地离线识别，将 GGUF 模型放入 `./models/` 并执行 `docker compose --profile ai up -d`，随后在后台填入 `http://ocr:8000` 与 `http://llm:8080` 即可。
-- **Git 笔记平台**：GitLab / Gitea / Forgejo / Gitee / 通用 HTTPS Git 无需后台配置，用户可直接在网页端连接；GitHub App 支持在「应用 → 笔记 → Git 平台」一键引导创建。
+- **其他 Git 笔记平台**：GitLab、自建 Gitea / Forgejo、Gitee 与通用 HTTPS Git 均无需后台配置，用户在网页端「笔记 → 账号与仓库」直接连接即可。
 
 ## 4. 备份、恢复与版本升级
 

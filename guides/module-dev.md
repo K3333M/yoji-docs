@@ -13,9 +13,25 @@ icon: terminal
 为了确保长期迭代不腐化，以下四条边界由 `scripts/check-boundaries.mjs` 在 CI 中自动强制检查：
 
 1. **宿主不感知具体应用**：宿主代码里不允许出现 `moduleId === 'ledger'` 之类的硬编码分支，特殊行为一律通过模块 `manifest` 声明。
-2. **数据只经 `ModuleContext` 流动**：模块之间禁止互相 `import`，只能通过 `@/runtime/sdk`、`@/runtime/sdk-ui` 与公开白名单组件访问宿主；跨模块数据共享仅通过公开读数指标（如 `ctx.metrics('weight')`）。
+2. **数据只经 `ModuleContext` 流动**：模块之间禁止互相 `import`，只能通过 `@/engine/runtime/sdk`、`@/engine/runtime/sdk-ui` 与 `@/ui/*` 纯设计原语访问宿主；跨模块数据共享仅通过公开读数指标（如 `ctx.metrics('weight')`）。
 3. **首页不自动注入新应用数据**：首页布局与「今日小事」追踪均由用户主动选择。
 4. **移除展示 ≠ 删除数据**：从首页移出小组件或取消追踪，永不触碰模块业务数据。
+
+### 前端 8 层语义目录
+
+`src/` 严格划分为 8 个职责清晰的顶层目录，由 `scripts/check-boundaries.mjs` 自动拦截跨层反向依赖：
+
+```text
+src/
+├── ui/         # 纯展示设计原语与样式令牌（不依赖业务、Store 或平台）
+├── host/       # 宿主外壳、宽屏布局与通用业务容器
+├── engine/     # 核心运行时 SDK、领域逻辑、状态存储与同步引擎
+├── platform/   # 跨端适配层（H5 / 微信小程序网络、存储、通知、视口）
+├── modules/    # 完全隔离的功能模块（习惯、记账、运动、笔记等）
+├── pages/      # 主包 Tab 页面
+├── subpages/   # 独立分包二级页面
+└── static/     # 静态资源
+```
 
 ## 2. 无需发版：声明式远程模块（JSON 热上架）
 

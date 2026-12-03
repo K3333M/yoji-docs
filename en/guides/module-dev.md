@@ -13,9 +13,25 @@ Under the hood, Yoji is a **modular tracking runtime**: the host provides items,
 Enforced automatically in CI by `scripts/check-boundaries.mjs`:
 
 1. **The host never knows concrete module IDs**: No `moduleId === 'ledger'` conditionals in host code; capabilities are declared in each module's `manifest`.
-2. **Data flows strictly through `ModuleContext`**: Modules never import each other and access the host only via `@/runtime/sdk`, `@/runtime/sdk-ui`, and whitelisted UI primitives; cross-module sharing uses named public metrics (`ctx.metrics('weight')`).
+2. **Data flows strictly through `ModuleContext`**: Modules never import each other and access the host only via `@/engine/runtime/sdk`, `@/engine/runtime/sdk-ui`, and pure UI primitives in `@/ui/*`; cross-module sharing uses named public metrics (`ctx.metrics('weight')`).
 3. **Home stays clean by default**: New modules never inject cards into a user's home screen automatically.
 4. **Unpinning is never deletion**: Removing a widget or unpinning an item only changes layout metadata.
+
+### Eight-Layer Frontend Structure
+
+`src/` is organized into 8 clean top-level semantic layers enforced automatically by `scripts/check-boundaries.mjs`:
+
+```text
+src/
+├── ui/         # Pure visual design primitives & style tokens (zero store/business imports)
+├── host/       # Responsive app shell, layout primitives & shared host containers
+├── engine/     # Core runtime SDK, domain logic, state stores & sync engine
+├── platform/   # Cross-platform adapters (Web H5 & WeChat Mini Program)
+├── modules/    # Isolated feature modules (Habit, Ledger, Workout, Notes, etc.)
+├── pages/      # Main-bundle tab pages
+├── subpages/   # Subpackage secondary pages
+└── static/     # Static assets
+```
 
 ## 2. Declarative Remote Modules (No Client Release Needed)
 
