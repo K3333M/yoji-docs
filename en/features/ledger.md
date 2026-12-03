@@ -20,11 +20,14 @@ Type a phrase like `"Lunch ramen 28"` or `"Taxi to station 46.5 reimburse"`:
 - A fast local rule parser extracts amount, direction, date, and category immediately;
 - Multi-item or complex notes can invoke the instance's configured AI model to produce structured drafts for one-tap confirmation.
 {% endtab %}
-{% tab title="Receipt Screenshot (OCR + LLM)" %}
-Upload payment screenshots or receipts to run **OCR + LLM extraction**, automatically pulling merchant names, amounts, timestamps, and suggested categories.
+{% tab title="Receipt Screenshot AI Recognition" %}
+Upload payment screenshots or receipts to automatically extract merchants, amounts, timestamps, and suggested categories. Admins can switch between two recognition modes in `/admin`:
+
+- **Direct Multimodal LLM (`llm_vision`)**: Send receipt images directly to vision-capable models (GPT-4o, Gemini, Qwen-VL, Ollama vision models) **with no separate OCR service required**.
+- **OCR + LLM (`ocr_llm`)**: Extract text via OCR first, then pass lines to a text-only cloud or local model for structured extraction.
 
 {% hint style="tip" %}
-Self-hosters can plug in any OpenAI-compatible API in `/admin`, or run the built-in offline `ai` Docker Compose profile (PaddleOCR + local GGUF model) so receipt images never leave your private network.
+Self-hosters can plug in any OpenAI-compatible vision or text API in `/admin`, or run the built-in offline `ai` Docker Compose profile (PaddleOCR + local GGUF model) so receipt images never leave your private network.
 {% endhint %}
 {% endtab %}
 {% tab title="WeChat Official Account & AI MCP" %}
