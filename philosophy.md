@@ -53,7 +53,3 @@ icon: flag
 - **重视隐私与长期归档的折腾党 / NAS 玩家**：希望数据落在自己的服务器、网盘或 Git 仓库里，五年后依然能完整读出来、随时迁移。
 - **AI 时代的高效记录者**：希望在 Claude、Cursor、Antigravity 里说一句话就能记账、打卡、写书、翻译，并在周末自动生成一份基于真实数据的个人复盘。
 - **有定制需求的开发者**：既可以通过声明式 JSON 零代码热上架新记录应用，也可以在清晰边界下用 TypeScript + Go 扩展专属模块。
-
-{% content-ref url="features/daily-apps.md" %}
-[日常记录与成长](features/daily-apps.md)
-{% endcontent-ref %}

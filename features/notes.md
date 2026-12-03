@@ -55,7 +55,3 @@ icon: feather
 - 支持分享 **整本书** 或 **单页**，可选「持续跟随最新提交（`latest`）」或「锁定当前提交快照」。
 - 支持设置访问密码、过期时间、限定公开的语言范围，并在书架查看公开访问量与独立访客趋势。
 - 公开页由后端直接服务端渲染（SSR），首屏极速响应，并内置全文搜索、目录导航、上一页/下一页卡片与 OpenGraph 元数据。
-
-{% content-ref url="../guides/ai-mcp.md" %}
-[AI 助手与统一 MCP](../guides/ai-mcp.md)
-{% endcontent-ref %}

@@ -169,7 +169,3 @@ unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
 {% hint style="info" %}
 **安全边界**：所有写入工具均遵循「最小权限」与「可追溯」原则。例如 `notes_*` 默认只写草稿，只有当你明确要求提交到 Git 或发布链接时，AI 才会调用 `notes_commit_drafts` / `notes_publish_share`。你也可以随时在 MCP 面板一键吊销任意令牌。
 {% endhint %}
-
-{% content-ref url="../quickstart.md" %}
-[三分钟快速上手](../quickstart.md)
-{% endcontent-ref %}
