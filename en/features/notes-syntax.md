@@ -638,7 +638,7 @@ flowchart LR
 - **Interactive features**: Hover/tap tooltips with units, clickable legend filtering, responsive resizing, and lazy rendering inside hidden tabs/details.
 - **Two syntaxes**:
   1. **Declarative ```` ```chart ```` block**: Clean YAML supporting `type: line | area | bar | pie | donut | radar | scatter | heatmap`. Insert via `/chart` with 6 built-in templates.
-  2. **Table-backed chart `<table data-view="chart" data-type="bar|line|area|donut|radar">`**: Turns any data table into an interactive chart with a one-click **Data table / Chart** toggle and clean table fallback in print/no-JS.
+  2. **Table-backed chart `<table data-view="chart" data-type="bar|line|area|donut|radar">`**: Turns any data table into an interactive chart with a clean top **Chart / Data view** tab switcher and table fallback in print/no-JS.
 
 ### 11.1 All 6 Interactive Chart Types
 
@@ -741,7 +741,7 @@ series:
 
 ### 11.2 Table-Backed Interactive Chart (`<table data-view="chart">`)
 
-Click **Data table** in the top-right corner anytime to inspect the raw table; in the editor you can switch a single table block between **Cards**, **Metrics**, and **Chart**:
+Switch between **Chart** and **Data view** tabs at the top anytime to inspect the raw table; in the editor you can switch a single table block between **Cards**, **Metrics**, and **Chart**:
 
 <table data-view="chart" data-type="bar" data-title="Weekly Workout Minutes vs Goal" data-unit="min"><thead><tr><th>Day</th><th>Goal</th><th>Actual</th></tr></thead><tbody><tr><td>Mon</td><td>45</td><td>50</td></tr><tr><td>Tue</td><td>30</td><td>35</td></tr><tr><td>Wed</td><td>45</td><td>40</td></tr><tr><td>Thu</td><td>30</td><td>45</td></tr><tr><td>Fri</td><td>45</td><td>60</td></tr><tr><td>Weekend</td><td>60</td><td>75</td></tr></tbody></table>
 

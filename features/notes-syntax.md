@@ -679,7 +679,7 @@ flowchart LR
 - **交互能力**：鼠标悬浮 / 手机点按查看精确数值 Tooltip、点击图例开关数据系列、窗口缩放自适应、隐藏标签页内懒渲染。
 - **两种写法**：
   1. **声明式代码块 ```` ```chart ````**：用简洁 YAML 描述 `type`（`line` / `area` / `bar` / `pie` / `donut` / `radar` / `scatter` / `heatmap`）、`title`、`unit`、`stack`、`x` 与 `series` / `data`。编辑器输入 `/交互图表` 或 `/chart` 插入，内置 6 套一键模板。
-  2. **表格直出图表 `<table data-view="chart" data-type="bar|line|area|donut|radar">`**: 复用标准数据表，右上角自动提供「查看数据表 / 返回图表」切换按钮，无脚本或打印自动降级为完整表格。
+  2. **表格直出图表 `<table data-view="chart" data-type="bar|line|area|donut|radar">`**: 复用标准数据表，顶部自带「图表 / 数据视图」标签切换，无脚本或打印自动降级为完整表格。
 
 ### 11.1 全部 6 类交互式图表（点击标签切换体验）
 
@@ -782,7 +782,7 @@ series:
 
 ### 11.2 表格直出交互图表（`<table data-view="chart">`）
 
-点击右上角「查看数据表」可随时切回原始表格核对明细；编辑器里可在 **卡片 / 指标 / 图表** 三种视图间一键互转：
+通过顶部「图表 / 数据视图」标签可随时切回原始表格核对明细；编辑器里可在 **卡片 / 指标 / 图表** 三种视图间一键互转：
 
 <table data-view="chart" data-type="bar" data-title="周运动时长与目标对比" data-unit="分钟"><thead><tr><th>星期</th><th>目标</th><th>实际</th></tr></thead><tbody><tr><td>周一</td><td>45</td><td>50</td></tr><tr><td>周二</td><td>30</td><td>35</td></tr><tr><td>周三</td><td>45</td><td>40</td></tr><tr><td>周四</td><td>30</td><td>45</td></tr><tr><td>周五</td><td>45</td><td>60</td></tr><tr><td>周末</td><td>60</td><td>75</td></tr></tbody></table>
 
