@@ -56,6 +56,6 @@ Click **Share** on any book to publish a public site:
 - Optionally add a password, expiration date, or allowed language subset, and view traffic and unique visitor trends right from your bookshelf.
 - Public pages are server-side rendered (SSR) with built-in full-text search, sidebar TOC, automatic previous/next navigation cards, and OpenGraph tags.
 
-{% content-ref url="sync-privacy.md" %}
-[Offline-First & Data Sovereignty](sync-privacy.md)
+{% content-ref url="../guides/ai-mcp.md" %}
+[AI Assistant & Unified MCP](../guides/ai-mcp.md)
 {% endcontent-ref %}

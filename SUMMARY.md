@@ -1,17 +1,23 @@
 # 目录
 
-* [小有纪（Yoji）总览](README.md)
-* [快速开始](quickstart.md)
+## 认识小有纪
 
-## 核心应用
+* [小有纪是什么](README.md)
+* [设计理念与优势](philosophy.md)
+
+## 能做什么
 
 * [日常记录与成长](features/daily-apps.md)
-* [智能记账与共享分账](features/ledger.md)
-* [Git 知识库与多语言文档站](features/notes.md)
-* [离线优先与数据自主](features/sync-privacy.md)
+* [智能记账与分账](features/ledger.md)
+* [Git 知识库与文档站](features/notes.md)
+* [AI 助手与统一 MCP](guides/ai-mcp.md)
 
-## AI、自建与扩展
+## 怎么用
 
-* [AI 助手与统一 MCP 接入](guides/ai-mcp.md)
-* [私有化部署与运维指南](guides/self-host.md)
+* [三分钟快速上手](quickstart.md)
+* [数据同步与隐私自主](features/sync-privacy.md)
+
+## 自建与扩展
+
+* [私有化部署与运维](guides/self-host.md)
 * [应用架构与模块开发](guides/module-dev.md)

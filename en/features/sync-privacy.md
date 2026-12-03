@@ -41,6 +41,6 @@ Store your BYOS encryption passphrase safely. Because encryption is strictly zer
 - **Point to Any Instance**: Switch the client to your own `https://your-yoji-domain` anytime from sign-in or settings.
 - **Clean Exports**: Export ledgers as CSV/JSON, download full local backups, and clone your Notes directly via Git.
 
-{% content-ref url="../guides/ai-mcp.md" %}
-[AI Assistant & Unified MCP](../guides/ai-mcp.md)
+{% content-ref url="../guides/self-host.md" %}
+[Self-Hosting & Operations](../guides/self-host.md)
 {% endcontent-ref %}

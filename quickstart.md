@@ -67,6 +67,6 @@ icon: compass
 - **移除 ≠ 删除**：在首页移出小组件或取消「今日小事」追踪，均只调整展示布局；真正的条目与历史记录删除只在对应应用内部确认后执行。
 - **键盘与桌面效率**：在桌面网页版中，笔记编辑器与常用表单支持快捷保存与无刷新切换。
 
-{% content-ref url="features/daily-apps.md" %}
-[日常记录与成长](features/daily-apps.md)
+{% content-ref url="features/sync-privacy.md" %}
+[数据同步与隐私自主](features/sync-privacy.md)
 {% endcontent-ref %}

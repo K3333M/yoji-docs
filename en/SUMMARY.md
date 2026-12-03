@@ -1,17 +1,23 @@
 # Table of Contents
 
-* [Yoji Overview](README.md)
-* [Quick Start](quickstart.md)
+## Meet Yoji
 
-## Core Apps
+* [What is Yoji](README.md)
+* [Design Philosophy & Advantages](philosophy.md)
+
+## Capabilities
 
 * [Daily Tracking & Growth](features/daily-apps.md)
 * [Smart Ledger & Shared Budgets](features/ledger.md)
 * [Git Knowledge Base & Docs Site](features/notes.md)
-* [Offline-First & Data Sovereignty](features/sync-privacy.md)
-
-## AI, Self-Hosting & Extending
-
 * [AI Assistant & Unified MCP](guides/ai-mcp.md)
+
+## Getting Started
+
+* [3-Minute Quick Start](quickstart.md)
+* [Sync & Data Sovereignty](features/sync-privacy.md)
+
+## Self-Hosting & Extending
+
 * [Self-Hosting & Operations](guides/self-host.md)
 * [Architecture & Module Development](guides/module-dev.md)

@@ -41,6 +41,6 @@ icon: shield
 - **切换自定义服务器**：如果你使用官方网页版或已部署了多台私有实例，可在登录页或设置中随时指向你自己的 `https://your-yoji-domain`。
 - **透明导出与迁移**：记账支持 CSV / JSON 导出，日常记录支持完整备份包导出与恢复，笔记本身即标准 Git 仓库，随时可完整迁移。
 
-{% content-ref url="../guides/ai-mcp.md" %}
-[AI 助手与统一 MCP 接入](../guides/ai-mcp.md)
+{% content-ref url="../guides/self-host.md" %}
+[私有化部署与运维](../guides/self-host.md)
 {% endcontent-ref %}

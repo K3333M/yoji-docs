@@ -67,10 +67,11 @@ Designed for deliberate practice and lasting retention:
   </tbody>
 </table>
 
-## 7. Growth View & 20 Milestone Badges
+## 7. Growth Tree & 20 Milestone Badges
 
 The **Growth** page brings your daily records together into calm, non-judgmental milestones:
 
+- **Interactive Growth Tree & 8-Stage Roadmap**: Evolve from Seed to Sprout, Leaf, Pot, Tree, Bloom, Fruit, and Mini Forest, each with its own ambient nature effects (morning motes, drifting leaves, peach petals, fireflies). Tap the tree for an elastic rustle & sparkle burst, or click any roadmap node to preview any stage live.
 - **20 Milestone Badges**: Unlock badges naturally across four tracks — **Total Check-Ins (1 to 1,000)**, **Best Streak (3 to 100 days)**, **Active Days (7 to 365 days)**, and **Modules Explored (2 to 7 apps)** — offering both early encouragement and year-long companionship.
 - **Zero Streak-Shaming**: Yoji preserves your best records and milestones without punishing rest days.
 

@@ -66,6 +66,6 @@ When ready for cross-device sync or AI access, open **Settings → Account & Sec
 - **Themes & Dark Mode**: Switch between light, dark, and system themes — your preference syncs across devices.
 - **Remove ≠ Delete**: Removing a widget or unpinning an item from Home only changes layout; deleting records always happens explicitly inside the module.
 
-{% content-ref url="features/daily-apps.md" %}
-[Daily Tracking & Growth](features/daily-apps.md)
+{% content-ref url="features/sync-privacy.md" %}
+[Sync & Data Sovereignty](features/sync-privacy.md)
 {% endcontent-ref %}

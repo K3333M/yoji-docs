@@ -127,6 +127,6 @@ Every tool carries a module prefix, and tokens only see and invoke tools belongi
 **Safety First**: Write tools follow least-privilege scoping. Notes writes default to reviewable drafts and never touch your Git history until you explicitly ask to commit. You can revoke any token instantly in the MCP Access panel.
 {% endhint %}
 
-{% content-ref url="self-host.md" %}
-[Self-Hosting & Operations](self-host.md)
+{% content-ref url="../quickstart.md" %}
+[3-Minute Quick Start](../quickstart.md)
 {% endcontent-ref %}

@@ -127,6 +127,6 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
 **安全边界**：所有写入工具均遵循「最小权限」与「可追溯」原则。例如 `notes_*` 默认只写草稿，只有当你明确要求提交到 Git 或发布链接时，AI 才会调用 `notes_commit_drafts` / `notes_publish_share`。你也可以随时在 MCP 面板一键吊销任意令牌。
 {% endhint %}
 
-{% content-ref url="self-host.md" %}
-[私有化部署与运维指南](self-host.md)
+{% content-ref url="../quickstart.md" %}
+[三分钟快速上手](../quickstart.md)
 {% endcontent-ref %}
