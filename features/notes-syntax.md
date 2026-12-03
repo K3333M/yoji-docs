@@ -673,6 +673,148 @@ flowchart LR
 
 ---
 
+## 11. 交互式数据图表（ECharts）
+
+- **用途**：周月复盘趋势、财务收支对比、消费占比、多维能力自评与打卡热力图。采用与 KaTeX / Mermaid 相同的**按需加载**机制，只在包含图表的页面加载 ECharts，自动跟随深浅色与 8 套主题调色板重绘。
+- **交互能力**：鼠标悬浮 / 手机点按查看精确数值 Tooltip、点击图例开关数据系列、窗口缩放自适应、隐藏标签页内懒渲染。
+- **两种写法**：
+  1. **声明式代码块 ```` ```chart ````**：用简洁 YAML 描述 `type`（`line` / `area` / `bar` / `pie` / `donut` / `radar` / `scatter` / `heatmap`）、`title`、`unit`、`stack`、`x` 与 `series` / `data`。编辑器输入 `/交互图表` 或 `/chart` 插入，内置 6 套一键模板。
+  2. **表格直出图表 `<table data-view="chart" data-type="bar|line|area|donut|radar">`**: 复用标准数据表，右上角自动提供「查看数据表 / 返回图表」切换按钮，无脚本或打印自动降级为完整表格。
+
+### 11.1 全部 6 类交互式图表（点击标签切换体验）
+
+{% tabs %}
+{% tab title="折线 / 面积" %}
+```chart
+type: area
+title: 近 6 个月支出与储蓄趋势
+unit: 元
+x: [7月, 8月, 9月, 10月, 11月, 12月]
+series:
+  - name: 支出
+    data: [4800, 4520, 4690, 4310, 4450, 4280]
+  - name: 储蓄
+    data: [3200, 3480, 3310, 3690, 3550, 3720]
+```
+{% endtab %}
+{% tab title="柱状对比" %}
+```chart
+type: bar
+title: 分类支出月度对比
+unit: 元
+x: [餐饮, 交通, 居家, 学习, 娱乐]
+series:
+  - name: 上月
+    data: [1580, 420, 1200, 680, 560]
+  - name: 本月
+    data: [1420, 380, 1180, 790, 510]
+```
+{% endtab %}
+{% tab title="环形占比" %}
+```chart
+type: donut
+title: 本月时间分配
+unit: 小时
+data:
+  - { name: 深度工作, value: 92 }
+  - { name: 学习阅读, value: 34 }
+  - { name: 运动健康, value: 22 }
+  - { name: 休闲陪伴, value: 48 }
+```
+{% endtab %}
+{% tab title="多维雷达" %}
+```chart
+type: radar
+title: 月度复盘五维自评
+indicators:
+  - { name: 健康, max: 10 }
+  - { name: 财务, max: 10 }
+  - { name: 学习, max: 10 }
+  - { name: 产出, max: 10 }
+  - { name: 状态, max: 10 }
+series:
+  - name: 上月
+    data: [7.0, 7.5, 6.5, 8.0, 7.2]
+  - name: 本月
+    data: [8.6, 8.2, 8.8, 9.0, 8.5]
+```
+{% endtab %}
+{% tab title="打卡热力图" %}
+```chart
+type: heatmap
+title: 第四季度运动与写作打卡热力图
+unit: 次
+range: ["2026-10-01", "2026-12-31"]
+data:
+  - ["2026-10-02", 2]
+  - ["2026-10-05", 4]
+  - ["2026-10-09", 3]
+  - ["2026-10-12", 5]
+  - ["2026-10-16", 3]
+  - ["2026-10-20", 4]
+  - ["2026-10-24", 2]
+  - ["2026-10-29", 5]
+  - ["2026-11-02", 4]
+  - ["2026-11-06", 3]
+  - ["2026-11-11", 5]
+  - ["2026-11-15", 4]
+  - ["2026-11-19", 3]
+  - ["2026-11-24", 5]
+  - ["2026-11-28", 4]
+  - ["2026-12-01", 5]
+  - ["2026-12-03", 4]
+```
+{% endtab %}
+{% tab title="散点分布" %}
+```chart
+type: scatter
+title: 投入时长与产出质量分布
+xName: 投入(h)
+yName: 产出分
+series:
+  - name: 技术专题
+    data: [[2, 72, 12], [4.5, 86, 22], [6, 92, 30], [7.5, 95, 34]]
+  - name: 复盘笔记
+    data: [[1.5, 78, 14], [3, 84, 18], [5, 89, 24]]
+```
+{% endtab %}
+{% endtabs %}
+
+### 11.2 表格直出交互图表（`<table data-view="chart">`）
+
+点击右上角「查看数据表」可随时切回原始表格核对明细；编辑器里可在 **卡片 / 指标 / 图表** 三种视图间一键互转：
+
+<table data-view="chart" data-type="bar" data-title="周运动时长与目标对比" data-unit="分钟"><thead><tr><th>星期</th><th>目标</th><th>实际</th></tr></thead><tbody><tr><td>周一</td><td>45</td><td>50</td></tr><tr><td>周二</td><td>30</td><td>35</td></tr><tr><td>周三</td><td>45</td><td>40</td></tr><tr><td>周四</td><td>30</td><td>45</td></tr><tr><td>周五</td><td>45</td><td>60</td></tr><tr><td>周末</td><td>60</td><td>75</td></tr></tbody></table>
+
+<details>
+<summary>查看交互式图表源码</summary>
+
+~~~~markdown
+```chart
+type: area
+title: 近 6 个月支出与储蓄趋势
+unit: 元
+x: [7月, 8月, 9月, 10月, 11月, 12月]
+series:
+  - name: 支出
+    data: [4800, 4520, 4690, 4310, 4450, 4280]
+  - name: 储蓄
+    data: [3200, 3480, 3310, 3690, 3550, 3720]
+```
+
+<table data-view="chart" data-type="bar" data-title="周运动时长对比" data-unit="分钟">
+  <thead><tr><th>星期</th><th>目标</th><th>实际</th></tr></thead>
+  <tbody>
+    <tr><td>周一</td><td>45</td><td>50</td></tr>
+    <tr><td>周二</td><td>30</td><td>35</td></tr>
+  </tbody>
+</table>
+~~~~
+
+</details>
+
+---
+
 ## 附录：全部样式块语法速查表
 
 | 样式能力 | 标准语法 | 核心属性 / 备注 |
@@ -698,3 +840,4 @@ flowchart LR
 | 音视频与附件 | `{% file src="..." %}说明{% endfile %}` | 音视频就地播放，其余附件下载卡 |
 | 页面引用与按钮 | `{% content-ref %}` / `<a class="button primary">` | 支持 `primary` / `secondary` |
 | 数学公式与图表 | `$...$` / `$$...$$` / ```` ```mermaid ```` | KaTeX 实时公式 + 10 种 Mermaid 模板 |
+| 交互式数据图表 | ```` ```chart ```` / `<table data-view="chart">` | ECharts 6 类图表（折线/柱状/环形/雷达/热力图/散点），支持 Tooltip 与数据表切换 |

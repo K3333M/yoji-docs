@@ -632,6 +632,145 @@ flowchart LR
 
 ---
 
+## 11. Interactive Data Charts (ECharts)
+
+- **Purpose**: Weekly/monthly review trends, budget comparisons, time distribution, multi-axis self-scoring, and activity heatmaps. Loaded **on demand** just like KaTeX/Mermaid, and automatically re-themed across light/dark mode and all 8 color palettes.
+- **Interactive features**: Hover/tap tooltips with units, clickable legend filtering, responsive resizing, and lazy rendering inside hidden tabs/details.
+- **Two syntaxes**:
+  1. **Declarative ```` ```chart ```` block**: Clean YAML supporting `type: line | area | bar | pie | donut | radar | scatter | heatmap`. Insert via `/chart` with 6 built-in templates.
+  2. **Table-backed chart `<table data-view="chart" data-type="bar|line|area|donut|radar">`**: Turns any data table into an interactive chart with a one-click **Data table / Chart** toggle and clean table fallback in print/no-JS.
+
+### 11.1 All 6 Interactive Chart Types
+
+{% tabs %}
+{% tab title="Line / Area" %}
+```chart
+type: area
+title: 6-Month Spend vs Savings
+unit: USD
+x: [Jul, Aug, Sep, Oct, Nov, Dec]
+series:
+  - name: Spend
+    data: [680, 640, 665, 610, 630, 595]
+  - name: Savings
+    data: [450, 490, 470, 520, 505, 540]
+```
+{% endtab %}
+{% tab title="Bar" %}
+```chart
+type: bar
+title: Category Spend Comparison
+unit: USD
+x: [Food, Transit, Home, Study, Leisure]
+series:
+  - name: Last Month
+    data: [220, 60, 170, 95, 80]
+  - name: This Month
+    data: [198, 54, 165, 112, 72]
+```
+{% endtab %}
+{% tab title="Donut" %}
+```chart
+type: donut
+title: Monthly Time Allocation
+unit: hrs
+data:
+  - { name: Deep Work, value: 92 }
+  - { name: Study & Reading, value: 34 }
+  - { name: Workouts, value: 22 }
+  - { name: Family & Rest, value: 48 }
+```
+{% endtab %}
+{% tab title="Radar" %}
+```chart
+type: radar
+title: Monthly 5-Axis Self Review
+indicators:
+  - { name: Health, max: 10 }
+  - { name: Finance, max: 10 }
+  - { name: Learning, max: 10 }
+  - { name: Output, max: 10 }
+  - { name: Energy, max: 10 }
+series:
+  - name: Last Month
+    data: [7.0, 7.5, 6.5, 8.0, 7.2]
+  - name: This Month
+    data: [8.6, 8.2, 8.8, 9.0, 8.5]
+```
+{% endtab %}
+{% tab title="Heatmap" %}
+```chart
+type: heatmap
+title: Q4 Workout & Writing Activity Heatmap
+unit: sessions
+range: ["2026-10-01", "2026-12-31"]
+data:
+  - ["2026-10-02", 2]
+  - ["2026-10-05", 4]
+  - ["2026-10-09", 3]
+  - ["2026-10-12", 5]
+  - ["2026-10-16", 3]
+  - ["2026-10-20", 4]
+  - ["2026-10-24", 2]
+  - ["2026-10-29", 5]
+  - ["2026-11-02", 4]
+  - ["2026-11-06", 3]
+  - ["2026-11-11", 5]
+  - ["2026-11-15", 4]
+  - ["2026-11-19", 3]
+  - ["2026-11-24", 5]
+  - ["2026-11-28", 4]
+  - ["2026-12-01", 5]
+  - ["2026-12-03", 4]
+```
+{% endtab %}
+{% tab title="Scatter" %}
+```chart
+type: scatter
+title: Effort vs Output Quality
+xName: Hours
+yName: Score
+series:
+  - name: Deep Dives
+    data: [[2, 72, 12], [4.5, 86, 22], [6, 92, 30], [7.5, 95, 34]]
+  - name: Retrospectives
+    data: [[1.5, 78, 14], [3, 84, 18], [5, 89, 24]]
+```
+{% endtab %}
+{% endtabs %}
+
+### 11.2 Table-Backed Interactive Chart (`<table data-view="chart">`)
+
+Click **Data table** in the top-right corner anytime to inspect the raw table; in the editor you can switch a single table block between **Cards**, **Metrics**, and **Chart**:
+
+<table data-view="chart" data-type="bar" data-title="Weekly Workout Minutes vs Goal" data-unit="min"><thead><tr><th>Day</th><th>Goal</th><th>Actual</th></tr></thead><tbody><tr><td>Mon</td><td>45</td><td>50</td></tr><tr><td>Tue</td><td>30</td><td>35</td></tr><tr><td>Wed</td><td>45</td><td>40</td></tr><tr><td>Thu</td><td>30</td><td>45</td></tr><tr><td>Fri</td><td>45</td><td>60</td></tr><tr><td>Weekend</td><td>60</td><td>75</td></tr></tbody></table>
+
+<details>
+<summary>View interactive chart source</summary>
+
+~~~~markdown
+```chart
+type: area
+title: 6-Month Spend vs Savings
+unit: USD
+x: [Jul, Aug, Sep, Oct, Nov, Dec]
+series:
+  - name: Spend
+    data: [680, 640, 665, 610, 630, 595]
+```
+
+<table data-view="chart" data-type="bar" data-title="Weekly Workout" data-unit="min">
+  <thead><tr><th>Day</th><th>Goal</th><th>Actual</th></tr></thead>
+  <tbody>
+    <tr><td>Mon</td><td>45</td><td>50</td></tr>
+  </tbody>
+</table>
+~~~~
+
+</details>
+
+---
+
 ## Appendix: Quick Syntax Cheat Sheet
 
 | Feature | Syntax | Key Attributes / Notes |
@@ -657,3 +796,4 @@ flowchart LR
 | Audio / Video / File | `{% file src="..." %}caption{% endfile %}` | Inline players for audio/video, download card otherwise |
 | Page Ref / Button | `{% content-ref %}` / `<a class="button primary">` | `primary` or `secondary` style |
 | Math & Diagrams | `$...$` / `$$...$$` / ```` ```mermaid ```` | KaTeX math + 10 Mermaid templates |
+| Interactive Charts | ```` ```chart ```` / `<table data-view="chart">` | 6 ECharts types (line/bar/donut/radar/heatmap/scatter) with tooltips & table toggle |
