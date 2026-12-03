@@ -48,7 +48,10 @@ Configure any MCP client that supports Streamable HTTP (Claude Code, Cursor, Ant
 
 MCP gives your AI tools; **Skills teach your AI good judgment** — how to structure a book, how to avoid misclassifying internal transfers, and how to interpret 7-day rolling weight averages.
 
-Download all 5 official `SKILL.md` files directly from the **MCP Access** panel and place them in your AI client's skills directory.
+Download all 5 official Skills right from this page with no login required (each file automatically embeds this instance's `/mcp` endpoint):
+
+- **[Download All 5 Skills Bundle (`yoji-skills.zip`)](/docs/~skills/yoji-skills.zip)** — unzips directly into standard `yoji-*/SKILL.md` folders ready for your AI client's skills directory.
+- Or download individual `SKILL.md` files from the table below.
 {% endstep %}
 {% endstepper %}
 
@@ -90,38 +93,78 @@ Every tool carries a module prefix, and tokens only see and invoke tools belongi
 | `life_list_anniversaries` | Read | Inspect upcoming countdowns and elapsed milestones |
 | `life_overview` | Read | **Cross-app review aggregator**: fetch ledger, workouts, weight, habits, study, and upcoming anniversaries in one call |
 
-## 3. Five Official Companion Skills
+## 3. Five Official Companion Skills (Direct Download)
+
+{% hint style="success" %}
+**All-in-One Bundle**: [Download `yoji-skills.zip` (README + all 5 Skills)](/docs/~skills/yoji-skills.zip)
+
+Generated live by your Yoji server with this instance's unified `/mcp` URL pre-filled.
+{% endhint %}
 
 <table data-view="cards">
   <thead>
     <tr>
       <th>Skill</th>
       <th>Methodology & Best Use</th>
+      <th>Download</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code>yoji-notes</code></td>
       <td>Book information architecture, distillation from chats/docs, natural localization, restrained GitBook formatting, and draft-first commits.</td>
+      <td><a href="/docs/~skills/yoji-notes/SKILL.md">Download SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-ledger</code></td>
       <td>Accurate expense categorization, anomaly & subscription auditing, monthly financial reviews, and shared ledger reconciliation.</td>
+      <td><a href="/docs/~skills/yoji-ledger/SKILL.md">Download SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-health</code></td>
       <td>Sustainable workout pacing, Free Workout logging, 7-day rolling weight interpretation, and low-friction habit coaching.</td>
+      <td><a href="/docs/~skills/yoji-health/SKILL.md">Download SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-study</code></td>
       <td>Deliberate practice & Feynman technique logging, turning study notes into recall questions and milestone plans.</td>
+      <td><a href="/docs/~skills/yoji-study/SKILL.md">Download SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-review</code></td>
       <td>Combines <code>life_overview</code>, <code>ledger_*</code>, and <code>notes_*</code> to generate data-backed weekly/monthly retrospectives saved straight to Yoji Notes.</td>
+      <td><a href="/docs/~skills/yoji-review/SKILL.md">Download SKILL.md</a></td>
     </tr>
   </tbody>
 </table>
+
+### One-Line CLI Install
+
+Prefer the terminal? Pull and unpack the bundle directly into your AI client's skills folder:
+
+{% tabs %}
+{% tab title="Claude Code" %}
+```bash
+mkdir -p ~/.claude/skills
+curl -fsSL https://<your-yoji-domain>/docs/~skills/yoji-skills.zip -o /tmp/yoji-skills.zip
+unzip -o /tmp/yoji-skills.zip 'yoji-*' -d ~/.claude/skills
+```
+{% endtab %}
+{% tab title="Antigravity" %}
+```bash
+mkdir -p ~/.gemini/config/skills
+curl -fsSL https://<your-yoji-domain>/docs/~skills/yoji-skills.zip -o /tmp/yoji-skills.zip
+unzip -o /tmp/yoji-skills.zip 'yoji-*' -d ~/.gemini/config/skills
+```
+{% endtab %}
+{% tab title="Cursor / Codex (Project)" %}
+```bash
+mkdir -p .agents/skills
+curl -fsSL https://<your-yoji-domain>/docs/~skills/yoji-skills.zip -o /tmp/yoji-skills.zip
+unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
+```
+{% endtab %}
+{% endtabs %}
 
 {% hint style="info" %}
 **Safety First**: Write tools follow least-privilege scoping. Notes writes default to reviewable drafts and never touch your Git history until you explicitly ask to commit. You can revoke any token instantly in the MCP Access panel.

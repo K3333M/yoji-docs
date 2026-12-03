@@ -61,7 +61,7 @@ The documentation site you are reading right now is authored with Yoji's **Notes
 {% tab title="AI Workflows (MCP)" %}
 1. Open **Notes → MCP Access** on Web to create a scoped personal access token (`yjn_...`).
 2. Add `https://<your-domain>/mcp` to Claude, Cursor, Antigravity, Windsurf, or any Streamable HTTP MCP client.
-3. Download the **5 official `SKILL.md` methodology guides** directly from the MCP panel.
+3. Download the **[All 5 Official Skills Pack (`yoji-skills.zip`)](/docs/~skills/yoji-skills.zip)** directly from this site (or grab individual files in [AI Assistant & Unified MCP](guides/ai-mcp.md)).
 {% endtab %}
 {% tab title="Self-Hosters (3 Minutes)" %}
 1. Bring any 1C1G VPS or home NAS with Docker Compose v2.

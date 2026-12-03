@@ -48,7 +48,10 @@ icon: spark
 
 MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好这些工具**（例如怎么拆分一本结构清晰的书、怎样不误判内部转账、如何用 7 天趋势解读体重波动）。
 
-在网页版 **MCP 接入面板** 中可直接一键下载全部 5 套官方 `SKILL.md`，放入你所用 AI 工具的 skills 目录即可生效。
+无需登录即可直接在本页下载全部 5 套官方 Skill（已自动写入当前站点的统一 `/mcp` 地址）：
+
+- **[一键打包下载全部 5 套 Skill（`yoji-skills.zip`）](/docs/~skills/yoji-skills.zip)** — 解压后即标准的 `yoji-*/SKILL.md` 目录结构，直接放入 AI 客户端的 skills 目录即可生效。
+- 也可在下方「五套官方配套 Skill」中按需单独下载任意一份 `SKILL.md`。
 {% endstep %}
 {% endstepper %}
 
@@ -90,38 +93,78 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
 | `life_list_anniversaries` | 只读 | 查看纪念日倒数与累计天数 |
 | `life_overview` | 只读 | **一站式跨应用复盘聚合**：单次调用返回指定区间的收支、运动、体重、习惯、学习与近期纪念日全貌 |
 
-## 3. 五套官方配套 Skill
+## 3. 五套官方配套 Skill（直接下载）
+
+{% hint style="success" %}
+**打包下载全部 Skill**：[下载 `yoji-skills.zip`（含 README 与全部 5 套 Skill）](/docs/~skills/yoji-skills.zip)
+
+所有下载文件均由当前小有纪站点实时生成，已自动填充本站的统一 MCP 端点，开箱即用。
+{% endhint %}
 
 <table data-view="cards">
   <thead>
     <tr>
       <th>Skill</th>
       <th>方法论与适用场景</th>
+      <th>直接下载</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code>yoji-notes</code></td>
       <td>信息架构拆书、去水重构、多语言地道意译与 GitBook 富内容克制排版；默认先写草稿供审阅再提交。</td>
+      <td><a href="/docs/~skills/yoji-notes/SKILL.md">下载 SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-ledger</code></td>
       <td>高频生活消费准确归类、异常大额与订阅审计、月度收支复盘与多人共享账本对账。</td>
+      <td><a href="/docs/~skills/yoji-ledger/SKILL.md">下载 SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-health</code></td>
       <td>可持续运动配速、自由运动记录规范、用 7 日均值平滑体重波动，以及低阻力习惯养成辅导。</td>
+      <td><a href="/docs/~skills/yoji-health/SKILL.md">下载 SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-study</code></td>
       <td>刻意练习与费曼输出法记录学习，将零散学习日志转化为复述自测题与阶段里程碑规划。</td>
+      <td><a href="/docs/~skills/yoji-study/SKILL.md">下载 SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-review</code></td>
       <td>联动 <code>life_overview</code> + <code>ledger_*</code> + <code>notes_*</code>，一键生成客观数据驱动的个人周/月复盘并沉淀到笔记书架。</td>
+      <td><a href="/docs/~skills/yoji-review/SKILL.md">下载 SKILL.md</a></td>
     </tr>
   </tbody>
 </table>
+
+### 命令行一键安装
+
+习惯终端的用户，可以直接用 `curl` 拉取并解压到对应 AI 工具的 skills 目录：
+
+{% tabs %}
+{% tab title="Claude Code" %}
+```bash
+mkdir -p ~/.claude/skills
+curl -fsSL https://<你的小有纪域名>/docs/~skills/yoji-skills.zip -o /tmp/yoji-skills.zip
+unzip -o /tmp/yoji-skills.zip 'yoji-*' -d ~/.claude/skills
+```
+{% endtab %}
+{% tab title="Antigravity" %}
+```bash
+mkdir -p ~/.gemini/config/skills
+curl -fsSL https://<你的小有纪域名>/docs/~skills/yoji-skills.zip -o /tmp/yoji-skills.zip
+unzip -o /tmp/yoji-skills.zip 'yoji-*' -d ~/.gemini/config/skills
+```
+{% endtab %}
+{% tab title="Cursor / Codex（项目级）" %}
+```bash
+mkdir -p .agents/skills
+curl -fsSL https://<你的小有纪域名>/docs/~skills/yoji-skills.zip -o /tmp/yoji-skills.zip
+unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
+```
+{% endtab %}
+{% endtabs %}
 
 {% hint style="info" %}
 **安全边界**：所有写入工具均遵循「最小权限」与「可追溯」原则。例如 `notes_*` 默认只写草稿，只有当你明确要求提交到 Git 或发布链接时，AI 才会调用 `notes_commit_drafts` / `notes_publish_share`。你也可以随时在 MCP 面板一键吊销任意令牌。

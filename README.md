@@ -61,7 +61,7 @@ tags:
 {% tab title="AI 助手联动（MCP）" %}
 1. 在网页版 **「笔记 → MCP 接入」** 创建带读写权限与模块范围的个人访问令牌（`yjn_...`）。
 2. 将 `https://<你的域名>/mcp` 接入 Claude、Cursor、Antigravity、Windsurf 等客户端。
-3. 一键下载配套的 **5 套官方 `SKILL.md`**，让 AI 按方法论协同记账、写书翻译与生成周/月复盘。
+3. 直接在本站下载 **[全部 5 套官方 Skill 打包（`yoji-skills.zip`）](/docs/~skills/yoji-skills.zip)**（或前往 [AI 助手与统一 MCP](guides/ai-mcp.md) 按需单独下载），让 AI 按方法论协同记账、写书翻译与生成周/月复盘。
 {% endtab %}
 {% tab title="私有化部署（3 分钟）" %}
 1. 任意支持 Docker Compose v2 的 1C1G VPS 或家庭 NAS 均可流畅运行。
