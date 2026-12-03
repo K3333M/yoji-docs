@@ -30,13 +30,18 @@ icon: feather
 | 语法 | 典型用途 |
 |---|---|
 | `{% hint style="info\|success\|warning\|danger" %}` | 提示前提、避坑警告与关键结论 |
-| `{% tabs %}` / `{% tab title="..." %}` | 多系统、多工具或多种接入方案并列对照 |
-| `{% stepper %}` / `{% step %}` | 分步操作指南与新手上手流程 |
-| `{% code title="..." lineNumbers="true" %}` | 带文件名与行号的配置或代码片段 |
-| `{% columns %}` / `{% column %}` | 2–3 栏简短信息并排对比 |
-| `{% content-ref url="..." %}` | 文末站内章节引用卡片 |
-| `<table data-view="cards">` | 特性总览与导航卡片网格 |
-| `<mark>高亮文本</mark>` | 行内荧光重点标注 |
+| `{% tabs sync="..." %}` / `{% tab title="..." %}` | 多系统/多工具并列对照，支持跨块联动 |
+| `{% stepper %}` / `{% updates %}` | 分步操作教程与左日期/右富文本时间轴 |
+| `{% code title="..." lineNumbers="true" highlight="2,5-7" %}` | 带文件名、行号与行高亮的代码块 |
+| `{% columns %}` / `<table data-view="cards\|metrics">` | 多栏对比、导航卡片网格与 KPI 关键指标卡 |
+| `{% spoiler %}` / `<figure><img data-spoiler="true">` | 图片与文字默认马赛克遮挡，点击才显示真实内容 |
+| `{% gallery %}` / `{% compare %}` / `{% toc %}` | 多图画廊、图片前后对比滑块与页内自动目录 |
+| `{% embed %}` / `{% file %}` / `{% content-ref %}` | 视频与富书签、本地音视频就地播放、页面引用卡 |
+| `<mark>` / `<span data-badge>` / `<kbd>` / `<span data-spoiler>` | 多色高亮与字体色、状态徽章、按键与行内马赛克 |
+
+{% content-ref url="notes-syntax.md" %}
+[查看交互式演示：笔记语法与样式块演示](notes-syntax.md)
+{% endcontent-ref %}
 
 ## 4. 多语言文档站（`LANGS.md`）
 

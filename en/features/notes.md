@@ -30,13 +30,18 @@ Beyond CommonMark/GFM, syntax highlighting, Mermaid diagrams, and LaTeX math, Yo
 | Block Syntax | Best Used For |
 |---|---|
 | `{% hint style="info\|success\|warning\|danger" %}` | Prerequisites, caveats, and critical warnings |
-| `{% tabs %}` / `{% tab title="..." %}` | Parallel OS, tool, or deployment alternatives |
-| `{% stepper %}` / `{% step %}` | Sequential onboarding and setup walkthroughs |
-| `{% code title="..." lineNumbers="true" %}` | Named, line-numbered configs and snippets |
-| `{% columns %}` / `{% column %}` | Compact 2–3 column comparisons |
-| `{% content-ref url="..." %}` | Styled cross-chapter reference cards |
-| `<table data-view="cards">` | Feature grids and overview cards |
-| `<mark>Highlight</mark>` | Restrained inline emphasis |
+| `{% tabs sync="..." %}` / `{% tab title="..." %}` | Parallel OS or tool tabs with cross-block sync |
+| `{% stepper %}` / `{% updates %}` | Step-by-step walkthroughs & rich date timelines |
+| `{% code title="..." lineNumbers="true" highlight="2,5-7" %}` | Named, line-numbered & line-highlighted snippets |
+| `{% columns %}` / `<table data-view="cards\|metrics">` | Multi-column layouts, card grids & KPI dashboards |
+| `{% spoiler %}` / `<figure><img data-spoiler="true">` | Click-to-reveal mosaic blur for images & text |
+| `{% gallery %}` / `{% compare %}` / `{% toc %}` | Image galleries, before/after sliders & in-page TOC |
+| `{% embed %}` / `{% file %}` / `{% content-ref %}` | Rich bookmarks, inline audio/video & page cards |
+| `<mark>` / `<span data-badge>` / `<kbd>` / `<span data-spoiler>` | Highlights, badges, keyboard keys & inline spoilers |
+
+{% content-ref url="notes-syntax.md" %}
+[Interactive Showcase: Notes Syntax & Block Showcase](notes-syntax.md)
+{% endcontent-ref %}
 
 ## 4. Multi-Language Documentation (`LANGS.md`)
 
