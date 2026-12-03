@@ -132,7 +132,3 @@ gunzip -c yoji-backup-20261202.sql.gz | docker compose exec -T db psql -U yoji -
 git pull
 docker compose up -d --build
 ```
-
-{% content-ref url="module-dev.md" %}
-[应用架构与模块开发](module-dev.md)
-{% endcontent-ref %}
