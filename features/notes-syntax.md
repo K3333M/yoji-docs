@@ -110,7 +110,7 @@ icon: spark
 
 编辑器中悬浮任意单张图片，点击悬浮工具条的马赛克图标即可一键开启：
 
-<figure><img src="../.gitbook/assets/syntax-secret-card.png" alt="默认马赛克遮挡的单张图片" data-spoiler="true"><figcaption>单张图片默认马赛克，点击遮罩后查看原图</figcaption></figure>
+<figure><img src="../.gitbook/assets/syntax-private-photo.png" alt="暮色山湖风景示意图（默认马赛克遮挡）" data-spoiler="true"><figcaption>单张图片默认马赛克，点击遮罩后查看清晰原图</figcaption></figure>
 
 <details>
 <summary>查看马赛克隐藏块源码</summary>
@@ -122,7 +122,7 @@ icon: spark
 默认打码的说明文字。
 {% endspoiler %}
 
-<figure><img src="../.gitbook/assets/syntax-secret-card.png" alt="说明" data-spoiler="true"><figcaption>单张图片打码</figcaption></figure>
+<figure><img src="../.gitbook/assets/syntax-private-photo.png" alt="暮色山湖风景" data-spoiler="true"><figcaption>单张图片打码</figcaption></figure>
 ```
 
 </details>
@@ -189,7 +189,7 @@ icon: spark
 {% column %}
 **右侧 · 排版建议**
 
-- 支持 2–4 列，窄屏自动竖排
+- 支持 2–4 列，手机端也能双栏并排（极窄屏自动换行）
 - 内容较长时更适合用标签页或表格
 {% endcolumn %}
 {% endcolumns %}

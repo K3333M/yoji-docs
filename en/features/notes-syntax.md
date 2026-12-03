@@ -110,7 +110,7 @@ You just revealed the mosaic container:
 
 Hover any standalone image in the editor and click the mosaic icon in the floating toolbar to toggle:
 
-<figure><img src="../../.gitbook/assets/syntax-secret-card.png" alt="Single mosaicked image" data-spoiler="true"><figcaption>Single-image mosaic — click the veil to reveal</figcaption></figure>
+<figure><img src="../../.gitbook/assets/syntax-private-photo.png" alt="Twilight mountain lake photo (mosaicked by default)" data-spoiler="true"><figcaption>Single-image mosaic — click the veil to reveal the full photo</figcaption></figure>
 
 ---
 
@@ -174,7 +174,7 @@ Ideal for weekly/monthly reviews, finance summaries, and benchmarks. Column 3 au
 {% column %}
 **Right Column · Guidelines**
 
-- Supports 2–4 columns; stacks on mobile
+- Supports 2–4 columns; fits 2 side-by-side on mobile and wraps cleanly when narrow
 - Prefer tabs or tables for longer content
 {% endcolumn %}
 {% endcolumns %}
