@@ -1,54 +1,102 @@
 ---
-title: Notes Syntax & Block Showcase
-description: Live interactive showcase of all Markdown, inline styles, click-to-reveal mosaic spoilers, and GitBook rich blocks supported by Yoji Notes.
+title: Notes Syntax & Blocks Reference
+description: Complete reference of all Markdown, rich inline formatting, click-to-reveal mosaic spoilers, and GitBook-compatible blocks supported by Yoji Notes — each with syntax guidance, live rendered preview, and source code.
 icon: spark
 ---
 
-# Notes Syntax & Block Showcase
+# Notes Syntax & Blocks Reference
 
-This page demonstrates every Markdown extension, inline style, and rich content block supported across both the **Yoji Notes** visual editor and SSR public documentation sites. Try switching **synced tabs**, dragging the **image compare slider**, clicking the **mosaic spoilers**, or playing the **embedded audio** right on this page.
+Every block on this page is written using the exact production syntax of **Yoji Notes**, structured as **Syntax Notes → Live Rendered Preview → Source Code**. Click, drag, and toggle any block below to inspect its real desktop and mobile rendering.
 
 {% hint style="info" %}
-Every block follows **GitBook-compatible Markdown** and **byte-exact round-tripping**, ensuring clean Git diffs and graceful degradation in plain text, print, or third-party Markdown viewers.
+**Design principle**: All extensions stay **GitBook Markdown compatible** and preserve **byte-exact round-tripping**, so pages stay clean in WYSIWYG editing, Git diffs, static exports, and print.
 {% endhint %}
-
-{% toc minLevel="2" maxLevel="3" %}
 
 ---
 
-## 1. Core Formatting, Tables & Footnotes
+## 0. Auto Table of Contents (`{% toc %}`)
 
-Full CommonMark + GFM support including headings (H1–H6 with automatic anchors and outline), blockquotes, nested lists, checkable task lists, column-aligned tables, and footnotes[^1]:
+- **Purpose**: Automatically generates an in-page anchor index from document headings.
+- **Attributes**: `minLevel` (default `"2"`), `maxLevel` (default `"3"`).
+- **Editor shortcut**: Type `/toc` to insert and adjust heading levels inline.
 
-> Great documentation stays restrained and structured — use rich blocks only when they genuinely clarify the reader's mental model.
+{% toc minLevel="2" maxLevel="3" %}
 
-- Unordered item one
-- Unordered item two
-  - Multi-level nesting supported
+<details>
+<summary>View TOC source</summary>
 
-1. Ordered step one
-2. Ordered step two
+```markdown
+{% toc minLevel="2" maxLevel="3" %}
+```
 
-- [x] Byte-exact round-tripping with zero diff noise
-- [x] Multi-language `LANGS.md` documentation sites
+</details>
+
+---
+
+## 1. Core Markdown, Tables & Footnotes
+
+- **Purpose**: Headings (`h1`–`h6` with automatic anchors), blockquotes, nested lists, checkable task lists, aligned tables, and linked footnotes[^1].
+- **Editor shortcut**: Standard Markdown input rules (`# `, `> `, `- `, `1. `, `- [ ] `) trigger automatically.
+
+> Great documentation is restrained and structured — reach for a rich block only when it genuinely lowers reading friction.
+
+- Unordered list item 1
+- Unordered list item 2
+  - Nested bullet supported
+
+1. First ordered item
+2. Second ordered item
+
+- [x] Byte-exact round-tripping with Git sync
+- [x] `LANGS.md` multi-language mirror pages
 - [ ] Try these blocks in your own book
 
 | Capability | Visual Editor | Public Site / Print |
 | :--- | :---: | ---: |
 | Byte-exact round-trip | Preserved | Clean Git diffs |
-| Light / dark & 8 themes | Auto-synced | Auto-synced |
-| Graceful no-JS fallback | — | Fully readable |
+| Light / Dark & 8 themes | Synced | Synced |
+| No-JS graceful fallback | — | Fully readable |
 
-[^1]: Footnotes automatically generate return links at the bottom of the page.
+[^1]: Footnotes collect automatically at the bottom of the page with jump-back links.
+
+<details>
+<summary>View core Markdown source</summary>
+
+```markdown
+> Blockquote content
+
+- [x] Done
+- [ ] Todo
+
+| Left | Center | Right |
+| :--- | :---: | ---: |
+| A | B | C |
+
+Inline footnote reference[^1].
+
+[^1]: Footnote definition.
+```
+
+</details>
 
 ---
 
-## 2. Inline Styles & Inline Math
+## 2. Rich Inline Formatting & Inline Math
 
-Select any text in the editor to apply these inline styles from the floating toolbar or top format bar:
+- **Supported syntax**:
+  - Basics: `**bold**`, `*italic*`, `<u>underline</u>`, `~~strike~~`, `` `code` ``, `[link](url)`
+  - 7 highlight backgrounds: `<mark>` (default amber) and `<mark data-bg="orange|red|green|blue|purple|gray">`
+  - 7 text colors: `<span data-color="red|orange|yellow|green|blue|purple|gray">`
+  - Keyboard shortcuts: `<kbd>⌘</kbd>`
+  - 5 status badges: `<span data-badge="neutral|info|success|warning|danger">`
+  - Click-to-reveal inline mosaic: `<span data-spoiler>…</span>` (**click only; hover never leaks**)
+  - Inline KaTeX math: `$...$`
+- **Editor shortcut**: Select text to format from the floating bar or top format bar.
 
-- **Core emphasis**: **bold**, *italic*, <u>underline</u>, ~~strikethrough~~, `inline code`, [internal or external links](notes.md)
-- **7-color highlights**:
+**Live preview:**
+
+- **Basics**: **bold**, *italic*, <u>underline</u>, ~~strikethrough~~, `inline code`, [internal page link](notes.md)
+- **7 highlight backgrounds**:
   <mark>Amber (default)</mark>,
   <mark data-bg="orange">Orange</mark>,
   <mark data-bg="red">Red</mark>,
@@ -56,7 +104,7 @@ Select any text in the editor to apply these inline styles from the floating too
   <mark data-bg="blue">Blue</mark>,
   <mark data-bg="purple">Purple</mark>,
   <mark data-bg="gray">Gray</mark>
-- **7-color text**:
+- **7 text colors**:
   <span data-color="red">Red</span>,
   <span data-color="orange">Orange</span>,
   <span data-color="yellow">Amber</span>,
@@ -64,25 +112,25 @@ Select any text in the editor to apply these inline styles from the floating too
   <span data-color="blue">Blue</span>,
   <span data-color="purple">Purple</span>,
   <span data-color="gray">Gray</span>
-- **Keyboard shortcuts**: Press <kbd>⌘</kbd> + <kbd>K</kbd> to search, or type <kbd>/</kbd> to open the slash command menu.
-- **Status badges**:
-  <span data-badge="neutral">Neutral</span>
+- **Keyboard keys**: Press <kbd>⌘</kbd> + <kbd>K</kbd> to search, or type <kbd>/</kbd> for slash commands.
+- **5 status badges**:
+  <span data-badge="neutral">Default</span>
   <span data-badge="info">Beta</span>
   <span data-badge="success">Live</span>
   <span data-badge="warning">Experimental</span>
   <span data-badge="danger">Deprecated</span>
-- **Click-to-reveal inline mosaic**: Click the masked text here → <span data-spoiler>Hidden answer revealed only on click (never on hover)</span>.
-- **Inline LaTeX math**: Mass-energy equivalence $E = mc^2$ and quadratic roots $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ (type `$...$` in the editor for live WYSIWYG rendering).
+- **Inline mosaic spoiler**: Click to reveal → <span data-spoiler>Hidden answer revealed only on click (click again to mask)</span>.
+- **Inline math**: Mass–energy equivalence $E = mc^2$ and quadratic formula $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
 
 <details>
-<summary>View inline syntax source</summary>
+<summary>View inline formatting source</summary>
 
 ```markdown
-<u>Underline</u>, <mark data-bg="green">Green highlight</mark>, <span data-color="blue">Blue text</span>
-<kbd>⌘</kbd> + <kbd>K</kbd>
-<span data-badge="success">Live</span>
-<span data-spoiler>Hidden text revealed only on click</span>
-Inline math $E = mc^2$
+<u>underline</u>, <mark>amber</mark>, <mark data-bg="green">green</mark>, <span data-color="blue">blue</span>
+Press <kbd>⌘</kbd> + <kbd>K</kbd>
+<span data-badge="info">Beta</span> <span data-badge="success">Live</span>
+<span data-spoiler>Click-to-reveal secret text</span>
+Inline math: $E = mc^2$
 ```
 
 </details>
@@ -91,11 +139,13 @@ Inline math $E = mc^2$
 
 ## 3. Click-to-Reveal Mosaic Spoilers
 
-Protect sensitive screenshots, private notes, quiz answers, or spoilers at three levels: **block container**, **single image**, and **inline text**. Content stays heavily blurred behind a pixel mosaic veil until explicitly clicked, with a one-click re-mask button afterward.
+- **Purpose**: Hide sensitive screenshots, personal data, study answers, or plot spoilers behind a heavy blur + pixel mosaic veil until explicitly clicked.
+- **Behavior**: Hover never leaks content; clicking an unrevealed image never opens the lightbox; clicking the top-right button re-masks anytime.
+- **Editor shortcuts**: `/spoiler` for rich containers, or click the mosaic icon on any image toolbar for single-image masking.
 
-### Rich Block Mosaic (`{% spoiler %}`)
+### 3.1 Rich Block Mosaic (`{% spoiler %}`)
 
-Wrap any combination of images, paragraphs, lists, or code blocks (clicking a masked image never bypasses the veil into the lightbox):
+- **Attribute**: Optional `label="..."` to customize the reveal pill text. Wraps arbitrary images, paragraphs, lists, and code blocks.
 
 {% spoiler label="Click to reveal hidden images & text" %}
 ![Hidden illustration](../../.gitbook/assets/syntax-secret-card.png)
@@ -106,15 +156,33 @@ You just revealed the mosaic container:
 - Click the top-right toggle anytime to mask it again
 {% endspoiler %}
 
-### Single-Image Mosaic (`<figure><img data-spoiler="true">`)
+### 3.2 Single-Image Mosaic (`<figure><img data-spoiler="true">`)
 
-Hover any standalone image in the editor and click the mosaic icon in the floating toolbar to toggle:
+- **Attribute**: Add `data-spoiler="true"` to the `<img>` inside `<figure>`. The `<figcaption>` stays clearly readable below the masked image.
 
-<figure><img src="../../.gitbook/assets/syntax-private-photo.png" alt="Twilight mountain lake photo (mosaicked by default)" data-spoiler="true"><figcaption>Single-image mosaic — click the veil to reveal the full photo</figcaption></figure>
+<figure><img src="../../.gitbook/assets/syntax-private-photo.png" alt="Twilight mountain lake photo (mosaicked by default)" data-spoiler="true"><figcaption>Single-image mosaic — click the veil to reveal; click again to open lightbox</figcaption></figure>
+
+<details>
+<summary>View mosaic spoiler source</summary>
+
+```markdown
+{% spoiler label="Click to reveal hidden images & text" %}
+![Hidden illustration](../../.gitbook/assets/syntax-secret-card.png)
+
+Hidden text inside the mosaic block.
+{% endspoiler %}
+
+<figure><img src="../../.gitbook/assets/syntax-private-photo.png" alt="Twilight lake" data-spoiler="true"><figcaption>Single-image mosaic</figcaption></figure>
+```
+
+</details>
 
 ---
 
 ## 4. Semantic Callouts & Expandable Details
+
+- **Callouts (`{% hint %}`)**: `style="info"` (default), `"success"`, `"warning"`, or `"danger"`. Insert with `/hint`.
+- **Details (`<details>`)**: Collapsed by default; add `open` (`<details open>`) to start expanded. Insert with `/details`.
 
 {% hint style="info" %}
 **Info**: Context, definitions, and helpful background notes.
@@ -133,7 +201,7 @@ Hover any standalone image in the editor and click the mosaic icon in the floati
 {% endhint %}
 
 <details>
-<summary>Expandable details: click to view source</summary>
+<summary>Expandable details: click to view callout & details source</summary>
 
 ```markdown
 {% hint style="warning" %}
@@ -142,6 +210,7 @@ Callouts can contain lists, code blocks, and links.
 
 <details>
 <summary>Toggle heading</summary>
+
 Hidden details body.
 </details>
 ```
@@ -150,19 +219,25 @@ Hidden details body.
 
 ---
 
-## 5. Metrics KPI Cards, Card Grids & Columns
+## 5. Metrics KPI Cards, Card Grids & Multi-Column Layout
 
-### Metrics / KPI Dashboard (`<table data-view="metrics">`)
+### 5.1 Metrics / KPI Dashboard (`<table data-view="metrics">`)
 
-Ideal for weekly/monthly reviews, finance summaries, and benchmarks. Column 3 automatically colors `+`/`↑`/`▲` green and `-`/`↓`/`▼` red, and gracefully degrades to a standard table in plain Markdown:
+- **Purpose**: Weekly/monthly reviews, finance summaries, workout streaks, and benchmarks.
+- **Convention**: Standard `<table>` with `data-view="metrics"`. Columns map to **Label / Value / Trend**; column 3 automatically tints `+`/`↑`/`▲` green and `-`/`↓`/`▼` red. Insert with `/metrics`.
 
 <table data-view="metrics"><thead><tr><th>Metric</th><th>Value</th><th>Trend</th></tr></thead><tbody><tr><td>Monthly Spend</td><td>$620</td><td>↓ 12%</td></tr><tr><td>Workout Days</td><td>18 days</td><td>+20%</td></tr><tr><td>Weight Delta</td><td>64.2 kg</td><td>-0.8 kg</td></tr><tr><td>Notes Published</td><td>12 pages</td><td>↑ 4 pages</td></tr></tbody></table>
 
-### Card Grid (`<table data-view="cards">`)
+### 5.2 Card Grid (`<table data-view="cards">`)
+
+- **Purpose**: Feature overviews, link directories, and structured summaries. Column 1 styles as the card title. Insert with `/cards`.
 
 <table data-view="cards"><thead><tr><th>Title</th><th>Description</th></tr></thead><tbody><tr><td>Git-Native</td><td>Plain Markdown stored in your own Git repo with zero lock-in.</td></tr><tr><td>Multi-Language</td><td>Mirror pages with LANGS.md and automatic hreflang switcher.</td></tr><tr><td>Unified MCP + Skills</td><td>Connect Claude, Cursor, or Antigravity through one endpoint.</td></tr></tbody></table>
 
-### Multi-Column Layout (`{% columns %}`)
+### 5.3 Multi-Column Layout (`{% columns %}`)
+
+- **Purpose**: Side-by-side comparisons and concise parallel notes (2–4 columns).
+- **Responsive layout**: Displays framed cards side-by-side even in 2 columns on mobile (`minmax(148px, 1fr)`) and wraps cleanly on ultra-narrow viewports. Insert with `/columns`.
 
 {% columns %}
 {% column %}
@@ -174,16 +249,54 @@ Ideal for weekly/monthly reviews, finance summaries, and benchmarks. Column 3 au
 {% column %}
 **Right Column · Guidelines**
 
-- Supports 2–4 columns; fits 2 side-by-side on mobile and wraps cleanly when narrow
+- Supports 2–4 columns; fits 2 side-by-side on mobile
 - Prefer tabs or tables for longer content
 {% endcolumn %}
 {% endcolumns %}
 
+<details>
+<summary>View metrics, cards & columns source</summary>
+
+```markdown
+<table data-view="metrics">
+  <thead><tr><th>Metric</th><th>Value</th><th>Trend</th></tr></thead>
+  <tbody>
+    <tr><td>Monthly Spend</td><td>$620</td><td>↓ 12%</td></tr>
+    <tr><td>Workout Days</td><td>18 days</td><td>+20%</td></tr>
+  </tbody>
+</table>
+
+<table data-view="cards">
+  <thead><tr><th>Title</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Git-Native</td><td>Plain Markdown with zero lock-in.</td></tr>
+  </tbody>
+</table>
+
+{% columns %}
+{% column %}
+**Left**
+
+Left column content.
+{% endcolumn %}
+{% column %}
+**Right**
+
+Right column content.
+{% endcolumn %}
+{% endcolumns %}
+```
+
+</details>
+
 ---
 
-## 6. Synced Tabs (`{% tabs sync="pkg" %}`)
+## 6. Synced Tabs (`{% tabs sync="..." %}`)
 
-Tab blocks sharing the same `sync` group stay synchronized across the entire page and remember the reader's choice — switch the package manager below to see both blocks update together:
+- **Attributes**: Optional `sync="group"` on `{% tabs %}` links all tab groups sharing that key across the page and remembers the reader's choice; `title="..."` sets each tab label.
+- **Fallback**: Without JS or in print, every tab panel expands with its heading visible. Insert with `/tabs`.
+
+Switch the package manager in the first group — the second group updates in sync:
 
 {% tabs sync="pkg" %}
 {% tab title="pnpm" %}
@@ -221,52 +334,101 @@ yarn dev:h5
 {% endtab %}
 {% endtabs %}
 
+<details>
+<summary>View synced tabs source</summary>
+
+~~~~markdown
+{% tabs sync="pkg" %}
+{% tab title="pnpm" %}
+```bash
+pnpm install
+```
+{% endtab %}
+{% tab title="npm" %}
+```bash
+npm install
+```
+{% endtab %}
+{% endtabs %}
+~~~~
+
+</details>
+
 ---
 
-## 7. Stepper Guides & Rich Timeline (`{% updates %}`)
+## 7. Step-by-Step Guides & Rich Timelines
 
-### Stepper (`{% stepper %}`)
+### 7.1 Stepper (`{% stepper %}`)
+
+- **Purpose**: Sequential tutorials and onboarding flows with automatic numbered badges. Insert with `/stepper`.
 
 {% stepper %}
 {% step %}
-### Connect a Git Repo
-Authorize GitHub, GitLab, Gitea, or Gitee — or start in a cloud workspace.
+### Connect a Repo or Cloud Workspace
+Authorize GitHub / GitLab / Gitea / Gitee, or start immediately in a cloud workspace.
 {% endstep %}
 {% step %}
-### Write with Slash Blocks
-Type `/` to insert any block; all edits save safely to drafts first.
+### Write with Slash Commands
+Press `/` to search and insert any rich block; edits save to cloud drafts first.
 {% endstep %}
 {% step %}
 ### Commit & Publish
-Review diffs, commit atomically, and publish a fast SSR docs site.
+Review clean diffs, commit atomically, and share publicly or behind a password.
 {% endstep %}
 {% endstepper %}
 
-### Rich Timeline / Changelog (`{% updates %}`)
+### 7.2 Rich Timeline / Changelog (`{% updates %}`)
 
-Put dates or version labels on the left and arbitrary rich Markdown blocks on the right:
+- **Purpose**: Release notes, project milestones, and periodic recaps.
+- **Attribute**: `date="..."` on each `{% update %}` for dates, versions, or phases; right column accepts full rich Markdown. Insert with `/updates`.
 
 {% updates %}
 {% update date="2026-12-03" %}
-**Rich Style Blocks Expansion**
+**Rich Block Expansion**
 
-- Added `{% updates %}` timeline, `{% toc %}` in-page index, `{% gallery %}` grid, and `{% compare %}` slider
-- Added `<table data-view="metrics">` KPI cards and `{% spoiler %}` click-to-reveal mosaic blocks
+- Added `{% updates %}`, `{% toc %}`, `{% gallery %}`, and `{% compare %}` slider
+- Added `<table data-view="metrics">` KPI cards and click-to-reveal `{% spoiler %}` mosaics
 {% endupdate %}
 
 {% update date="2026-11-28" %}
-**Localization & Editor Polish**
+**Multi-Language & Editor Upgrade**
 
-- Added dual-mode `LANGS.md` multi-language support and one-click page translation
-- Added columns, card grids, multi-color highlights, and text colors
+- Added `LANGS.md` dual-mode multi-language books and one-click page translation
+- Added multi-column layouts, card grids, multi-color highlights, and text colors
 {% endupdate %}
 {% endupdates %}
 
+<details>
+<summary>View stepper & updates source</summary>
+
+```markdown
+{% stepper %}
+{% step %}
+### Step 1
+Step body text.
+{% endstep %}
+{% endstepper %}
+
+{% updates %}
+{% update date="2026-12-03" %}
+**Release Title**
+
+- Highlight one
+- Highlight two
+{% endupdate %}
+{% endupdates %}
+```
+
+</details>
+
 ---
 
-## 8. Code Blocks, Filenames & Line Highlighting
+## 8. Code Blocks, Titles & Line Highlighting
 
-Fenced code blocks support `{2,4-5}` or `highlight="2,4-5"` line highlighting right in the info string:
+- **Two forms**:
+  1. Fenced code block with optional `title="..."` and `{2,4-5}` line highlight ranges.
+  2. Wrapped `{% code title="..." lineNumbers="true" overflow="wrap" highlight="2,5-6" %}`.
+- **Interactive toolbar**: Line numbers, word wrap, height expand/collapse, one-click copy, and fold.
 
 ```ts title="greet.ts" {2,4-5}
 export function greet(name: string): string {
@@ -277,7 +439,29 @@ export function greet(name: string): string {
 }
 ```
 
-Titled code wrappers support `title`, `lineNumbers="true"`, `overflow="wrap"`, and `highlight="2,5-6"`:
+{% code title="config.yaml" lineNumbers="true" overflow="wrap" highlight="2,5-6" %}
+```yaml
+server:
+  port: 8080
+  public_url: https://notes.example.com
+notes:
+  roundtrip: byte-exact
+  prose_version: 4
+```
+{% endcode %}
+
+<details>
+<summary>View code block & highlight source</summary>
+
+~~~~markdown
+```ts title="greet.ts" {2,4-5}
+export function greet(name: string): string {
+  const clean = name.trim() || 'Yoji'
+  const hour = new Date().getHours()
+  const prefix = hour < 12 ? 'Good morning' : 'Hello'
+  return `${prefix}, ${clean}!`
+}
+```
 
 {% code title="config.yaml" lineNumbers="true" overflow="wrap" highlight="2,5-6" %}
 ```yaml
@@ -286,94 +470,131 @@ server:
   public_url: https://notes.example.com
 notes:
   roundtrip: byte-exact
-  prose_version: 3
+  prose_version: 4
 ```
 {% endcode %}
+~~~~
+
+</details>
 
 ---
 
-## 9. Galleries, Before/After Compare & Rich Media
+## 9. Figures, Galleries, Image Compare & Rich Media
 
-### Resizable Figure (`<figure>`)
+### 9.1 Sized & Aligned Figures (`<figure>`)
 
-<figure><img src="../../.gitbook/assets/syntax-compare-after.png" alt="Editorial layout illustration" width="75%" data-align="center"><figcaption>Supports drag-resize, alignment, captions, and one-click mosaic masking</figcaption></figure>
+- **Attributes**: `width` (`%` or `px`), `data-align="left|center|right"`, optional `data-spoiler="true"`, and `<figcaption>`. Click any unmasked image to open the lightbox.
 
-### Image Gallery (`{% gallery columns="3" %}`)
+<figure><img src="../../.gitbook/assets/syntax-compare-after.png" alt="Yoji rich formatting preview" width="75%" data-align="center"><figcaption>Supports drag resize, left/center/right alignment, captions, and one-click mosaic masking</figcaption></figure>
 
-Uniform 2–4 column image grid with click-to-zoom lightbox:
+### 9.2 Image Gallery (`{% gallery %}`)
+
+- **Attribute**: `columns="2|3|4"` (default `"3"`). Auto-adapts to 2 columns on mobile; click any tile for lightbox zoom. Insert with `/gallery`.
 
 {% gallery columns="3" %}
-<figure><img src="../../.gitbook/assets/syntax-gallery-1.png" alt="Sage paper"><figcaption>Sage Paper</figcaption></figure>
+<figure><img src="../../.gitbook/assets/syntax-gallery-1.png" alt="Moss Paper"><figcaption>Moss Paper</figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/syntax-gallery-2.png" alt="Warm sunset"><figcaption>Warm Sunset</figcaption></figure>
+<figure><img src="../../.gitbook/assets/syntax-gallery-2.png" alt="Sunset Amber"><figcaption>Sunset Amber</figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/syntax-gallery-3.png" alt="Clear sky"><figcaption>Clear Sky</figcaption></figure>
+<figure><img src="../../.gitbook/assets/syntax-gallery-3.png" alt="Sky Blue"><figcaption>Sky Blue</figcaption></figure>
 {% endgallery %}
 
-### Before / After Image Compare (`{% compare %}`)
+### 9.3 Before / After Image Compare (`{% compare %}`)
 
-Drag the divider left and right to compare before vs. after (gracefully falls back to side-by-side panes in print or no-JS):
+- **Attributes**: `before`, `after`, and optional `beforeLabel` / `afterLabel`. Supports mouse drag and mobile touch swipe; degrades to side-by-side images without JS or in print. Insert with `/compare`.
 
 {% compare before="../../.gitbook/assets/syntax-compare-before.png" after="../../.gitbook/assets/syntax-compare-after.png" beforeLabel="Plain Text" afterLabel="Rich Blocks" %}
 
-### Rich Bookmark & Video Embeds (`{% embed %}`)
+### 9.4 Rich Bookmarks & Video Embeds (`{% embed %}`)
 
-YouTube, Bilibili, and Vimeo URLs render as 16:9 players; regular links with optional `title` and `description` render as rich bookmark cards:
+- **Attributes**: `url` (required), optional `title` and `description`. Automatically embeds 16:9 players for YouTube / Bilibili / Vimeo, or renders a rich bookmark card for regular URLs. Insert with `/embed`.
 
-{% embed url="https://github.com/K3333M/yoji-docs" title="yoji-docs · Official Yoji Documentation Repo" description="The live Git repository behind this documentation site, maintained in GitBook Markdown & LANGS.md." %}
+{% embed url="https://github.com/K3333M/yoji-docs" title="yoji-docs · Yoji Official Documentation" description="Source repository powering this public documentation site using GitBook Markdown and LANGS.md." %}
 
-### Inline Audio / Video Playback & File Attachments (`{% file %}`)
+### 9.5 Inline Audio / Video & Attachments (`{% file %}`)
 
-Audio (`.mp3`, `.m4a`, `.wav`, `.ogg`) and video (`.mp4`, `.webm`, `.mov`) files automatically mount native players inline; other files render as download cards:
+- **Attribute**: `src` (repo-relative asset path); inner text serves as caption. Audio (`.mp3`/`.m4a`/`.wav`/`.ogg`/`.flac`) and video (`.mp4`/`.webm`/`.mov`) render native inline players; other files render download cards. Insert with `/file`.
 
 {% file src="../../.gitbook/assets/syntax-demo-chime.wav" %}
-Sample audio chime (click play above to listen inline)
+Demo chime audio (press play above to preview inline playback)
 {% endfile %}
 
-### Page Reference Cards & CTA Buttons
+### 9.6 Page References & Buttons
+
+- **Page reference (`{% content-ref url="..." %}`)**: Framed internal link card.
+- **Buttons (`<a class="button primary|secondary">`)**: Primary and secondary call-to-action buttons.
 
 {% content-ref url="notes.md" %}
-[Back to: Git Knowledge Base & Docs Site](notes.md)
+[Back: Git Knowledge Base & Multi-Language Docs](notes.md)
 {% endcontent-ref %}
 
-<a href="../quickstart.md" class="button primary">3-Minute Quick Start</a>
+<a href="../quickstart.md" class="button primary">3-Minute Quickstart</a>
 
-<a href="../guides/ai-mcp.md" class="button secondary">Connect AI & Unified MCP</a>
+<a href="../guides/ai-mcp.md" class="button secondary">Connect AI & MCP</a>
+
+<details>
+<summary>View media, gallery, compare, embed, file & button source</summary>
+
+```markdown
+<figure><img src="../../.gitbook/assets/syntax-compare-after.png" alt="Preview" width="75%" data-align="center"><figcaption>Caption</figcaption></figure>
+
+{% gallery columns="3" %}
+<figure><img src="../../.gitbook/assets/syntax-gallery-1.png" alt="1"><figcaption>1</figcaption></figure>
+<figure><img src="../../.gitbook/assets/syntax-gallery-2.png" alt="2"><figcaption>2</figcaption></figure>
+<figure><img src="../../.gitbook/assets/syntax-gallery-3.png" alt="3"><figcaption>3</figcaption></figure>
+{% endgallery %}
+
+{% compare before="../../.gitbook/assets/syntax-compare-before.png" after="../../.gitbook/assets/syntax-compare-after.png" beforeLabel="Before" afterLabel="After" %}
+
+{% embed url="https://github.com/K3333M/yoji-docs" title="Title" description="Short summary" %}
+
+{% file src="../../.gitbook/assets/syntax-demo-chime.wav" %}
+Audio caption
+{% endfile %}
+
+{% content-ref url="notes.md" %}
+[Related Page](notes.md)
+{% endcontent-ref %}
+
+<a href="../quickstart.md" class="button primary">Primary</a>
+<a href="../guides/ai-mcp.md" class="button secondary">Secondary</a>
+```
+
+</details>
 
 ---
 
-## 10. Math Equations & Mermaid Diagrams
+## 10. Display Math & Mermaid Diagrams
 
-Block LaTeX equation (`$$...$$`):
+- **Display math (`$$...$$`)**: Rendered on demand via KaTeX. Insert with `/math`.
+- **Mermaid (` ```mermaid `)**: 10 built-in templates (flowchart, sequence, state, gantt, class, ER, mindmap, timeline, `xychart-beta`, `quadrantChart`), automatically re-themed for light/dark mode. Insert with `/mermaid`.
 
 $$
 \int_{-\infty}^{+\infty} e^{-x^2} \, dx = \sqrt{\pi}
 $$
 
-Mermaid diagrams (10 built-in templates, auto-adapting to light/dark themes):
-
 {% tabs %}
 {% tab title="Flowchart" %}
 ```mermaid
 flowchart LR
-  A[Write Markdown] --> B{Preview & Diff}
+  A[Write Markdown] --> B{Review Diff}
   B -->|Approved| C[Commit to Git]
-  C --> D[Live SSR Refresh]
+  C --> D[Live Public Site]
 ```
 {% endtab %}
 {% tab title="Timeline" %}
 ```mermaid
 timeline
-  title Documentation Roadmap
-  2026 Q1 : Lossless Editor & Git Sync
-  2026 Q2 : LANGS.md & Unified MCP
-  2026 Q3 : Metrics, Gallery, Compare & Mosaic Spoilers
+  title Documentation Evolution
+  2026 Q1 : Lossless editor & Git sync
+  2026 Q2 : LANGS.md & unified MCP
+  2026 Q3 : Metrics, gallery, compare & mosaic spoilers
 ```
 {% endtab %}
-{% tab title="XY Chart" %}
+{% tab title="Bar / Line Chart" %}
 ```mermaid
 xychart-beta
-  title "Monthly Published Pages"
+  title "Monthly Published Notes"
   x-axis [Jul, Aug, Sep, Oct, Nov, Dec]
   y-axis "Pages" 0 --> 20
   bar [6, 9, 11, 13, 15, 18]
@@ -392,3 +613,47 @@ quadrantChart
 ```
 {% endtab %}
 {% endtabs %}
+
+<details>
+<summary>View display math & Mermaid source</summary>
+
+~~~~markdown
+$$
+\int_{-\infty}^{+\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+```mermaid
+flowchart LR
+  A[Write Markdown] --> B[Commit to Git]
+```
+~~~~
+
+</details>
+
+---
+
+## Appendix: Quick Syntax Cheat Sheet
+
+| Feature | Syntax | Key Attributes / Notes |
+| :--- | :--- | :--- |
+| Auto TOC | `{% toc %}` | `minLevel="2"` `maxLevel="3"` |
+| Highlight / Color | `<mark data-bg="...">` / `<span data-color="...">` | 7 semantic palette colors |
+| Keys / Badges | `<kbd>…</kbd>` / `<span data-badge="...">` | 5 badge variants: `neutral/info/success/warning/danger` |
+| Inline Mosaic | `<span data-spoiler>…</span>` | Strictly click-to-reveal |
+| Block Mosaic | `{% spoiler label="..." %}…{% endspoiler %}` | Mixes images, text, lists & code; re-maskable |
+| Image Mosaic | `<figure><img src="..." data-spoiler="true">` | Masks image only; keeps caption readable |
+| Callout | `{% hint style="info" %}…{% endhint %}` | `info/success/warning/danger` |
+| Details | `<details><summary>…</summary>…</details>` | Add `open` to start expanded |
+| KPI Metrics | `<table data-view="metrics">…</table>` | Column 3 auto-colors `+`/`↑` green & `-`/`↓` red |
+| Card Grid | `<table data-view="cards">…</table>` | Column 1 renders as card title |
+| Multi-Column | `{% columns %}{% column %}…{% endcolumn %}{% endcolumns %}` | 2–4 columns; fits 2 side-by-side on mobile |
+| Synced Tabs | `{% tabs sync="group" %}{% tab title="..." %}…{% endtab %}{% endtabs %}` | Syncs & remembers selection by `sync` key |
+| Stepper | `{% stepper %}{% step %}…{% endstep %}{% endstepper %}` | Auto-numbered steps with connector line |
+| Rich Timeline | `{% updates %}{% update date="..." %}…{% endupdate %}{% endupdates %}` | Left date/version, right rich Markdown |
+| Code Highlight | ```` ```lang {2,4-5} ```` or `{% code highlight="2,5-6" %}` | Supports `title`, `lineNumbers`, `overflow="wrap"` |
+| Image Gallery | `{% gallery columns="3" %}…{% endgallery %}` | 2 / 3 / 4 columns with lightbox zoom |
+| Image Compare | `{% compare before="..." after="..." %}` | Optional `beforeLabel` / `afterLabel`, touch drag |
+| Bookmark / Video | `{% embed url="..." title="..." description="..." %}` | Auto-embeds YouTube / Bilibili / Vimeo |
+| Audio / Video / File | `{% file src="..." %}caption{% endfile %}` | Inline players for audio/video, download card otherwise |
+| Page Ref / Button | `{% content-ref %}` / `<a class="button primary">` | `primary` or `secondary` style |
+| Math & Diagrams | `$...$` / `$$...$$` / ```` ```mermaid ```` | KaTeX math + 10 Mermaid templates |
