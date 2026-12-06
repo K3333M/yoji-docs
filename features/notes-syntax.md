@@ -820,6 +820,7 @@ series:
 | 样式能力 | 标准语法 | 核心属性 / 备注 |
 | :--- | :--- | :--- |
 | 页内自动目录 | `{% toc %}` | `minLevel="2"` `maxLevel="3"` |
+| 自动项目/章节总览卡片 | `{% subpages %}` | `mode="auto\|groups\|children\|group"` `view="cards\|list"` `columns="2\|3"` |
 | 行内高亮 / 改色 | `<mark data-bg="...">` / `<span data-color="...">` | 支持 7 色语义色板 |
 | 按键 / 徽章 | `<kbd>…</kbd>` / `<span data-badge="...">` | 徽章 5 色：`neutral/info/success/warning/danger` |
 | 行内马赛克 | `<span data-spoiler>…</span>` | 严格点击显示，悬停不泄露 |

@@ -776,6 +776,7 @@ series:
 | Feature | Syntax | Key Attributes / Notes |
 | :--- | :--- | :--- |
 | Auto TOC | `{% toc %}` | `minLevel="2"` `maxLevel="3"` |
+| Auto Subpages / Group Cards | `{% subpages %}` | `mode="auto\|groups\|children\|group"` `view="cards\|list"` `columns="2\|3"` |
 | Highlight / Color | `<mark data-bg="...">` / `<span data-color="...">` | 7 semantic palette colors |
 | Keys / Badges | `<kbd>…</kbd>` / `<span data-badge="...">` | 5 badge variants: `neutral/info/success/warning/danger` |
 | Inline Mosaic | `<span data-spoiler>…</span>` | Strictly click-to-reveal |
