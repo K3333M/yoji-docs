@@ -66,10 +66,12 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
 | `notes_list_books` / `notes_list_workspaces` | 只读 | 列出书架上的全部书籍与可写 Git 工作区 |
 | `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | 只读 | 读取目录（`SUMMARY.md`）、多语言配置、页面原文与全文检索 |
 | `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` | 只读 | 查看未提交草稿、多语言缺译清单与公开链接 |
+| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` | 只读 | 查看书籍或单页的 Git 提交历史、指定版本原文与分享访问统计 |
 | `notes_create_book` / `notes_sync_book` | 读写 | 新建书籍或拉取远端 Git 最新提交 |
-| `notes_save_page_draft` / `notes_update_summary_draft` / `notes_delete_page_draft` | 读写 | 将改动写入草稿并自动维护 `SUMMARY.md`（不直接改仓库） |
+| `notes_rename_book` / `notes_move_book` / `notes_delete_book` | 读写 | 一步重命名书名与 Git 目录（同仓库原子迁移且分享不断链）、跨工作区迁移或移出书架 |
+| `notes_save_page_draft` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | 读写 | 将页面新建、编辑、移动/改名、删除写入草稿并同步维护 `SUMMARY.md`，或撤销未提交草稿 |
 | `notes_translate_page_draft` / `notes_configure_book_langs` | 读写 | 单页一键生成镜像译文草稿、无损开启/更新 `LANGS.md` |
-| `notes_commit_drafts` / `notes_publish_share` | 读写 | 将确认后的草稿原子提交到 Git，或发布永久公开分享链接 |
+| `notes_commit_drafts` / `notes_publish_share` / `notes_update_share` / `notes_revoke_share` | 读写 | 将确认后的草稿原子提交到 Git，或发布、修改/轮换、撤销公开分享链接 |
 
 ### 记账模块（`ledger_*`）
 

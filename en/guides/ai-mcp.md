@@ -66,10 +66,12 @@ Every tool carries a module prefix, and tokens only see and invoke tools belongi
 | `notes_list_books` / `notes_list_workspaces` | Read | List all books on your shelf and writable Git workspaces |
 | `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | Read | Inspect `SUMMARY.md`, `langs`, page Markdown, and full-text search |
 | `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` | Read | Audit pending drafts, missing translations, and active share links |
+| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` | Read | Inspect Git commit history, historical page snapshots, and share view stats |
 | `notes_create_book` / `notes_sync_book` | Write | Create a new book or sync the latest remote Git commits |
-| `notes_save_page_draft` / `notes_update_summary_draft` / `notes_delete_page_draft` | Write | Write changes to cloud drafts and update `SUMMARY.md` safely |
+| `notes_rename_book` / `notes_move_book` / `notes_delete_book` | Write | Rename book title and/or Git directory atomically (preserving shares), move across workspaces, or remove from shelf |
+| `notes_save_page_draft` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | Write | Stage page edits, renames/moves, deletions, and `SUMMARY.md` updates as cloud drafts, or discard pending drafts |
 | `notes_translate_page_draft` / `notes_configure_book_langs` | Write | Create/update mirrored translations and configure `LANGS.md` |
-| `notes_commit_drafts` / `notes_publish_share` | Write | Atomically commit approved drafts to Git or publish a public share URL |
+| `notes_commit_drafts` / `notes_publish_share` / `notes_update_share` / `notes_revoke_share` | Write | Atomically commit approved drafts to Git, or publish, update/rotate, and revoke public share URLs |
 
 ### Ledger (`ledger_*`)
 
