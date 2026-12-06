@@ -175,6 +175,29 @@ unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
 **Safety First**: Write tools follow least-privilege scoping. Notes writes default to reviewable drafts and never touch your Git history until you explicitly ask to commit. You can revoke any token instantly in the MCP Access panel.
 {% endhint %}
 
+## 4. Use Published Docs as an AI Knowledge Base
+
+Every public documentation site (`/docs/`) and password-free shared book (`/s/<token>/`) automatically exposes AI-native knowledge base endpoints—accessible in one click from the **AI** menu in the reader top bar:
+
+| Endpoint | Example URL | Best For |
+|---|---|---|
+| **`llms.txt` Index** | `/docs/llms.txt` · `/s/<token>/llms.txt` | Standard AI documentation index (supports `?lang=en`) for Cursor `@Docs`, Claude, and Perplexity |
+| **`llms-full.txt` Full Text** | `/docs/llms-full.txt` · `/s/<token>/llms-full.txt` | Complete book concatenated in `SUMMARY.md` order as clean Markdown—feed one URL into NotebookLM, Claude/ChatGPT Projects, or Dify |
+| **Raw Page Markdown** | Append `.md` to any page URL (or send `Accept: text/markdown`) | Clean raw Markdown without HTML chrome, saving context tokens |
+| **Anonymous Read-Only MCP** | `POST /docs/mcp` · `POST /s/<token>/mcp` | Zero-auth read-only MCP (`get_tree`, `search`, `read_page`)—paste straight into `mcp.json` to let any AI agent search and read the book on demand |
+
+{% code title="Connect a Public Book as a Read-Only MCP" %}
+```json
+{
+  "mcpServers": {
+    "yoji-docs": {
+      "url": "https://<your-yoji-domain>/docs/mcp"
+    }
+  }
+}
+```
+{% endcode %}
+
 {% content-ref url="../quickstart.md" %}
 [3-Minute Quick Start](../quickstart.md)
 {% endcontent-ref %}

@@ -174,3 +174,26 @@ unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
 
 **安全边界**：所有写入工具均遵循「最小权限」与「可追溯」原则。例如 `notes_*` 默认只写草稿，只有当你明确要求提交到 Git 或发布链接时，AI 才会调用 `notes_commit_drafts` / `notes_publish_share`。你也可以随时在 MCP 面板一键吊销任意令牌。
 {% endhint %}
+
+## 4. 将已发布文档直接作为 AI 知识库
+
+每一本通过小有纪发布的公开文档（系统文档站 `/docs/` 及任意无密码公开分享站 `/s/<token>/`）都原生内置了面向 AI 与 Agent 的标准知识库接口，也可在公开阅读页右上角的 **「AI 知识库」** 菜单一键复制使用：
+
+| 入口 | 地址示例 | 适用场景 |
+|---|---|---|
+| **`llms.txt` 索引** | `/docs/llms.txt` · `/s/<token>/llms.txt` | 标准 AI 文档索引（支持 `?lang=en` 切换语言），适合 Cursor `@Docs`、Claude、Perplexity 抓取 |
+| **`llms-full.txt` 全文** | `/docs/llms-full.txt` · `/s/<token>/llms-full.txt` | 按目录顺序拼接的整书纯 Markdown 全文，一个链接直接喂给 NotebookLM、ChatGPT / Claude Projects 或 Dify |
+| **单页纯 Markdown** | 任意页面 URL 后加 `.md`（或请求头 `Accept: text/markdown`） | 直接返回无 HTML 噪音的干净 Markdown 原文，大幅节省上下文 Token |
+| **免登录只读 MCP** | `POST /docs/mcp` · `POST /s/<token>/mcp` | 零鉴权只读知识库 MCP（内置 `get_tree`、`search`、`read_page`），直接填进 `mcp.json` 即可让任意 AI 客户端在线检索并翻阅整本书 |
+
+{% code title="将公开书籍接入为只读知识库 MCP" %}
+```json
+{
+  "mcpServers": {
+    "yoji-docs": {
+      "url": "https://<你的小有纪域名>/docs/mcp"
+    }
+  }
+}
+```
+{% endcode %}
