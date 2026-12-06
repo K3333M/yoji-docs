@@ -66,10 +66,10 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
 | `notes_list_books` / `notes_list_workspaces` | 只读 | 列出书架上的全部书籍与可写 Git 工作区 |
 | `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | 只读 | 读取目录（`SUMMARY.md`）、多语言配置、页面原文与全文检索 |
 | `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` | 只读 | 查看未提交草稿、多语言缺译清单与公开链接 |
-| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` | 只读 | 查看书籍或单页的 Git 提交历史、指定版本原文与分享访问统计 |
+| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` / `notes_check_links` | 只读 | 查看提交历史、指定版本原文、分享访问统计，以及书内断链与孤儿文件巡检 |
 | `notes_create_book` / `notes_sync_book` | 读写 | 新建书籍或拉取远端 Git 最新提交 |
 | `notes_rename_book` / `notes_move_book` / `notes_delete_book` | 读写 | 一步重命名书名与 Git 目录（同仓库原子迁移且分享不断链）、跨工作区迁移或移出书架 |
-| `notes_save_page_draft` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | 读写 | 将页面新建、编辑、移动/改名、删除写入草稿并同步维护 `SUMMARY.md`，或撤销未提交草稿 |
+| `notes_save_page_draft` / `notes_append_page_draft` / `notes_upload_asset` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | 读写 | 页面新建/编辑/分段追加/上传图片附件/移动改名/删除写入草稿并同步维护 `SUMMARY.md`，或撤销草稿 |
 | `notes_translate_page_draft` / `notes_configure_book_langs` | 读写 | 单页一键生成镜像译文草稿、无损开启/更新 `LANGS.md` |
 | `notes_commit_drafts` / `notes_publish_share` / `notes_update_share` / `notes_revoke_share` | 读写 | 将确认后的草稿原子提交到 Git，或发布、修改/轮换、撤销公开分享链接 |
 
@@ -77,22 +77,23 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
 
 | 工具 | 权限 | 用途 |
 |---|---|---|
-| `ledger_list_books` | 只读 | 列出个人账本与全部已加入的共享账本 |
+| `ledger_list_books` / `ledger_list_categories` | 只读 | 列出个人与共享账本，以及内置支出/收入分类列表 |
 | `ledger_list_bills` | 只读 | 按时间段、账本、分类、收支方向与关键词查询明细 |
-| `ledger_summary` | 只读 | 按月/自定义区间汇总总支出、总收入、净结余与分类排行 |
-| `ledger_add_bill` | 读写 | 从自然语言记录支出/收入（支持中文分类名模糊匹配与共享账本写入） |
-| `ledger_delete_bill` | 读写 | 按 ID 删除误记账单（个人账本采用 LWW 墓碑安全同步） |
+| `ledger_summary` / `ledger_trend` | 只读 | 汇总区间收支总额、净结余、分类排行，以及近数月收支趋势对比 |
+| `ledger_add_bill` / `ledger_batch_add_bills` | 读写 | 单笔或批量（最多 50 笔）记录支出/收入（支持中文分类名与共享账本） |
+| `ledger_update_bill` / `ledger_delete_bill` | 读写 | 修改已有账单或按 ID 删除误记账单（个人账本采用 LWW 墓碑安全同步） |
 
 ### 健康、习惯、学习与跨应用复盘（`life_*`）
 
 | 工具 | 权限 | 用途 |
 |---|---|---|
-| `life_list_items` | 只读 | 列出运动、体重、习惯、学习、纪念日条目 |
+| `life_list_items` / `life_create_item` | 只读 / 读写 | 列出运动、体重、习惯、学习、纪念日条目，或新建习惯/学习条目 |
 | `life_log_workout` / `life_workout_stats` | 读写 / 只读 | 记录跑步/游泳/力量/自由运动等运动并统计区间训练量 |
 | `life_log_weight` / `life_weight_trend` | 读写 / 只读 | 记录体重（kg）并查询近期趋势、区间极值与均值 |
 | `life_habit_checkin` / `life_habit_summary` | 读写 / 只读 | 习惯打卡与周期活跃统计 |
 | `life_log_study` / `life_study_summary` | 读写 / 只读 | 记录学习时长与要点笔记，汇总学习投入 |
-| `life_list_anniversaries` | 只读 | 查看纪念日倒数与累计天数 |
+| `life_list_anniversaries` / `life_add_anniversary` | 只读 / 读写 | 查看或新增纪念日与倒数日（支持阳历/农历与按年重复） |
+| `life_list_logs` / `life_delete_log` | 只读 / 读写 | 查询最近原始打卡明细，或按 ID 删除误记的运动/体重/习惯/学习记录 |
 | `life_overview` | 只读 | **一站式跨应用复盘聚合**：单次调用返回指定区间的收支、运动、体重、习惯、学习与近期纪念日全貌 |
 
 ## 3. 五套官方配套 Skill（直接下载）

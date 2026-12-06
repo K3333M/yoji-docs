@@ -66,10 +66,10 @@ Every tool carries a module prefix, and tokens only see and invoke tools belongi
 | `notes_list_books` / `notes_list_workspaces` | Read | List all books on your shelf and writable Git workspaces |
 | `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | Read | Inspect `SUMMARY.md`, `langs`, page Markdown, and full-text search |
 | `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` | Read | Audit pending drafts, missing translations, and active share links |
-| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` | Read | Inspect Git commit history, historical page snapshots, and share view stats |
+| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` / `notes_check_links` | Read | Inspect Git history, historical page snapshots, share view stats, and broken links / orphan pages |
 | `notes_create_book` / `notes_sync_book` | Write | Create a new book or sync the latest remote Git commits |
 | `notes_rename_book` / `notes_move_book` / `notes_delete_book` | Write | Rename book title and/or Git directory atomically (preserving shares), move across workspaces, or remove from shelf |
-| `notes_save_page_draft` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | Write | Stage page edits, renames/moves, deletions, and `SUMMARY.md` updates as cloud drafts, or discard pending drafts |
+| `notes_save_page_draft` / `notes_append_page_draft` / `notes_upload_asset` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | Write | Stage page edits, incremental appends, image/file uploads, renames, deletions, and `SUMMARY.md` updates as drafts, or discard drafts |
 | `notes_translate_page_draft` / `notes_configure_book_langs` | Write | Create/update mirrored translations and configure `LANGS.md` |
 | `notes_commit_drafts` / `notes_publish_share` / `notes_update_share` / `notes_revoke_share` | Write | Atomically commit approved drafts to Git, or publish, update/rotate, and revoke public share URLs |
 
@@ -77,22 +77,23 @@ Every tool carries a module prefix, and tokens only see and invoke tools belongi
 
 | Tool | Access | Purpose |
 |---|---|---|
-| `ledger_list_books` | Read | List your personal book and joined shared ledgers |
+| `ledger_list_books` / `ledger_list_categories` | Read | List personal & shared books and built-in expense/income categories |
 | `ledger_list_bills` | Read | Filter bills by date range, book, category, direction, or keyword |
-| `ledger_summary` | Read | Aggregate total expense, income, net balance, and top categories |
-| `ledger_add_bill` | Write | Log an expense or income from natural language (personal or shared) |
-| `ledger_delete_bill` | Write | Delete an erroneous bill by ID with LWW tombstone sync |
+| `ledger_summary` / `ledger_trend` | Read | Aggregate period expense/income/balance, top categories, and multi-month trends |
+| `ledger_add_bill` / `ledger_batch_add_bills` | Write | Log a single bill or batch-import up to 50 bills (personal or shared) |
+| `ledger_update_bill` / `ledger_delete_bill` | Write | Edit an existing bill or delete an erroneous bill by ID with LWW tombstone sync |
 
 ### Health, Habits, Study & Reviews (`life_*`)
 
 | Tool | Access | Purpose |
 |---|---|---|
-| `life_list_items` | Read | List items across workout, weight, habit, study, and anniversary |
+| `life_list_items` / `life_create_item` | Read / Write | List items across workout/weight/habit/study/anniversary, or create new habit/study items |
 | `life_log_workout` / `life_workout_stats` | Write / Read | Log any workout (including Free Workout) and compute volume stats |
 | `life_log_weight` / `life_weight_trend` | Write / Read | Log body weight (`kg`) and analyze trends, extremes, and averages |
 | `life_habit_checkin` / `life_habit_summary` | Write / Read | Record habit check-ins and summarize completion consistency |
 | `life_log_study` / `life_study_summary` | Write / Read | Log study duration/notes and aggregate learning progress |
-| `life_list_anniversaries` | Read | Inspect upcoming countdowns and elapsed milestones |
+| `life_list_anniversaries` / `life_add_anniversary` | Read / Write | Inspect or create anniversaries & countdowns (solar or lunar) |
+| `life_list_logs` / `life_delete_log` | Read / Write | List recent raw check-in logs or delete erroneous workout/weight/habit/study logs |
 | `life_overview` | Read | **Cross-app review aggregator**: fetch ledger, workouts, weight, habits, study, and upcoming anniversaries in one call |
 
 ## 3. Five Official Companion Skills (Direct Download)
