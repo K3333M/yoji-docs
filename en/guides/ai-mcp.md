@@ -170,6 +170,8 @@ unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
 {% endtabs %}
 
 {% hint style="info" %}
+**Live Streaming Writing**: When a book is open in the Web App, it automatically connects over SSE. Whenever your AI writes via `notes_save_page_draft` or `notes_append_page_draft`, updates push straight into the open page with a live typewriter animation—no manual refresh needed.
+
 **Safety First**: Write tools follow least-privilege scoping. Notes writes default to reviewable drafts and never touch your Git history until you explicitly ask to commit. You can revoke any token instantly in the MCP Access panel.
 {% endhint %}
 

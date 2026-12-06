@@ -170,5 +170,7 @@ unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
 {% endtabs %}
 
 {% hint style="info" %}
+**实时流式写作体验**：当你在网页端打开一本书时，客户端会自动建立 SSE 实时通道。AI 通过 `notes_save_page_draft` 或 `notes_append_page_draft` 写入内容时，页面无需刷新即可实时看到 AI 以打字机方式逐字写入，也可随时一键跳过动画。
+
 **安全边界**：所有写入工具均遵循「最小权限」与「可追溯」原则。例如 `notes_*` 默认只写草稿，只有当你明确要求提交到 Git 或发布链接时，AI 才会调用 `notes_commit_drafts` / `notes_publish_share`。你也可以随时在 MCP 面板一键吊销任意令牌。
 {% endhint %}
