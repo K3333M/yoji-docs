@@ -64,7 +64,7 @@ Every tool carries a module prefix, and tokens only see and invoke tools belongi
 | Tool | Access | Purpose |
 |---|---|---|
 | `notes_list_books` / `notes_list_workspaces` | Read | List all books on your shelf and writable Git workspaces |
-| `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | Read | Inspect `SUMMARY.md`, `langs`, page Markdown, and full-text search |
+| `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | Read | Inspect `SUMMARY.md`, `langs`, per-book `AGENTS.md` writing guidelines (hidden from public readers), page Markdown, and full-text search |
 | `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` | Read | Audit pending drafts, missing translations, and active share links |
 | `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` / `notes_check_links` | Read | Inspect Git history, historical page snapshots, share view stats, and broken links / orphan pages |
 | `notes_create_book` / `notes_sync_book` | Write | Create a new book or sync the latest remote Git commits |

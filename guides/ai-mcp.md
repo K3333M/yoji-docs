@@ -64,7 +64,7 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
 | 工具 | 权限 | 用途 |
 |---|---|---|
 | `notes_list_books` / `notes_list_workspaces` | 只读 | 列出书架上的全部书籍与可写 Git 工作区 |
-| `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | 只读 | 读取目录（`SUMMARY.md`）、多语言配置、页面原文与全文检索 |
+| `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | 只读 | 读取目录（`SUMMARY.md`）、多语言配置、本书专属写作规范（`AGENTS.md`）、页面原文与全文检索 |
 | `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` | 只读 | 查看未提交草稿、多语言缺译清单与公开链接 |
 | `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` / `notes_check_links` | 只读 | 查看提交历史、指定版本原文、分享访问统计，以及书内断链与孤儿文件巡检 |
 | `notes_create_book` / `notes_sync_book` | 读写 | 新建书籍或拉取远端 Git 最新提交 |
