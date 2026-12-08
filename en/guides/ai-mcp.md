@@ -1,12 +1,16 @@
 ---
 title: AI Assistant & Unified MCP
-description: Connect Claude, Cursor, or Antigravity to Yoji via the unified Remote MCP endpoint (POST /mcp) and 5 official methodology Skills.
+description: Connect Claude, Cursor, or Antigravity to Yoji via the unified Remote MCP endpoint (POST /mcp) with built-in live guides (yoji_get_guide), scoped sandboxes, and full-app tools.
 icon: spark
 ---
 
 # AI Assistant & Unified MCP
 
 Yoji includes a **platform-wide Unified Remote MCP server** (Streamable HTTP / JSON-RPC 2.0) at a single endpoint — `https://<your-yoji-domain>/mcp` — exposing **Notes, Ledger, and Health/Life** tools with zero local MCP daemon setup.
+
+{% hint style="success" %}
+**Zero-Download Built-In Guides**: Connecting `/mcp` alone is self-sufficient. The server natively exposes `yoji_get_guide(topic)` and MCP Resource `yoji://guides/{topic}` so your AI pulls the latest writing, rich-syntax, finance, and review guidelines on demand — zero idle token bloat and never out of date.
+{% endhint %}
 
 ## 1. Connect in Two Minutes
 
@@ -16,9 +20,12 @@ Yoji includes a **platform-wide Unified Remote MCP server** (Streamable HTTP / J
 
 In the Web App, open **Notes → MCP Access**:
 
-1. Give the token a clear name (e.g., `Cursor Daily Assistant` or `Weekly Review Read-Only`).
-2. Choose permission scope: **Read-only (`read`)** for querying, analytics, and reviews, or **Read & Write (`write`)** for logging bills, check-ins, and writing drafts.
-3. Select authorized app modules: **All Apps (`*`)** or any subset of **Notes (`notes`)**, **Ledger (`ledger`)**, and **Health & Life (`life`)**.
+1. Give the token a clear name (e.g., `Cursor Daily Assistant`, `AI Draft Editor`, or `Weekly Review Read-Only`).
+2. Choose from three permission tiers:
+   - **Read-only (`read`)**: Query, search, lint, and run analytics/reviews;
+   - **Draft-only (`draft`)**: Edit drafts, upload assets, and resolve in-page AI comments — **strictly blocked from Git commits, deleting books, or changing public shares**;
+   - **Read & Write (`write`)**: Full Git commits, publishing/cloning shares, logging bills, and check-ins.
+3. Select authorized app modules (**All Apps `*`** or any subset of `notes`, `ledger`, `life`), plus an optional **Book Whitelist (`spaceIds`)** to sandbox the token to specific books.
 4. Copy the generated `yjn_...` token (shown once).
 {% endstep %}
 
@@ -44,46 +51,55 @@ Configure any MCP client that supports Streamable HTTP (Claude Code, Cursor, Ant
 {% endstep %}
 
 {% step %}
-### Install the Companion Methodology Skills (Recommended)
+### Start Collaborating (Live Guides Built In)
 
-MCP gives your AI tools; **Skills teach your AI good judgment** — how to structure a book, how to avoid misclassifying internal transfers, and how to interpret 7-day rolling weight averages.
+Start chatting right away — during MCP handshake, the server provides a compact map pointing to `yoji_get_guide(topic)`. Whenever your AI needs Yoji rich-content syntax, finance rules, or review methodology, it fetches the live guide directly from the server.
 
-Download all 5 official Skills right from this page with no login required (each file automatically embeds this instance's `/mcp` endpoint):
-
-- **[Download All 5 Skills Bundle (`yoji-skills.zip`)](/docs/~skills/yoji-skills.zip)** — unzips directly into standard `yoji-*/SKILL.md` folders ready for your AI client's skills directory.
-- Or download individual `SKILL.md` files from the table below.
+Local `SKILL.md` files are now **optional** (useful only if you want implicit auto-triggering when you don't mention Yoji, or offline viewing).
 {% endstep %}
 {% endstepper %}
 
 ## 2. Unified MCP Tool Reference
 
-Every tool carries a module prefix, and tokens only see and invoke tools belonging to their authorized modules:
+Every tool carries a module prefix, and tokens automatically filter out unauthorized modules, scopes, and books:
 
-### Notes (`notes_*`)
+### Built-In Live Guides (1)
 
 | Tool | Access | Purpose |
 |---|---|---|
-| `notes_list_books` / `notes_list_workspaces` | Read | List all books on your shelf and writable Git workspaces |
-| `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | Read | Inspect `SUMMARY.md`, `langs`, per-book `AGENTS.md` writing guidelines (hidden from public readers), page Markdown, and full-text search |
-| `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` | Read | Audit pending drafts, missing translations, and active share links |
-| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` / `notes_check_links` | Read | Inspect Git history, historical page snapshots, share view stats, and broken links / orphan pages |
-| `notes_create_book` / `notes_sync_book` | Write | Create a new book or sync the latest remote Git commits |
-| `notes_rename_book` / `notes_move_book` / `notes_delete_book` | Write | Rename book title and/or Git directory atomically (preserving shares), move across workspaces, or remove from shelf |
-| `notes_save_page_draft` / `notes_append_page_draft` / `notes_upload_asset` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | Write | Stage page edits, incremental appends, image/file uploads, renames, deletions, and `SUMMARY.md` updates as drafts, or discard drafts |
-| `notes_translate_page_draft` / `notes_configure_book_langs` | Write | Create/update mirrored translations and configure `LANGS.md` |
-| `notes_commit_drafts` / `notes_publish_share` / `notes_update_share` / `notes_revoke_share` | Write | Atomically commit approved drafts to Git, or publish, update/rotate, and revoke public share URLs |
+| `yoji_get_guide` | Read | Pull the latest server-hosted methodology & rich-syntax guide (`notes` / `ledger` / `health` / `study` / `review`) on demand — no local Skill installation required |
 
-### Ledger (`ledger_*`)
+### Notes (`notes_*`, 45)
+
+| Tool | Access | Purpose |
+|---|---|---|
+| `notes_list_books` / `notes_list_workspaces` | Read | List books on your shelf and writable Git workspaces |
+| `notes_get_book_tree` / `notes_search_notes` | Read | Inspect `SUMMARY.md`, `langs`, per-book `AGENTS.md`, and search; supports `query`/`pathPrefix`/`compact` (assets hidden by default) and `search(titleOnly=true)` for focused lookup in large books |
+| `notes_read_page` / `notes_batch_read_pages` / `notes_read_section` | Read | Read single pages, batch-read up to 20 pages, or extract sections; supports `mode="raw\|clean\|outline"` and `startLine`/`endLine` slicing for distraction-free reading |
+| `notes_read_asset` | Read | Inspect `.gitbook/assets/*`: returns UTF-8 text for SVG/CSV/JSON/TXT and native MCP multimodal images for PNG/JPG/WebP/GIF |
+| `notes_get_backlinks` / `notes_check_links` / `notes_lint_book` | Read | Query backlinks/related pages, detect broken links/orphans, and lint unclosed GitBook tags, missing headings, and stale translations |
+| `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` / `notes_list_asset_locks` | Read | Audit pending drafts & origins, untranslated/stale pages, active shares, and password-locked attachments |
+| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` / `notes_get_analytics` | Read | Inspect Git history, historical page snapshots, per-share trends, and site/book-wide analytics with period-over-period comparisons |
+| `notes_patch_page_draft` | Draft | **Preferred edit tool**: targeted snippet replacement, section replacement, and frontmatter patching with `expectedHash` conflict checks and `changeNote` for block-level Accept/Reject review |
+| `notes_save_page_draft` / `notes_append_page_draft` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | Draft | Create/rewrite pages, append content, update `SUMMARY.md`, move/delete page drafts, or discard drafts |
+| `notes_list_comments` / `notes_add_comment` / `notes_resolve_comment` | Read / Draft | **In-page AI review comments**: read author review instructions anchored to paragraphs and mark them resolved after patching drafts |
+| `notes_upload_asset` / `notes_create_upload_url` | Draft | Upload small assets via Base64/`sourceUrl`, or **issue a 10-minute one-time direct upload ticket** (`curl` binary upload or browser drag-and-drop page) for large local PDFs/videos/images; both support `overwrite: true` and password locking |
+| `notes_translate_page_draft` / `notes_configure_book_langs` | Draft / Write | Generate mirrored translations and configure `LANGS.md` |
+| `notes_create_book` / `notes_sync_book` / `notes_rename_book` / `notes_move_book` / `notes_delete_book` | Write | Create books, sync remote Git, atomically rename title/folder (preserving shares), move across workspaces, or remove from shelf |
+| `notes_lock_asset` / `notes_unlock_asset` | Write | Manage download password locks on sensitive attachments (hashed server-side, never written to Git) |
+| `notes_commit_drafts` / `notes_publish_share` / `notes_update_share` / `notes_revoke_share` / `notes_clone_share` | Write | Atomically commit drafts to Git; publish/update/rotate/revoke shares (independent `downloadable` & `allowClone` toggles); one-click clone another user's cloneable share into your own library |
+
+### Ledger (`ledger_*`, 9)
 
 | Tool | Access | Purpose |
 |---|---|---|
 | `ledger_list_books` / `ledger_list_categories` | Read | List personal & shared books and built-in expense/income categories |
 | `ledger_list_bills` | Read | Filter bills by date range, book, category, direction, or keyword |
-| `ledger_summary` / `ledger_trend` | Read | Aggregate period expense/income/balance, top categories, and multi-month trends |
+| `ledger_summary` / `ledger_trend` | Read | Aggregate period expense/income/balance, top categories, **live monthly budget progress/overrun alerts & personal account balances**, plus multi-month trends |
 | `ledger_add_bill` / `ledger_batch_add_bills` | Write | Log a single bill or batch-import up to 50 bills (personal or shared) |
 | `ledger_update_bill` / `ledger_delete_bill` | Write | Edit an existing bill or delete an erroneous bill by ID with LWW tombstone sync |
 
-### Health, Habits, Study & Reviews (`life_*`)
+### Health, Habits, Study & Reviews (`life_*`, 15)
 
 | Tool | Access | Purpose |
 |---|---|---|
@@ -96,13 +112,22 @@ Every tool carries a module prefix, and tokens only see and invoke tools belongi
 | `life_list_logs` / `life_delete_log` | Read / Write | List recent raw check-in logs or delete erroneous workout/weight/habit/study logs |
 | `life_overview` | Read | **Cross-app review aggregator**: fetch ledger, workouts, weight, habits, study, and upcoming anniversaries in one call |
 
-## 3. Five Official Companion Skills (Direct Download)
+### Built-In MCP Prompts & Native Resources
 
-{% hint style="success" %}
-**All-in-One Bundle**: [Download `yoji-skills.zip` (README + all 5 Skills)](/docs/~skills/yoji-skills.zip)
+- **5 Built-In Workflow Prompts**: `notes_organize_book`, `notes_process_comments`, `notes_lint_and_fix`, `notes_translate_book`, `notes_review_with_agents`.
+- **6 Native Resource Families**: `yoji://guides/{topic}`, `yoji://notes/books`, `yoji://notes/{spaceId}/summary`, `yoji://notes/{spaceId}/agents`, `yoji://notes/{spaceId}/comments`, `yoji://notes/{spaceId}/page/{path}`, and `yoji://notes/{spaceId}/asset/{path}`.
 
-Generated live by your Yoji server with this instance's unified `/mcp` URL pre-filled.
+{% hint style="info" %}
+**Live Streaming & Block-Level Review**: Open books maintain a live SSE stream so AI draft edits appear instantly without refreshing, with clear origin badges and **per-block Accept / Reject** before committing to Git.
+
+**Safety First**: Every tool includes standard `ToolAnnotations`. For day-to-day AI editing, issue a `draft`-scoped token limited to specific `spaceIds` so AI can never push directly to Git or alter unrelated books.
 {% endhint %}
+
+## 3. Optional Offline Skills
+
+Because `/mcp` already ships live guides via `yoji_get_guide`, installing local Skills is **optional** (handy for implicit auto-triggering when you don't mention Yoji by name):
+
+- **[Download All 5 Skills Bundle (`yoji-skills.zip`)](/docs/~skills/yoji-skills.zip)** (generated live with this instance's `/mcp` URL)
 
 <table data-view="cards">
   <thead>
@@ -115,12 +140,12 @@ Generated live by your Yoji server with this instance's unified `/mcp` URL pre-f
   <tbody>
     <tr>
       <td><code>yoji-notes</code></td>
-      <td>Book information architecture, distillation from chats/docs, natural localization, restrained GitBook formatting, and draft-first commits.</td>
+      <td>Book architecture, distillation, natural localization, restrained GitBook formatting, direct large-file upload, and focused chapter reading.</td>
       <td><a href="/docs/~skills/yoji-notes/SKILL.md">Download SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-ledger</code></td>
-      <td>Accurate expense categorization, anomaly & subscription auditing, monthly financial reviews, and shared ledger reconciliation.</td>
+      <td>Expense categorization, budget & account tracking, anomaly & subscription auditing, and shared ledger reconciliation.</td>
       <td><a href="/docs/~skills/yoji-ledger/SKILL.md">Download SKILL.md</a></td>
     </tr>
     <tr>
@@ -141,9 +166,7 @@ Generated live by your Yoji server with this instance's unified `/mcp` URL pre-f
   </tbody>
 </table>
 
-### One-Line CLI Install
-
-Prefer the terminal? Pull and unpack the bundle directly into your AI client's skills folder:
+### One-Line CLI Install (Optional)
 
 {% tabs %}
 {% tab title="Claude Code" %}
@@ -169,22 +192,16 @@ unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
 {% endtab %}
 {% endtabs %}
 
-{% hint style="info" %}
-**Live Streaming Writing**: When a book is open in the Web App, it automatically connects over SSE. Whenever your AI writes via `notes_save_page_draft` or `notes_append_page_draft`, updates push straight into the open page with a live typewriter animation—no manual refresh needed.
-
-**Safety First**: Write tools follow least-privilege scoping. Notes writes default to reviewable drafts and never touch your Git history until you explicitly ask to commit. You can revoke any token instantly in the MCP Access panel.
-{% endhint %}
-
 ## 4. Use Published Docs as an AI Knowledge Base
 
-Every public documentation site (`/docs/`) and password-free shared book (`/s/<token>/`) automatically exposes AI-native knowledge base endpoints—accessible in one click from the **AI** menu in the reader top bar:
+Every documentation site (`/docs/`) and shared book (`/s/<token>/`) natively exposes AI-ready knowledge base endpoints—accessible in one click from the **AI** menu in the reader top bar:
 
 | Endpoint | Example URL | Best For |
 |---|---|---|
 | **`llms.txt` Index** | `/docs/llms.txt` · `/s/<token>/llms.txt` | Standard AI documentation index (supports `?lang=en`) for Cursor `@Docs`, Claude, and Perplexity |
 | **`llms-full.txt` Full Text** | `/docs/llms-full.txt` · `/s/<token>/llms-full.txt` | Complete book concatenated in `SUMMARY.md` order as clean Markdown—feed one URL into NotebookLM, Claude/ChatGPT Projects, or Dify |
 | **Raw Page Markdown** | Append `.md` to any page URL (or send `Accept: text/markdown`) | Clean raw Markdown without HTML chrome, saving context tokens |
-| **Anonymous Read-Only MCP** | `POST /docs/mcp` · `POST /s/<token>/mcp` | Zero-auth read-only MCP (`get_tree`, `search`, `read_page`)—paste straight into `mcp.json` to let any AI agent search and read the book on demand |
+| **Read-Only Knowledge Base MCP** | `POST /docs/mcp` · `POST /s/<token>/mcp` | 7 read-only tools: `get_tree` (`query`/`pathPrefix`), `search` (`titleOnly`), `read_page` (`mode=clean\|outline` & line range), `read_asset` (unlocked SVG/images), `get_outline`, `read_section`, and `get_backlinks`; password-protected shares also support one-click read-only Bearer tokens after unlocking |
 
 {% code title="Connect a Public Book as a Read-Only MCP" %}
 ```json
@@ -197,7 +214,3 @@ Every public documentation site (`/docs/`) and password-free shared book (`/s/<t
 }
 ```
 {% endcode %}
-
-{% content-ref url="../quickstart.md" %}
-[3-Minute Quick Start](../quickstart.md)
-{% endcontent-ref %}

@@ -1,12 +1,16 @@
 ---
 title: AI 助手与统一 MCP 接入
-description: 通过小有纪统一 Remote MCP（POST /mcp）与 5 套方法论 AI Skill，让 Claude、Cursor、Antigravity 等助手协同记账、写笔记与做周月复盘。
+description: 通过小有纪统一 Remote MCP（POST /mcp）内置云端实时指南（yoji_get_guide）、细粒度权限沙箱与全应用工具，让 Claude、Cursor、Antigravity 等助手协同记账、写笔记与做周月复盘。
 icon: spark
 ---
 
 # AI 助手与统一 MCP 接入
 
 小有纪内置了 **平台级统一 Remote MCP 服务**（基于 Streamable HTTP / JSON-RPC 2.0），通过单一端点 `https://<你的小有纪域名>/mcp` 向主流 AI 客户端开放 **笔记、记账、健康与生活记录** 全部能力，无需在本地安装或运行任何 MCP 进程。
+
+{% hint style="success" %}
+**只接 MCP 即可开箱即用，无需强制下载本地 Skill**：服务端现已内置云端实时指南工具 `yoji_get_guide(topic)` 与原生资源 `yoji://guides/{topic}`。AI 平时保持极低上下文占用，真正需要写笔记、排版富内容语法、审账单或做复盘时会自动按需拉取服务端最新版指南，彻底告别手动下载和版本过期。
+{% endhint %}
 
 ## 1. 两分钟完成接入
 
@@ -16,9 +20,12 @@ icon: spark
 
 打开网页版小有纪，进入 **笔记 → MCP 接入**（或在顶部工具栏点击 MCP 图标）：
 
-1. 为令牌命名（例如 `Cursor 日常助手` 或 `Claude 复盘专用`）。
-2. 选择读写权限：**只读（`read`）** 仅允许查询、统计与复盘；**读写（`write`）** 允许记账、打卡、写草稿与提交。
-3. 按需勾选授权的应用模块：支持 **全部应用（`*`）**，或细粒度限定为 **笔记（`notes`）**、**记账（`ledger`）**、**健康与生活（`life`）** 的任意组合。
+1. 为令牌命名（例如 `Cursor 日常助手`、`AI 审阅写手` 或 `Claude 复盘专用`）。
+2. 选择三档细粒度权限：
+   - **只读（`read`）**：仅允许查询、检索、巡检与统计复盘；
+   - **仅写草稿（`draft`）**：可改草稿、上传资源、处理页内批注，**但严格禁止提交 Git、删书或改动公开分享**，最适合放手让 AI 改稿后由你逐块审阅；
+   - **完全读写（`write`）**：允许提交 Git、发布分享、记账、打卡与管理书籍。
+3. 按需勾选授权的应用模块（**全部应用 `*`** 或 **笔记 `notes`** / **记账 `ledger`** / **健康与生活 `life`** 任意组合），并可为笔记模块进一步勾选 **书籍空间白名单（`spaceIds`）**，把 AI 限制在指定几本书内。
 4. 点击创建并复制以 `yjn_` 开头的令牌（仅展示一次）。
 {% endstep %}
 
@@ -44,46 +51,55 @@ icon: spark
 {% endstep %}
 
 {% step %}
-### 安装配套方法论 Skill（强烈推荐）
+### 开始协作（云端活指南自动按需生效）
 
-MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好这些工具**（例如怎么拆分一本结构清晰的书、怎样不误判内部转账、如何用 7 天趋势解读体重波动）。
+配置完成后直接对话即可——连接握手时服务端会下发轻量导航地图与 `yoji_get_guide` 指针，AI 在写稿、排版、审账或复盘前会自动从服务端拉取最新版方法论与富内容语法速查。
 
-无需登录即可直接在本页下载全部 5 套官方 Skill（已自动写入当前站点的统一 `/mcp` 地址）：
-
-- **[一键打包下载全部 5 套 Skill（`yoji-skills.zip`）](/docs/~skills/yoji-skills.zip)** — 解压后即标准的 `yoji-*/SKILL.md` 目录结构，直接放入 AI 客户端的 skills 目录即可生效。
-- 也可在下方「五套官方配套 Skill」中按需单独下载任意一份 `SKILL.md`。
+如果你希望在**未提及“小有纪 / Yoji”**时也能隐式自动触发，或在离线/弱客户端环境做兜底，仍可在下方按需下载可选的本地 `SKILL.md`。
 {% endstep %}
 {% endstepper %}
 
 ## 2. 统一 MCP 工具全景
 
-所有工具按应用加统一前缀，令牌未授权的模块既不会出现在 `tools/list` 中，也无法被调用：
+所有工具按应用加统一前缀，令牌未授权的模块、权限或书籍空间会自动裁剪并拦截：
 
-### 笔记模块（`notes_*`）
+### 平台内置云端指南（1 个）
+
+| 工具 | 权限 | 用途 |
+|---|---|---|
+| `yoji_get_guide` | 只读 | 按需拉取服务端最新官方方法论与富内容语法速查（`notes` / `ledger` / `health` / `study` / `review`），自动按令牌授权模块裁剪，免下载本地 Skill |
+
+### 笔记模块（`notes_*`，45 个）
 
 | 工具 | 权限 | 用途 |
 |---|---|---|
 | `notes_list_books` / `notes_list_workspaces` | 只读 | 列出书架上的全部书籍与可写 Git 工作区 |
-| `notes_get_book_tree` / `notes_read_page` / `notes_search_notes` | 只读 | 读取目录（`SUMMARY.md`）、多语言配置、本书专属写作规范（`AGENTS.md`）、页面原文与全文检索 |
-| `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` | 只读 | 查看未提交草稿、多语言缺译清单与公开链接 |
-| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` / `notes_check_links` | 只读 | 查看提交历史、指定版本原文、分享访问统计，以及书内断链与孤儿文件巡检 |
-| `notes_create_book` / `notes_sync_book` | 读写 | 新建书籍或拉取远端 Git 最新提交 |
-| `notes_rename_book` / `notes_move_book` / `notes_delete_book` | 读写 | 一步重命名书名与 Git 目录（同仓库原子迁移且分享不断链）、跨工作区迁移或移出书架 |
-| `notes_save_page_draft` / `notes_append_page_draft` / `notes_upload_asset` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | 读写 | 页面新建/编辑/分段追加/上传图片附件/移动改名/删除写入草稿并同步维护 `SUMMARY.md`，或撤销草稿 |
-| `notes_translate_page_draft` / `notes_configure_book_langs` | 读写 | 单页一键生成镜像译文草稿、无损开启/更新 `LANGS.md` |
-| `notes_commit_drafts` / `notes_publish_share` / `notes_update_share` / `notes_revoke_share` | 读写 | 将确认后的草稿原子提交到 Git，或发布、修改/轮换、撤销公开分享链接 |
+| `notes_get_book_tree` / `notes_search_notes` | 只读 | 获取目录（`SUMMARY.md`）、多语言配置、`AGENTS.md` 与全书搜索；大书定位章节支持 `query` / `pathPrefix` / `compact`（默认隐藏资源列表避免刷屏）及 `search(titleOnly=true)` |
+| `notes_read_page` / `notes_batch_read_pages` / `notes_read_section` | 只读 | 读取单页、批量扫多页（最多 20 页）或按标题精读小节；支持 `mode="raw\|clean\|outline"`、`startLine`/`endLine` 行切片，纯阅读零排版干扰 |
+| `notes_read_asset` | 只读 | 读取 `.gitbook/assets/*` 资源：SVG/CSV/JSON/TXT 返回原文，位图图片直接返回 MCP 多模态图块供模型看图 |
+| `notes_get_backlinks` / `notes_check_links` / `notes_lint_book` | 只读 | 反向链接图谱查询、断链与孤儿页巡检，以及全书语法块/缺标题/滞后译文全面体检 |
+| `notes_list_drafts` / `notes_list_untranslated_pages` / `notes_list_shares` / `notes_list_asset_locks` | 只读 | 查看未提交草稿与来源、多语言缺译及滞后页、分享链接清单、附件下载密码锁清单 |
+| `notes_get_history` / `notes_read_page_at` / `notes_get_share_stats` / `notes_get_analytics` | 只读 | 查看提交历史、历史版本原文、单条分享趋势，以及全站/单书浏览分析与环比对比 |
+| `notes_patch_page_draft` | 草稿 | **推荐编辑方式**：精确片段替换、按标题小节替换、局部修改 frontmatter，支持 `expectedHash` 乐观锁与 `changeNote` 供网页端逐块 Accept/Reject 审阅 |
+| `notes_save_page_draft` / `notes_append_page_draft` / `notes_update_summary_draft` / `notes_move_page_draft` / `notes_delete_page_draft` / `notes_discard_draft` | 草稿 | 新建或整页改写、文末追加、维护 `SUMMARY.md`、移动/删除页面草稿或撤销草稿 |
+| `notes_list_comments` / `notes_add_comment` / `notes_resolve_comment` | 只读 / 草稿 | **页内 AI 批注双向闭环**：读取作者在段落旁留下的批注指令，改完草稿后一键标记已解决 |
+| `notes_upload_asset` / `notes_create_upload_url` | 草稿 | 小文件支持 Base64 / `sourceUrl` 上传；**本地大文件（PDF/视频/大图）可签发 10 分钟一次性直传上传券**（终端 `curl` 二进制直传或浏览器拖拽页，零上下文膨胀）；均支持 `overwrite: true` 原地覆盖与上传即上锁 |
+| `notes_translate_page_draft` / `notes_configure_book_langs` | 草稿 / 读写 | 单页一键生成镜像译文草稿、无损开启或调整 `LANGS.md` |
+| `notes_create_book` / `notes_sync_book` / `notes_rename_book` / `notes_move_book` / `notes_delete_book` | 读写 | 新建书籍、同步远端、一步重命名书名与 Git 目录（分享不断链）、跨工作区迁移或删除 |
+| `notes_lock_asset` / `notes_unlock_asset` | 读写 | 为指定附件单独设置或移除下载密码锁（密码仅服务端哈希存库，不进 Git） |
+| `notes_commit_drafts` / `notes_publish_share` / `notes_update_share` / `notes_revoke_share` / `notes_clone_share` | 读写 | 将审阅后的草稿原子提交到 Git；发布/更新/轮换/撤销分享（支持独立 `downloadable` 与 `allowClone` 开关）；一键将他人允许转存的分享复制到自己笔记库 |
 
-### 记账模块（`ledger_*`）
+### 记账模块（`ledger_*`，9 个）
 
 | 工具 | 权限 | 用途 |
 |---|---|---|
 | `ledger_list_books` / `ledger_list_categories` | 只读 | 列出个人与共享账本，以及内置支出/收入分类列表 |
 | `ledger_list_bills` | 只读 | 按时间段、账本、分类、收支方向与关键词查询明细 |
-| `ledger_summary` / `ledger_trend` | 只读 | 汇总区间收支总额、净结余、分类排行，以及近数月收支趋势对比 |
+| `ledger_summary` / `ledger_trend` | 只读 | 汇总收支总额、净结余、分类排行、大额 Top，**自动附带已配置的月度预算剩余/超支预警与各账户实时余额**，以及近数月收支趋势 |
 | `ledger_add_bill` / `ledger_batch_add_bills` | 读写 | 单笔或批量（最多 50 笔）记录支出/收入（支持中文分类名与共享账本） |
 | `ledger_update_bill` / `ledger_delete_bill` | 读写 | 修改已有账单或按 ID 删除误记账单（个人账本采用 LWW 墓碑安全同步） |
 
-### 健康、习惯、学习与跨应用复盘（`life_*`）
+### 健康、习惯、学习与跨应用复盘（`life_*`，15 个）
 
 | 工具 | 权限 | 用途 |
 |---|---|---|
@@ -96,13 +112,24 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
 | `life_list_logs` / `life_delete_log` | 只读 / 读写 | 查询最近原始打卡明细，或按 ID 删除误记的运动/体重/习惯/学习记录 |
 | `life_overview` | 只读 | **一站式跨应用复盘聚合**：单次调用返回指定区间的收支、运动、体重、习惯、学习与近期纪念日全貌 |
 
-## 3. 五套官方配套 Skill（直接下载）
+### 内置 MCP Prompts 与原生 Resources
 
-{% hint style="success" %}
-**打包下载全部 Skill**：[下载 `yoji-skills.zip`（含 README 与全部 5 套 Skill）](/docs/~skills/yoji-skills.zip)
+支持 MCP Prompts 与 Resources 的客户端（如 Claude Code、Cursor、Antigravity）可直接使用斜杠工作流与 `@` 上下文挂载：
 
-所有下载文件均由当前小有纪站点实时生成，已自动填充本站的统一 MCP 端点，开箱即用。
+- **5 个内置写作工作流（Prompts）**：`notes_organize_book`（整理目录）、`notes_process_comments`（批量处理页内批注）、`notes_lint_and_fix`（体检并修复）、`notes_translate_book`（整书增量翻译）、`notes_review_with_agents`（对照 `AGENTS.md` 审阅全书）。
+- **6 类原生资源（Resources）**：`yoji://guides/{topic}`（云端实时指南）、`yoji://notes/books`、`yoji://notes/{spaceId}/summary`、`yoji://notes/{spaceId}/agents`、`yoji://notes/{spaceId}/comments`、`yoji://notes/{spaceId}/page/{path}` 与 `yoji://notes/{spaceId}/asset/{path}`。
+
+{% hint style="info" %}
+**实时流式写作与逐块审阅**：打开网页端书籍工作区时会自动建立 SSE 实时通道。AI 写入或局部修改草稿时，页面无需刷新即可实时看到变更；审阅面板会对 AI 改动提供清晰的来源标注与**逐块 Accept / Reject**，确认无误后再提交到 Git。
+
+**安全边界**：所有工具均附带 `ToolAnnotations`（只读/危险操作标注）。建议日常给 AI 签发 `draft` 仅草稿权限 + 指定书籍白名单，彻底杜绝误提交或越权改写。
 {% endhint %}
+
+## 3. 可选离线 Skill（免装也可用）
+
+接入 `/mcp` 已自带最新云端指南（`yoji_get_guide`）。以下 5 套离线 `SKILL.md` 为**可选项**，适合希望在对话里未提及“小有纪”时也能自动触发、或离线查看方法论的用户：
+
+- **[打包下载全部 5 套 Skill（`yoji-skills.zip`）](/docs/~skills/yoji-skills.zip)**（服务端实时生成，自动写入当前站点 `/mcp` 地址）
 
 <table data-view="cards">
   <thead>
@@ -115,12 +142,12 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
   <tbody>
     <tr>
       <td><code>yoji-notes</code></td>
-      <td>信息架构拆书、去水重构、多语言地道意译与 GitBook 富内容克制排版；默认先写草稿供审阅再提交。</td>
+      <td>信息架构拆书、去水重构、多语言地道意译、GitBook 富内容克制排版、大文件直传与降噪查章。</td>
       <td><a href="/docs/~skills/yoji-notes/SKILL.md">下载 SKILL.md</a></td>
     </tr>
     <tr>
       <td><code>yoji-ledger</code></td>
-      <td>高频生活消费准确归类、异常大额与订阅审计、月度收支复盘与多人共享账本对账。</td>
+      <td>高频生活消费准确归类、预算与账户余额监控、异常大额与订阅审计、多人共享账本对账。</td>
       <td><a href="/docs/~skills/yoji-ledger/SKILL.md">下载 SKILL.md</a></td>
     </tr>
     <tr>
@@ -141,9 +168,7 @@ MCP 只负责「让 AI 能调用工具」，而 **Skill 教会 AI 怎么用好�
   </tbody>
 </table>
 
-### 命令行一键安装
-
-习惯终端的用户，可以直接用 `curl` 拉取并解压到对应 AI 工具的 skills 目录：
+### 命令行一键安装（可选）
 
 {% tabs %}
 {% tab title="Claude Code" %}
@@ -169,22 +194,16 @@ unzip -o /tmp/yoji-skills.zip 'yoji-*' -d .agents/skills
 {% endtab %}
 {% endtabs %}
 
-{% hint style="info" %}
-**实时流式写作体验**：当你在网页端打开一本书时，客户端会自动建立 SSE 实时通道。AI 通过 `notes_save_page_draft` 或 `notes_append_page_draft` 写入内容时，页面无需刷新即可实时看到 AI 以打字机方式逐字写入，也可随时一键跳过动画。
-
-**安全边界**：所有写入工具均遵循「最小权限」与「可追溯」原则。例如 `notes_*` 默认只写草稿，只有当你明确要求提交到 Git 或发布链接时，AI 才会调用 `notes_commit_drafts` / `notes_publish_share`。你也可以随时在 MCP 面板一键吊销任意令牌。
-{% endhint %}
-
 ## 4. 将已发布文档直接作为 AI 知识库
 
-每一本通过小有纪发布的公开文档（系统文档站 `/docs/` 及任意无密码公开分享站 `/s/<token>/`）都原生内置了面向 AI 与 Agent 的标准知识库接口，也可在公开阅读页右上角的 **「AI 知识库」** 菜单一键复制使用：
+每一本通过小有纪发布的文档（系统文档站 `/docs/` 及任意公开/加密分享站 `/s/<token>/`）都原生内置了面向 AI 与 Agent 的标准知识库接口，可在阅读页右上角的 **「AI 知识库」** 菜单一键复制使用：
 
 | 入口 | 地址示例 | 适用场景 |
 |---|---|---|
 | **`llms.txt` 索引** | `/docs/llms.txt` · `/s/<token>/llms.txt` | 标准 AI 文档索引（支持 `?lang=en` 切换语言），适合 Cursor `@Docs`、Claude、Perplexity 抓取 |
 | **`llms-full.txt` 全文** | `/docs/llms-full.txt` · `/s/<token>/llms-full.txt` | 按目录顺序拼接的整书纯 Markdown 全文，一个链接直接喂给 NotebookLM、ChatGPT / Claude Projects 或 Dify |
 | **单页纯 Markdown** | 任意页面 URL 后加 `.md`（或请求头 `Accept: text/markdown`） | 直接返回无 HTML 噪音的干净 Markdown 原文，大幅节省上下文 Token |
-| **免登录只读 MCP** | `POST /docs/mcp` · `POST /s/<token>/mcp` | 零鉴权只读知识库 MCP（内置 `get_tree`、`search`、`read_page`），直接填进 `mcp.json` 即可让任意 AI 客户端在线检索并翻阅整本书 |
+| **只读知识库 MCP** | `POST /docs/mcp` · `POST /s/<token>/mcp` | 7 个只读工具：`get_tree`（支持 `query`/`pathPrefix` 筛选）、`search`（支持 `titleOnly`）、`read_page`（支持 `mode=clean\|outline` 与行切片）、`read_asset`（看公开 SVG/截图，严格拦截加密锁附件）、`get_outline`、`read_section`、`get_backlinks`；加密分享在浏览器解锁后也可一键复制带只读令牌的配置 |
 
 {% code title="将公开书籍接入为只读知识库 MCP" %}
 ```json
