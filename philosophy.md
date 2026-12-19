@@ -1,60 +1,63 @@
 ---
-title: 设计理念与五大优势
-description: 深入了解小有纪的「轻芽系」克制美学、L0–L4 数据私有化光谱、全端原生轻壳、双旗舰应用与 AI 开放生态优势。
-icon: flag
+title: 设计原则与架构概览
+description: 了解小有纪的产品设计原则、全栈系统架构图、前端 8 层目录职责与 CI 强制守护的四条架构边界。
+icon: layers
 ---
 
-# 设计理念与五大优势
+# 设计原则与架构概览
 
-个人成长、财务、知识与手帐记忆往往要陪伴你数年甚至十年。小有纪在产品与工程上刻意做减法，守住五条核心原则，从而在「好用、隐私自主、全端顺滑、面向 AI 时代、极简自建」之间取得平衡。
+本章面向希望深入理解系统内部结构、参与二次开发或评估长期可维护性的开发者与技术用户。
 
-## 1. 五条核心设计理念
+## 1. 产品设计原则
 
-<table data-view="cards">
-  <thead>
-    <tr>
-      <th>理念</th>
-      <th>为什么这样做</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>轻芽系 · 温柔克制</strong></td>
-      <td>采用低饱和度的奶油纸面与自然草木绿，支持浅色 / 深色 / 跟随系统多套主题（含手帐深色纸面自适应）；拒绝断签惩罚、红点催促与弹窗打扰，只给安静、可持续的正向反馈。</td>
-    </tr>
-    <tr>
-      <td><strong>数据私有化 · L0–L4 自由选择</strong></td>
-      <td>所有核心记录优先落在本机分片存储；你可以停留在纯本地（L0），也可一键接入统一 <strong>BYOS Vault（WebDAV / S3 + 客户端 AES-256-GCM 零知识加密）</strong>、三分钟 Docker 自建，或以标准 Markdown 存放在自己的 Git 仓库与 Immich 相册。</td>
-    </tr>
-    <tr>
-      <td><strong>全端原生 · 官方壳直连自建</strong></td>
-      <td>以 Tauri v2 覆盖 macOS / Windows / Linux / Android / iOS，再辅以 Web / PWA 与微信小程序；官方壳首次启动即可在「本地离线 / 自建服务 / 官方云」间任选且随时可切换，自建直连免配 CORS。</td>
-    </tr>
-    <tr>
-      <td><strong>应用商店式组合 · 首页归你</strong></td>
-      <td>双旗舰（Git 笔记 & A5 手帐）与生活记录应用按需启停；支持后台声明式 JSON 零代码热上架新模块；首页小组件与「今日小事」全由你亲手编排，移出展示绝不等于删除历史数据。</td>
-    </tr>
-    <tr>
-      <td><strong>开放 AI 生态 · 边界纯净</strong></td>
-      <td>统一 Remote MCP（OAuth 2.1 + 细粒度令牌）开放 70+ 工具贯通四大应用，公开文档自带 <code>llms.txt</code> 与只读 MCP；前端 8 层语义目录与 CI 边界守护确保长期演进不腐化。</td>
-    </tr>
-  </tbody>
-</table>
+小有纪在产品层面守住四条基线：
 
-## 2. 相比传统工具的核心优势
+- **克制反馈（Soft Growth）**：采用低饱和度的纸面与草木绿配色，提供浅色 / 深色 / 跟随系统主题与自适应深色手帐纸面；不引入断签惩罚、红点催促或弹窗打扰。
+- **离线优先与数据主权**：所有记录先落本机分片存储，并由用户自由选择纯本地、BYOS 端到端加密、自建后端或 Git / Immich 专业仓库。
+- **按需组合**：应用模块按需启停；新模块不擅自修改用户首页；移出首页展示永不删除历史数据。
+- **开放标准优先**：笔记采用标准 Git + Markdown、公开文档输出 `llms.txt`、AI 协同采用标准 Remote MCP（OAuth 2.1 + Streamable HTTP）。
 
-| 对比维度 | 传统云端记录 / 笔记工具 | 小有纪（Yoji） |
-|---|---|---|
-| **数据归属** | 绑定厂商账号，格式私有、导出残缺或需付费解锁 | 纯本地、统一 BYOS Vault（客户端 AES-256-GCM 零知识加密，兼顾记录与手帐照片）、私有 PostgreSQL、原生 Git / Immich 自由组合 |
-| **跨端与自建配合** | 自建项目往往只有网页端，或需要自己折腾证书与编译 App | **官方全端原生壳（Tauri v2 覆盖五大平台）开箱直连自建服务**，免配 CORS，随时切换连接模式 |
-| **重磅应用深度** | 要么只有单薄卡片笔记，要么只有单一记账/打卡 | **Git 知识库笔记 + A5 纸面图文手帐** 双旗舰并立，同时融合智能记账、习惯、运动、体重、学习与协作小组 |
-| **拓展能力** | 功能写死在发版周期里，想要新记录项只能干等 | 应用商店按需启停 + **后台声明式 JSON 零代码热上架** + 隔离式 TypeScript SDK 模块架构 |
-| **AI 开放度** | 封闭内置聊天框，绑定厂商模型或按次计费 | 开放 **平台级统一 Remote MCP（70+ 工具，OAuth 2.1 / PAT）** + 内置云端指南 + `llms.txt`；记账支持任意 OpenAI 兼容 API 或离线 OCR + GGUF |
-| **私有化运维** | 多服务编排繁琐、改配置反复重启、内存占用高 | 单容器 All-in-One（API + `/admin` + Landing + Web H5 + `/docs` + `/s`），基础内存 `< 150 MB`，配置在线热生效 |
+## 2. 系统总体架构
 
-## 3. 适合哪些人？
+```mermaid
+flowchart LR
+    U["全端客户端<br/>Tauri v2 (macOS/Win/Linux/Android/iOS)<br/>Web PWA · 微信小程序"] --> H["小有纪宿主运行时<br/>应用商店 · 首页小组件 · 本地分片 · 同步队列"]
+    H --> F1["知识与手帐<br/>Git 笔记 · A5 图文手帐"]
+    H --> F2["生活与协作模块<br/>智能记账 · 习惯 · 运动 · 体重 · 学习 · 纪念日 · 小组 · 计分板 · 远程 JSON"]
+    H -->|原生桥接 / HTTPS 增量同步| API["Go All-in-One 后端<br/>REST API · /admin · /docs · /s SSR"]
+    H -->|统一 BYOS Vault (AES-256-GCM)| BYOS["个人存储与相册<br/>WebDAV / S3 / Immich"]
+    AI["AI 客户端<br/>Claude / Cursor / Antigravity"] -->|OAuth 2.1 / PAT| MCP["统一 Remote MCP<br/>POST /mcp (70+ 工具)"]
+    MCP --> API
+    API --> DB["PostgreSQL 16"]
+    API <--> GIT["Git 平台<br/>GitHub / Gitea / GitLab / Gitee"]
+```
 
-- **想要「少而精」生活与知识工作台的日常用户**：用一套审美统一的全端工具替代七八个割裂的笔记、手帐、记账、打卡与倒数日 App。
-- **重视隐私与长期归档的自建玩家 / NAS 用户**：3 分钟 Docker 拉起自己的实例，或直接绑定 NAS WebDAV / S3 / Immich / Git，官方全端客户端即连即用。
-- **AI 时代的高效创作者与记录者**：在 Claude、Cursor、Antigravity 中自然对话即可写书翻译、记手帐、审预算与生成跨应用周/月复盘。
-- **有定制需求的开发者**：既可以通过声明式 JSON 零代码热上架新应用，也可以在清晰边界下扩展全端功能模块。
+## 3. 工程分层与四条架构边界
+
+前端源码与全端壳按职责划分为清晰目录，由 `scripts/check-boundaries.mjs` 在 CI 中自动阻断违规反向依赖：
+
+```text
+apps/tauri/     # Tauri v2 全端原生壳（macOS / Windows / Linux / Android / iOS）
+releases/       # 标准化发版产物归档（按 v<ver>/ 生成 SHA256SUMS.txt 与 manifest.json）
+server/         # Go All-in-One 后端（API / MCP / SSR 文档 / 统一存储与认证）
+src/
+├── ui/         # 纯展示设计原语与样式令牌（零业务、Store 或平台依赖）
+├── host/       # 宿主外壳、宽屏布局与通用业务容器
+├── engine/     # 核心运行时 SDK、领域逻辑、状态存储（含统一 Vault 适配器）与同步引擎
+├── platform/   # 跨端适配层（Web H5 / Tauri v2 原生桥接 / 微信小程序）
+├── modules/    # 完全隔离的功能模块（笔记、手帐、记账、习惯、运动等）
+├── pages/      # 主包 Tab 页面
+├── subpages/   # 独立分包二级页面
+└── static/     # 静态资源
+```
+
+### 四条强制架构边界
+
+1. **宿主不感知具体应用**：宿主代码禁止出现 `moduleId === 'ledger'` 等硬编码分支，特殊行为一律通过模块 `manifest` 声明。
+2. **数据只经 `ModuleContext` 流动**：模块之间禁止互相 `import`，只能通过 `@/engine/runtime/sdk`、`@/engine/runtime/sdk-ui` 与 `@/ui/*` 原语访问宿主；跨模块数据共享仅通过具名公共指标（如 `ctx.metrics('weight')`）。
+3. **首页不自动注入新应用数据**：首页小组件与「今日小事」均由用户主动编排。
+4. **移除展示 ≠ 删除数据**：从首页移出小组件或停用应用入口，永不触碰模块业务数据。
+
+{% content-ref url="guides/module-dev.md" %}
+[下一步：应用商店扩展与模块开发](guides/module-dev.md)
+{% endcontent-ref %}

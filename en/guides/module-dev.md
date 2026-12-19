@@ -1,43 +1,16 @@
 ---
-title: App Store Extensions & Module Development
-description: Understand Yoji's Module + Widget + Host runtime, hot-deployed declarative JSON remote modules, built-in module conventions, and Tauri v2 cross-platform release packaging.
+title: App Store Extensions & Module Dev
+description: Ship no-code declarative JSON remote modules, build isolated TypeScript modules, and package signed cross-platform Tauri v2 releases.
 icon: terminal
 ---
 
-# App Store Extensions & Module Development
+# App Store Extensions & Module Dev
 
-Under the hood, Yoji is a **modular tracking runtime**: the host provides items, logs, schedules, goals, forms, sharded storage, and sync; each domain app lives as an isolated module communicating strictly through the runtime SDK.
+Yoji supports two extension paths: **no-code declarative JSON remote modules** for lightweight trackers, and **built-in TypeScript modules** for rich custom views. Review [Design Principles & Architecture](../philosophy.md) first for layer boundaries.
 
-## 1. Four Architectural Boundaries
+## 1. Declarative Remote Modules (No Client Release Needed)
 
-Enforced automatically in CI by `scripts/check-boundaries.mjs`:
-
-1. **The host never knows concrete module IDs**: No `moduleId === 'ledger'` conditionals in host code; capabilities are declared in each module's `manifest`.
-2. **Data flows strictly through `ModuleContext`**: Modules never import each other and access the host only via `@/engine/runtime/sdk`, `@/engine/runtime/sdk-ui`, and pure UI primitives in `@/ui/*`; cross-module sharing uses named public metrics (`ctx.metrics('weight')`).
-3. **Home stays clean by default**: New modules never inject cards into a user's home screen automatically.
-4. **Unpinning is never deletion**: Removing a widget or unpinning an item only changes layout metadata.
-
-### Eight-Layer Frontend Structure
-
-`src/` is organized into 8 clean top-level semantic layers enforced automatically by `scripts/check-boundaries.mjs`:
-
-```text
-apps/tauri/     # Tauri v2 native shell (macOS / Windows / Linux / Android / iOS)
-releases/       # Standardized release archives (releases/v<ver>/ + SHA256SUMS.txt & manifest.json)
-src/
-├── ui/         # Pure visual design primitives & style tokens (zero store/business imports)
-├── host/       # Responsive app shell, layout primitives & shared host containers
-├── engine/     # Core runtime SDK, domain logic, unified Vault storage & sync engine
-├── platform/   # Cross-platform adapters (Web H5 / Tauri v2 native bridge / WeChat MP)
-├── modules/    # Isolated feature modules (Notes, Journal, Ledger, Habit, Workout, etc.)
-├── pages/      # Main-bundle tab pages
-├── subpages/   # Subpackage secondary pages
-└── static/     # Static assets
-```
-
-## 2. Declarative Remote Modules (No Client Release Needed)
-
-Need a new tracking app (reading log, hydration, meditation)? Publish pure declarative JSON under `/admin/` → **Apps → Module Configs** and clients pick it up live on next launch:
+For form- or check-in-based trackers (reading logs, hydration, meditation), publish declarative JSON in `/admin/` under **Apps → Module Configs** and clients load it live:
 
 {% code title="reading-module.json" lineNumbers="true" %}
 ```json
@@ -72,13 +45,13 @@ Need a new tracking app (reading log, hydration, meditation)? Publish pure decla
 ```
 {% endcode %}
 
-- **Supported**: Templates, dynamic forms (including `group` repeaters), daily/weekly/cycle goals, reading metrics, sanitized inline SVG icons, and admin config flags.
-- **Built-In Patches (`patch: true`)**: Adjust templates, options, or copy on built-in modules without shipping a new client build.
-- **Gradual Rollout**: Test on Web for your own UID whitelist first, then expand rollout percentage across platforms.
+- **Capabilities**: Templates, dynamic forms (including `group` repeaters), daily/weekly/cycle goals, reading metrics, sanitized inline SVG icons, and admin config flags.
+- **Built-In Patches (`patch: true`)**: Adjust templates or copy on built-in modules without shipping a new client build.
+- **Gradual Rollout**: Verify on Web for whitelisted UIDs before rolling out broadly.
 
-## 3. Built-In Modules & Local Dev Loop
+## 2. Built-In Module Conventions
 
-When an app needs custom pages, home widgets (`widgets.tsx`), bottom tabs (`tab.tsx`), or fine-grained cloud APIs (`permissions`), add it under `src/modules/<id>/`:
+Create a module under `src/modules/<id>/` when you need custom UI pages, Home widgets (`widgets.tsx`), pinnable bottom tabs (`tab.tsx`), or fine-grained backend permissions:
 
 ```text
 src/modules/<id>/
@@ -108,13 +81,24 @@ pnpm gen
 
 # 4. Run full CI verification (codegen, boundaries, types, lint, tests, bundle size)
 pnpm ci:check
+```
 
-# 5. Sync version across platforms and archive native installers into releases/v<ver>/
+## 3. Version Sync & Cross-Platform Release Packaging
+
+Use the repository's standardized scripts to sync versions across all platforms and archive installers into `releases/v<version>/` with `SHA256SUMS.txt` and `manifest.json`:
+
+```bash
+# 1. Sync version across package.json, tauri.conf.json, Cargo.toml, and Go backend
 pnpm version:sync 1.7.8
+
+# 2. Build and archive native installers into releases/v1.7.8/
 pnpm build:tauri:macos
 pnpm build:tauri:android
+pnpm build:tauri:windows
+pnpm build:tauri:linux
+pnpm build:tauri:ios
 ```
 
 {% hint style="info" %}
-For the full documentation hub, unified storage spec, multi-platform release guide, and `ModuleContext` contract, see `docs/README.md`, `docs/STORAGE.md`, `docs/RELEASE.md`, `docs/MODULES.md`, and `docs/ARCHITECTURE.md` in the source repository.
+Deep engineering specs (`docs/README.md`, `docs/STORAGE.md`, `docs/AI_MCP.md`, `docs/RELEASE.md`, `docs/MODULES.md`, `docs/ARCHITECTURE.md`) are maintained in the source repository under `docs/`.
 {% endhint %}

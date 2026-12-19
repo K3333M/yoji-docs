@@ -1,78 +1,73 @@
 ---
 title: 3-Minute Quick Start
-description: Get up and running with Yoji in 3 minutes — native apps across 5 OSes or Web, Local/Self-Hosted/Official connection modes, home widgets, and multi-device sync.
-icon: compass
+description: Launch Yoji, enable only the apps you need, arrange your home widgets, and optionally turn on multi-device sync.
+icon: zap
 ---
 
 # 3-Minute Quick Start
 
-Yoji is built for **zero-friction starts and progressive opt-in**: open a native app or browser and start recording locally immediately. Switch to your own BYOS vault, self-hosted server, or cloud sync whenever you are ready.
+Yoji is **offline-first** by default: start recording immediately on your device with zero account, then opt into BYOS sync, self-hosting, collaboration, or AI whenever you want.
 
-## 1. Choose Your Platform
+## 1. Choose Your Entry Point
 
 {% tabs %}
-{% tab title="Native Clients (Recommended)" %}
-Install the lightweight **Tauri v2 native app** on **macOS, Windows, Linux, Android, or iOS**:
+{% tab title="Desktop & Mobile Native Apps" %}
+Install the Tauri v2 client for **macOS, Windows, Linux, Android, or iOS**. On first launch, choose your connection mode:
 
-- **Pick Your Mode on First Launch**: Choose **Local-Only**, **Connect to Self-Hosted Server** (zero CORS configuration needed), or **Official Cloud**.
-- **Switch Anytime**: Changed your mind later? Switch modes or server URLs anytime under **Settings → Server & Connection**.
-- **Native Polish**: Unified app icon across all OSes, pinch-zoom protection on mobile, and device-aware QR sign-in prompts (`macOS Desktop`, `Android App`, etc.).
+1. **Local-Only**: Enter immediately with all data stored strictly on your device.
+2. **Self-Hosted Backend**: Enter your instance URL (e.g., `https://yoji.example.com`) — native clients connect directly without browser CORS issues.
+3. **Official Cloud**: Start with zero-ops hosted sync and collaboration.
+
+> Switch modes anytime later under **Settings → Server & Connection**.
 {% endtab %}
 {% tab title="Web App (Zero Install)" %}
-Open your Yoji site and click the primary button to enter the workspace (`/#/`):
+Open your Yoji URL in any modern browser and click **Enter App**:
 
-- **Desktop Widescreen (≥ 900px)**: Persistent sidebar navigation, keyboard shortcuts, and full support for **Git Notes**, **A5 Paper Journal**, and **MCP Token Management**.
-- **Mobile Browser**: Single-column mobile shell with PWA home-screen install and browser Web Push reminders.
-- **Return to Product Home**: Click the Yoji logo at the top-left of the sidebar anytime to return to `/`.
+- **Desktop Widescreen (≥ 900px)**: Persistent sidebar with full support for Git Notes, A5 Paper Journal, and MCP management.
+- **Mobile Browser**: Single-column touch layout with PWA install and browser Web Push notifications.
 {% endtab %}
 {% tab title="WeChat Mini Program" %}
-If your instance is linked to a WeChat Mini Program, scan to track habits, workouts, weight, study, expenses, journal entries, anniversaries, groups, and scoreboards natively in WeChat, synced in real time with your desktop and web apps.
+Scan your instance's Mini Program code to use Habits, Workouts, Weight, Study, Ledger, Journal, Anniversaries, Groups, and Scoreboards inside WeChat, synced live with your desktop and web apps under the same account.
 
 {% hint style="info" %}
-**Notes (Git Knowledge Base)** is excluded from the Mini Program build to keep the Mini Program fast and within bundle limits.
+**Notes (Git Knowledge Base)** is exclusive to desktop/mobile native apps and Web to keep the Mini Program lightweight.
 {% endhint %}
-{% endtab %}
-{% tab title="Local-Only + BYOS Vault" %}
-Prefer not to create an account on any server?
-
-1. Pick **Local-Only** on launch — all records persist locally on your device.
-2. Open **Settings → Data & Storage** anytime to export full backups or connect your **Unified BYOS Vault (WebDAV / S3)** with client-side AES-256-GCM encryption for both logs and journal photos.
 {% endtab %}
 {% endtabs %}
 
-## 2. Three Steps to Make It Yours
+## 2. Set Up Your Workspace
 
 {% stepper %}
 {% step %}
-### Enable Only the Apps You Need
+### Step 1: Enable the Apps You Want
 
-Open **Apps** from the sidebar or bottom bar and toggle on the modules you care about — **Git Notes**, **Paper Journal**, **Smart Ledger**, **Habit**, **Workout**, **Weight**, **Study**, **Anniversary**, **Off-Work Countdown**, **Group**, **Tally**, or any remote JSON module. Disabled apps stay invisible.
+Open **Apps** from the sidebar or bottom bar and toggle on only what you need (Notes, Journal, Ledger, Habit, Workout, etc.). Disabled apps stay completely out of sight.
 {% endstep %}
 
 {% step %}
-### Arrange Your Home Widgets
+### Step 2: Arrange Home Widgets
 
-Yoji never floods your home screen with unrequested cards. Click **Edit Home** to curate your own layout:
+Click **Edit Home** to tailor your daily dashboard:
 
-- **Display Widgets**: Ledger overview, weight trend, off-work countdown, daily progress, and group check-ins with semantic sizes (`small` / `medium` / `large`).
-- **Today's Items**: Explicitly pin the habits or workouts you want to see each day. Unpinning only changes home layout and never deletes historical records.
+- **Display Widgets**: Ledger summary, weight trend, off-work countdown, daily progress, and group check-ins in small / medium / large sizes.
+- **Today's Items**: Pin the specific habits or workouts you want to check off directly from Home.
 {% endstep %}
 
 {% step %}
-### Sign In or Configure Sync (Optional)
+### Step 3: Turn On Sync (Optional)
 
-When ready for cross-device sync or AI access, open **Settings → Account & Security**:
+When ready to sync across devices:
 
-- Sign in with **Username & Password**, **OAuth / OIDC** (GitHub, Linux.do, Gitee, QQ, Google, or any number of custom OIDC providers), **WeChat QR**, or **Device Code**.
-- Bind multiple sign-in methods to the same account, or switch anytime to your own self-hosted All-in-One backend under **Settings → Server & Connection**.
+- **Serverless Sync**: Open **Settings → Data & Storage** to connect your own WebDAV or S3 bucket with client-side E2EE (see [BYOS Vault Sync](guides/byos-vault.md)).
+- **Account Sync**: Open **Settings → Account & Security** to sign in via password, OAuth / custom OIDC, WeChat QR, or device code.
 {% endstep %}
 {% endstepper %}
 
-## 3. Everyday Tips
+## 3. Useful Everyday Settings
 
-- **Themes & Adaptive Dark Paper**: Switch between light, dark, and system themes — Journal paper palettes automatically adapt for comfortable night reading, and your preference syncs across devices.
-- **Remove ≠ Delete**: Removing a widget or unpinning an item from Home only updates layout; deleting records always requires explicit confirmation inside the module.
+- **Appearance**: Choose light, dark, or system theme under **Settings → Appearance** — Journal paper palettes adapt automatically for dark mode.
+- **Local Backups**: Export or restore full local snapshots anytime under **Settings → Data & Storage**, even in Local-Only mode.
 
-{% content-ref url="features/sync-privacy.md" %}
-[Data Privacy & Unified Storage (BYOS Vault)](features/sync-privacy.md)
+{% content-ref url="features/platforms.md" %}
+[Next: Clients & Connection Modes](features/platforms.md)
 {% endcontent-ref %}

@@ -1,80 +1,48 @@
 ---
 title: Daily Tracking & Growth
-description: How to use Habit, Workout (including Free Workout), Weight, Study, Anniversary, Off-Work Countdown, Group, and Tally.
+description: User guide for Habits, Workouts (including Free Workout), Weight trends, Study timer, Anniversaries, Off-Work Countdown, and the Growth Tree & milestones.
 icon: target
 ---
 
 # Daily Tracking & Growth
 
-Yoji provides a focused suite of independent daily apps that connect cleanly to a unified calendar and growth timeline without nagging streaks or cluttered feeds.
+Yoji includes a focused set of lightweight daily tracking modules. Enable only what you need under **Apps**; every log persists locally and rolls up calmly into your **Growth** view.
 
-## 1. Habit
-
-Build steady routines with low friction:
+## 1. Habits
 
 - **Flexible Schedules**: Daily, N times per day, specific weekdays, N times per week, or free-form (excluded from completion-rate denominators).
-- **Cycle Goals**: Set realistic targets such as "20 sessions in 30 days" instead of brittle all-or-nothing streaks.
-- **Today's Items & Reminders**: Pin key habits to Home for one-tap check-in and configure per-item reminders.
+- **Cycle Goals**: Set milestone targets (e.g., "20 sessions in 30 days") instead of fragile streak pressure.
+- **Home Pinning**: Pin high-frequency habits to Home's "Today's Items" for one-tap check-ins and per-item reminders.
 
-## 2. Workout & Free Workout
+## 2. Workouts & Free Workout
 
-Workout combines structured templates with a flexible "Move" goal where you pick the activity on the spot:
-
-- **Built-In Activity Types**: Running, Walking, Cycling, Swimming, Strength, Yoga, Ball Sports, Jump Rope, Hiking, and **Free Workout (`自由运动`)** for rowing, HIIT, elliptical, stretching, or mixed sessions.
-- **Activity-Specific Fields**: Distance and venue for runs, laps and stroke for swimming, sets and muscle groups for strength, elevation gain for hiking, counts for jump rope — plus duration, calories, and perceived effort (`easy` / `good` / `hard`).
-- **Automatic Weight Aggregation**: Logging your body weight inside a workout automatically feeds the **Weight** trend chart via the host's cross-module metric system (`metric: 'weight'`).
+- **Built-In Types**: Running, brisk walk, cycling, swimming, strength, yoga, ball sports, jump rope, hiking, and **Free Workout** (elliptical, rowing, stretching, mixed sessions).
+- **Sport-Specific Fields**: Distance/surface for running, laps/stroke for swimming, sets/muscle groups for strength, elevation gain for hiking, jumps for rope; plus shared duration, calories, and perceived effort.
+- **Automatic Weight Rollup**: Any weight entered during a workout automatically feeds the **Weight** trend via the shared `metric: 'weight'` pipeline.
 
 ## 3. Weight
 
-- Toggle seamlessly between `kg` and `jin`, synced with your account.
-- Multiple readings on the same day resolve to the latest reading rather than summing.
-- Includes a lightweight **Weight Trend** home widget that merges direct weigh-ins and workout weigh-ins.
+- Toggle between `kg` and `斤` with preference sync across devices.
+- Multiple entries on the same day resolve to the latest reading rather than summing.
+- Includes a lightweight Home trend widget showing rolling averages and long-term direction.
 
 ## 4. Study
 
-Designed for deliberate practice and lasting retention:
+- **Built-In Focus Timer**: Start, pause, and finish sessions with automatic minute capture.
+- **Topics & Notes**: Capture study topics, key takeaways, and excerpts — ready for AI-assisted Feynman review prompts.
 
-- **Built-In Focus Timer**: Start, pause, and finish a session to auto-fill elapsed minutes.
-- **Topic & Expression Notes**: Capture what you studied, key takeaways, and phrases; pair with the `yoji-study` AI Skill to turn logs into Feynman recall quizzes.
+## 5. Anniversaries & Off-Work Countdown
 
-## 5. Anniversary
+- **Anniversaries**: Supports both countdowns and days-since counters, solar/lunar calendars, and yearly/monthly recurrence.
+- **Off-Work Countdown**: Home widget with built-in holiday/workday adjustments, live countdowns to off-work, weekend, and payday, plus daily/monthly earnings estimate.
 
-- Track both **countdowns** (exams, trips, birthdays) and **elapsed days** (milestones, habits, work anniversaries).
-- Supports yearly and monthly recurrence and surfaces upcoming dates in cross-app reviews.
+## 6. Growth View & 20 Milestones
 
-## 6. More Lightweight Companions
+The **Growth** screen aggregates progress across enabled modules without punishment mechanics:
 
-<table data-view="cards">
-  <thead>
-    <tr>
-      <th>App</th>
-      <th>What It Does</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Off-Work Countdown</strong></td>
-      <td>Home widget calculating live countdowns to off-work time, weekends, and payday (accounting for statutory holidays and makeup workdays) plus estimated daily/monthly earnings.</td>
-    </tr>
-    <tr>
-      <td><strong>Group</strong></td>
-      <td>Create shared pacts with family or friends and bind existing items so everyone sees daily progress without exposing unrelated private data.</td>
-    </tr>
-    <tr>
-      <td><strong>Tally (Scoreboard)</strong></td>
-      <td>Real-time multiplayer scoring and optimal settlement for board games or matches, supporting both <strong>Cloud Rooms</strong> and <strong>Local LAN Mode</strong>.</td>
-    </tr>
-  </tbody>
-</table>
+- **Interactive Growth Tree**: Evolves across 8 stages (*Seed → Sprout → Twig → Sapling → Tree → Bloom → Fruit → Grove*) with gentle stage animations and preview nodes.
+- **20 Milestone Badges**: Unlock across total check-ins, longest streak, active days, and module breadth — recording personal bests with zero streak-break penalties.
 
-## 7. Growth Tree & 20 Milestone Badges
-
-The **Growth** page brings your daily records together into calm, non-judgmental milestones:
-
-- **Interactive Growth Tree & 8-Stage Roadmap**: Evolve from Seed to Sprout, Leaf, Pot, Tree, Bloom, Fruit, and Mini Forest, each with its own ambient nature effects (morning motes, drifting leaves, peach petals, fireflies). Tap the tree for an elastic rustle & sparkle burst, or click any roadmap node to preview any stage live.
-- **20 Milestone Badges**: Unlock badges naturally across four tracks — **Total Check-Ins (1 to 1,000)**, **Best Streak (3 to 100 days)**, **Active Days (7 to 365 days)**, and **Modules Explored (2 to 7 apps)** — offering both early encouragement and year-long companionship.
-- **Zero Streak-Shaming**: Yoji preserves your best records and milestones without punishing rest days.
-
-{% content-ref url="ledger.md" %}
-[Smart Ledger & Shared Budgets](ledger.md)
+{% content-ref url="collaboration.md" %}
+[Next: Collaboration: Groups & Scoreboards](collaboration.md)
 {% endcontent-ref %}

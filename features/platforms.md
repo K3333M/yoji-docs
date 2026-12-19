@@ -1,98 +1,52 @@
 ---
-title: 全端原生覆盖与多模式连接
-description: 基于 Tauri v2 打造的 macOS / Windows / Linux / Android / iOS 全端原生壳，配合 Web / PWA 与微信小程序；支持本地离线、直连自建 All-in-One 后端（免 CORS）与官方云三种模式随时切换。
+title: 客户端与连接模式
+description: 小有纪各平台客户端支持矩阵、功能差异、连接模式切换方法与原生端专属特性说明。
 icon: monitor
-tags:
-  - 跨端
-  - Tauri
-  - macOS
-  - Android
-  - iOS
 ---
 
-# 全端原生覆盖与多模式连接
+# 客户端与连接模式
 
-小有纪用**同一套代码底座**覆盖桌面端、移动端与在线端，让你无论在电脑前写长文文档、在手机上拍手帐与记一笔，还是在微信里顺手打卡，都享有统一、克制、原生顺滑的体验。
+小有纪基于同一套前端代码底座，配合 **Tauri v2** 原生壳与微信小程序编译目标，覆盖桌面端、移动端与浏览器端。
 
-## 1. 全端覆盖矩阵
+## 1. 平台支持矩阵
 
-<table data-view="cards">
-  <thead>
-    <tr>
-      <th>终端平台</th>
-      <th>技术方案与打包产物</th>
-      <th>适用场景</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>桌面端（macOS / Windows / Linux）</strong></td>
-      <td>基于 <strong>Tauri v2</strong> 原生轻壳，输出 macOS 双架构 <code>.dmg</code>（Apple Silicon + Intel）、Windows <code>.msi / .exe</code>、Linux <code>.AppImage / .deb</code>。</td>
-      <td>宽屏侧栏高效写作（Git 笔记、A5 手帐、账本对账）、原生系统图标、零浏览器标签页干扰。</td>
-    </tr>
-    <tr>
-      <td><strong>移动端（Android / iOS）</strong></td>
-      <td>基于 <strong>Tauri v2 Mobile</strong>，Android 提供分架构 <code>arm64-v8a</code> / <code>armeabi-v7a</code> APK，iOS 支持 Xcode 真机签名与 <code>.ipa</code>。</td>
-      <td>随手记账、打卡、拍照写手帐、防双指误缩放原生手感、移动端扫码登录自动识别设备类型。</td>
-    </tr>
-    <tr>
-      <td><strong>网页版 & 微信小程序</strong></td>
-      <td>同源响应式 <strong>Web / PWA</strong>（免安装即开即用）+ 轻量 <strong>微信小程序</strong>。</td>
-      <td>任意设备临时访问、微信生态高频打卡与共享分账。</td>
-    </tr>
-  </tbody>
-</table>
+| 平台 | 运行载体 | 分发格式 | 完整笔记 | 手帐 / 记账 / 日常 | 直连自建免 CORS |
+|---|---|---|---|---|---|
+| **macOS** | Tauri v2 原生客户端 | `.dmg`（Apple Silicon / Intel） | 支持 | 支持 | 支持 |
+| **Windows** | Tauri v2 原生客户端 | `.msi` / `.exe` | 支持 | 支持 | 支持 |
+| **Linux** | Tauri v2 原生客户端 | `.AppImage` / `.deb` | 支持 | 支持 | 支持 |
+| **Android** | Tauri v2 移动客户端 | 分架构 APK（`arm64-v8a` / `armeabi-v7a`） | 支持 | 支持 | 支持 |
+| **iOS** | Tauri v2 移动客户端 | Xcode 签名构建 / `.ipa` | 支持 | 支持 | 支持 |
+| **Web / PWA** | 现代桌面与移动浏览器 | 免安装同源站点 | 支持 | 支持 | 需同源或配置 CORS |
+| **微信小程序** | 微信客户端 | 扫码即用 | 不包含 | 支持 | 需配置合法域名 |
 
-## 2. 官方原生壳：三种连接模式随时切换
+## 2. 官方原生客户端的三种连接模式
 
-你不需要为了自建后端而自己重新编译一整套 App。下载官方发布的全端客户端后，首次启动即可在以下三种模式中自由选择，之后随时可以在 **「设置 → 服务与连接」** 中一键切换：
+自建用户**无需重新编译客户端**，直接使用官方发布的全端安装包即可连接自己的私有后端：
 
-{% stepper %}
-{% step %}
-### 模式一：纯本地离线（零账号、零服务器）
+1. **纯本地离线**：不连接任何远程服务器，记录仅保存于本机（可独立启用 BYOS Vault 同步至个人 WebDAV / S3）。
+2. **自建后端**：填写你自己部署的实例地址（公网域名或局域网 NAS IP/域名），客户端即刻切换为你的私有服务端。
+3. **官方托管服务**：使用官方提供的托管服务，零运维直接使用。
 
-所有数据只保存在当前设备本地存储中，不向任何服务器发起登录或同步请求；你依然可以随时配置自己的 **WebDAV / S3（BYOS Vault）** 进行端到端加密同步。
-{% endstep %}
+### 随时切换连接模式
 
-{% step %}
-### 模式二：直连你的自建 All-in-One 后端（推荐自建玩家）
+在客户端内进入 **「设置 → 服务与连接」**，随时可以：
 
-填入你自己部署的后端地址（例如 `https://yoji.example.com` 或内网 NAS 地址），原生客户端立即切换为你的专属私有 App。
+- 在「纯本地离线 / 自建后端 / 官方服务」三种模式间自由切换；
+- 修改自建服务器地址并测试连通性；
+- 切换模式前建议先完成本地备份或等待待上传队列清空，避免未同步记录残留。
 
-{% hint style="success" %}
-**原生端直连自建免配 CORS**：与浏览器不同，Tauri v2 原生客户端通过本地宿主网络桥接直连你的自建后端，无需在反向代理或后台反复折腾跨域（CORS）策略，内网自建开箱即连。
+## 3. 原生客户端专属优化
+
+- **原生宿主网络桥接**：Tauri v2 客户端访问自建后端与局域网 WebDAV / MinIO 时直接走宿主网络栈，绕过浏览器 CORS 跨域限制，家庭内网部署无需繁琐的反代跨域头配置。
+- **防误缩放锁定**：Android、iOS 及触控板环境全局禁用非预期的页面双指缩放，保留图片查看器内的局部放大手势，确保接近原生 App 的触控手感。
+- **按端识别的扫码登录**：移动端扫码授权登录其他设备时，确认页会精准展示目标终端类型（如 `macOS 桌面端`、`Windows 桌面端`、`Android 客户端`、`Web 网页版`），防止误授权。
+- **全端统一视觉与图标**：五大原生平台共享统一的圆角应用图标、深浅主题与骨架屏状态。
+
+{% hint style="info" %}
+如需自行签名或编译自定义客户端安装包，请参阅 [应用商店扩展与模块开发](../guides/module-dev.md) 中的全端构建与版本归档说明。
 {% endhint %}
-{% endstep %}
 
-{% step %}
-### 模式三：连接官方托管服务
-
-选择官方服务即可零运维体验全部云同步、协作账本、Git 笔记、手帐与远程 MCP 能力；未来任何一天想迁移到自建服务器，导出备份并切换地址即可平滑带走。
-{% endstep %}
-{% endstepper %}
-
-## 3. 原生细节打磨
-
-- **全端统一视觉与图标**：macOS、Windows、Linux、Android、iOS 统一使用同一套圆角微质感品牌图标与轻芽系深浅主题。
-- **防误触与原生交互**：全端（Android / iOS / 触控板）禁用非预期的页面双指缩放，保留图片查看器等局部缩放能力；骨架屏与深色主题严格对齐各端视口。
-- **扫码登录按端识别**：手机扫码登录桌面端或网页端时，确认页会精准展示当前待授权的终端类型（如 `macOS 桌面端`、`Windows 桌面端`、`Android 客户端`、`Web 网页版`），告别一律提示“Web 端”的困惑。
-
-## 4. 自行编译与标准化发版
-
-如果你希望自行签名、二次定制或为团队分发内网安装包，仓库已内置标准化的跨端构建脚本与版本归档体系：
-
-```bash
-# 查看或同步全端统一版本号（package.json / tauri.conf.json / Cargo.toml / Go 后端）
-pnpm version:sync 1.7.8
-
-# 编译并按版本号归档至 releases/v<ver>/（自动生成 SHA256SUMS.txt 与 manifest.json）
-pnpm build:tauri:macos
-pnpm build:tauri:android
-pnpm build:tauri:windows
-pnpm build:tauri:linux
-pnpm build:tauri:ios
-```
-
-{% content-ref url="../guides/self-host.md" %}
-[查看自建部署与客户端直连指南](../guides/self-host.md)
+{% content-ref url="notes.md" %}
+[下一步：知识库笔记（Notes）](notes.md)
 {% endcontent-ref %}

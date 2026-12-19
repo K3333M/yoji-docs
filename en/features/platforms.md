@@ -1,98 +1,48 @@
 ---
-title: Cross-Platform Native Clients
-description: Native Tauri v2 apps for macOS, Windows, Linux, Android, and iOS alongside Web/PWA and WeChat Mini Program — switch anytime between Local-Only, Self-Hosted (no CORS needed), and Official Cloud.
+title: Clients & Connection Modes
+description: Platform support matrix across macOS, Windows, Linux, Android, iOS, Web, and WeChat Mini Program, plus switching between Local-Only, Self-Hosted, and Cloud modes.
 icon: monitor
-tags:
-  - Cross-Platform
-  - Tauri
-  - macOS
-  - Android
-  - iOS
 ---
 
-# Cross-Platform Native Clients
+# Clients & Connection Modes
 
-Yoji runs across desktop, mobile, and web from a **single unified codebase**, giving you the same calm, responsive experience whether you are writing long-form docs on desktop, capturing journal photos on your phone, or logging a quick expense in WeChat.
+Yoji powers desktop, mobile, and web from a single frontend codebase paired with **Tauri v2** native shells and a WeChat Mini Program target.
 
-## 1. Platform Coverage Matrix
+## 1. Platform Support Matrix
 
-<table data-view="cards">
-  <thead>
-    <tr>
-      <th>Platform</th>
-      <th>Runtime & Artifacts</th>
-      <th>Best For</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Desktop (macOS / Windows / Linux)</strong></td>
-      <td>Lightweight <strong>Tauri v2</strong> native shell shipping macOS dual-arch <code>.dmg</code> (Apple Silicon + Intel), Windows <code>.msi / .exe</code>, and Linux <code>.AppImage / .deb</code>.</td>
-      <td>Widescreen Git Notes writing, A5 paper journaling, budget reconciliation, and distraction-free native windows.</td>
-    </tr>
-    <tr>
-      <td><strong>Mobile (Android / iOS)</strong></td>
-      <td><strong>Tauri v2 Mobile</strong> with split-ABI Android APKs (<code>arm64-v8a</code> / <code>armeabi-v7a</code>) and Xcode-signed iOS builds (<code>.ipa</code>).</td>
-      <td>On-the-go expenses, habits, photo journaling, pinch-zoom lock for native touch feel, and accurate device-type labels during QR sign-in.</td>
-    </tr>
-    <tr>
-      <td><strong>Web / PWA & WeChat Mini Program</strong></td>
-      <td>Same-origin responsive <strong>Web / PWA</strong> (zero install) + lightweight <strong>WeChat Mini Program</strong>.</td>
-      <td>Instant browser access on any machine and effortless check-ins or shared ledgers inside WeChat.</td>
-    </tr>
-  </tbody>
-</table>
+| Platform | Runtime | Packaging | Full Notes | Journal / Ledger / Daily | Self-Host Without CORS |
+|---|---|---|---|---|---|
+| **macOS** | Tauri v2 Native | `.dmg` (Apple Silicon / Intel) | Yes | Yes | Yes |
+| **Windows** | Tauri v2 Native | `.msi` / `.exe` | Yes | Yes | Yes |
+| **Linux** | Tauri v2 Native | `.AppImage` / `.deb` | Yes | Yes | Yes |
+| **Android** | Tauri v2 Mobile | Split-ABI APK (`arm64-v8a` / `armeabi-v7a`) | Yes | Yes | Yes |
+| **iOS** | Tauri v2 Mobile | Xcode signed build / `.ipa` | Yes | Yes | Yes |
+| **Web / PWA** | Modern Browser | Zero-install same-origin site | Yes | Yes | Same-origin or CORS allowlist |
+| **WeChat Mini Program** | WeChat | Scan to open | No | Yes | Allowed domain required |
 
-## 2. One Official Shell, Three Connection Modes
+## 2. Three Connection Modes in the Official Shell
 
-You never need to compile your own mobile or desktop app just to self-host Yoji. Install the official client, pick a mode on first launch, and switch anytime under **Settings → Server & Connection**:
+Self-hosters **never need to build custom client binaries** — install the official native app and select a mode on launch:
 
-{% stepper %}
-{% step %}
-### Local-Only (Zero Account, Zero Server)
+1. **Local-Only**: No backend server required; records stay on-device (optionally synced via BYOS WebDAV / S3).
+2. **Self-Hosted Backend**: Point to your own public domain or home LAN NAS address.
+3. **Official Cloud**: Use the managed service with zero server maintenance.
 
-All records stay strictly on your device. Whenever you want cross-device sync without a backend server, attach your own **WebDAV / S3 (BYOS Vault)** with client-side end-to-end encryption.
-{% endstep %}
+### Switching Modes Later
 
-{% step %}
-### Connect to Your Self-Hosted All-in-One Backend (Recommended for Self-Hosters)
+Open **Settings → Server & Connection** anytime to switch between Local-Only, Self-Hosted, and Official Cloud or test a new server URL. Back up locally or allow pending sync queues to flush before switching.
 
-Enter your self-hosted URL (e.g., `https://yoji.example.com` or a home LAN NAS address), and the official native shell becomes your private client immediately.
+## 3. Native Shell Highlights
 
-{% hint style="success" %}
-**Zero CORS Headaches on Native Clients**: Unlike browser origins, Tauri v2 native shells talk directly to your self-hosted backend via the native host bridge — no reverse-proxy CORS tuning needed.
+- **Direct Host Networking**: Tauri v2 talks to your self-hosted API and LAN WebDAV/MinIO via the native host bridge, eliminating browser CORS headaches.
+- **Pinch-Zoom Lock**: Global accidental viewport zoom is disabled across Android, iOS, and trackpads while preserving intentional zoom inside image viewers.
+- **Device-Aware QR Sign-In**: Scanning a QR code displays the exact target client (`macOS Desktop`, `Windows Desktop`, `Android App`, `Web Browser`, etc.).
+- **Unified Visual Identity**: Consistent adaptive app icon, themes, and skeleton loaders across all five native operating systems.
+
+{% hint style="info" %}
+To build and sign your own installers, see [App Store Extensions & Module Dev](../guides/module-dev.md).
 {% endhint %}
-{% endstep %}
 
-{% step %}
-### Connect to Official Hosted Cloud
-
-Start with zero server maintenance and full cloud sync, shared ledgers, Git Notes, Journal, and Remote MCP. If you move to self-hosting later, export your data and point the same app to your own URL.
-{% endstep %}
-{% endstepper %}
-
-## 3. Native Polish Across Every Device
-
-- **Unified Visual Identity**: Consistent adaptive app icon and Soft Growth light/dark palettes across macOS, Windows, Linux, Android, and iOS.
-- **Native Touch Behavior**: Accidental viewport pinch-to-zoom is locked globally on mobile/trackpad while preserving intentional zoom inside image viewers.
-- **Device-Aware QR Sign-In**: Scanning a QR code displays the exact target client (`macOS Desktop`, `Windows Desktop`, `Android App`, `Web Browser`, etc.) instead of a generic "Web" prompt.
-
-## 4. Standardized Self-Builds & Release Packaging
-
-Want to sign builds with your own certificates or distribute custom binaries? The repository includes unified version syncing and release archiving:
-
-```bash
-# Sync version across package.json, tauri.conf.json, Cargo.toml, and Go backend
-pnpm version:sync 1.7.8
-
-# Build and archive into releases/v<ver>/ with SHA256SUMS.txt & manifest.json
-pnpm build:tauri:macos
-pnpm build:tauri:android
-pnpm build:tauri:windows
-pnpm build:tauri:linux
-pnpm build:tauri:ios
-```
-
-{% content-ref url="../guides/self-host.md" %}
-[Read Self-Hosting & Native Client Connection Guide](../guides/self-host.md)
+{% content-ref url="notes.md" %}
+[Next: Git Knowledge Base (Notes)](notes.md)
 {% endcontent-ref %}
