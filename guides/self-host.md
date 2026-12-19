@@ -54,7 +54,7 @@ docker compose up -d
 
 ```bash
 curl http://127.0.0.1:18787/healthz
-# 返回 {"ok":true} 即表示就绪
+# 返回 {"ok":true,"version":"1.7.8"} 即表示就绪
 ```
 {% endstep %}
 
@@ -119,7 +119,19 @@ server {
 - **AI 记账识别**：在「应用 → 记账 → 记账识别」中填写任意 OpenAI 兼容接口（OpenAI / DeepSeek / 通义 / Ollama / vLLM 等）；如需本地离线识别，将 GGUF 模型放入 `./models/` 并执行 `docker compose --profile ai up -d`，随后在后台填入 `http://ocr:8000` 与 `http://llm:8080` 即可。
 - **其他 Git 笔记平台**：GitLab、自建 Gitea / Forgejo、Gitee 与通用 HTTPS Git 均无需后台配置，用户在网页端「笔记 → 账号与仓库」直接连接即可。
 
-## 4. 备份、恢复与版本升级
+## 4. 使用官方全端原生客户端直连你的自建服务
+
+自建后端上线后，你**无需自己重新编译桌面端或手机 App**：
+
+1. 直接安装小有纪官方发布的 **macOS / Windows / Linux / Android / iOS 原生客户端**（Tauri v2）。
+2. 首次启动时选择 **「连接我的自建服务」**，填入你的 `PUBLIC_URL`（如 `https://yoji.example.com` 或内网 NAS 地址）。
+3. 之后任何时候都可以在 **「设置 → 服务与连接」** 中重新切换为纯本地、其他自建实例或官方服务。
+
+{% hint style="success" %}
+原生客户端通过 Tauri 宿主网络桥接直连你的服务器，**无需额外配置浏览器 CORS 跨域白名单**；同一套客户端即可在所有设备上流畅使用笔记、手帐、记账与全部生活应用。
+{% endhint %}
+
+## 5. 备份、恢复与版本升级
 
 ```bash
 # 1. 数据库备份

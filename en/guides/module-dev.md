@@ -1,10 +1,10 @@
 ---
-title: Architecture & Module Development
-description: Understand Yoji's Module + Widget + Host runtime, hot-deployed declarative remote modules, and built-in module conventions.
+title: App Store Extensions & Module Development
+description: Understand Yoji's Module + Widget + Host runtime, hot-deployed declarative JSON remote modules, built-in module conventions, and Tauri v2 cross-platform release packaging.
 icon: terminal
 ---
 
-# Architecture & Module Development
+# App Store Extensions & Module Development
 
 Under the hood, Yoji is a **modular tracking runtime**: the host provides items, logs, schedules, goals, forms, sharded storage, and sync; each domain app lives as an isolated module communicating strictly through the runtime SDK.
 
@@ -22,12 +22,14 @@ Enforced automatically in CI by `scripts/check-boundaries.mjs`:
 `src/` is organized into 8 clean top-level semantic layers enforced automatically by `scripts/check-boundaries.mjs`:
 
 ```text
+apps/tauri/     # Tauri v2 native shell (macOS / Windows / Linux / Android / iOS)
+releases/       # Standardized release archives (releases/v<ver>/ + SHA256SUMS.txt & manifest.json)
 src/
 ├── ui/         # Pure visual design primitives & style tokens (zero store/business imports)
 ├── host/       # Responsive app shell, layout primitives & shared host containers
-├── engine/     # Core runtime SDK, domain logic, state stores & sync engine
-├── platform/   # Cross-platform adapters (Web H5 & WeChat Mini Program)
-├── modules/    # Isolated feature modules (Habit, Ledger, Workout, Notes, etc.)
+├── engine/     # Core runtime SDK, domain logic, unified Vault storage & sync engine
+├── platform/   # Cross-platform adapters (Web H5 / Tauri v2 native bridge / WeChat MP)
+├── modules/    # Isolated feature modules (Notes, Journal, Ledger, Habit, Workout, etc.)
 ├── pages/      # Main-bundle tab pages
 ├── subpages/   # Subpackage secondary pages
 └── static/     # Static assets
@@ -106,8 +108,13 @@ pnpm gen
 
 # 4. Run full CI verification (codegen, boundaries, types, lint, tests, bundle size)
 pnpm ci:check
+
+# 5. Sync version across platforms and archive native installers into releases/v<ver>/
+pnpm version:sync 1.7.8
+pnpm build:tauri:macos
+pnpm build:tauri:android
 ```
 
 {% hint style="info" %}
-For the complete `ModuleContext` contract, storage patterns, and testing conventions, refer to `docs/MODULES.md` and `docs/ARCHITECTURE.md` in the repository.
+For the full documentation hub, unified storage spec, multi-platform release guide, and `ModuleContext` contract, see `docs/README.md`, `docs/STORAGE.md`, `docs/RELEASE.md`, `docs/MODULES.md`, and `docs/ARCHITECTURE.md` in the source repository.
 {% endhint %}

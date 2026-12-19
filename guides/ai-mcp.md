@@ -1,12 +1,12 @@
 ---
 title: AI 助手与统一 MCP 接入
-description: 通过小有纪统一 Remote MCP（POST /mcp）内置云端实时指南（yoji_get_guide）、细粒度权限沙箱与全应用工具，让 Claude、Cursor、Antigravity 等助手协同记账、写笔记与做周月复盘。
+description: 通过小有纪统一 Remote MCP（POST /mcp，支持 OAuth 2.1 + PKCE 与细粒度令牌）、70+ 全应用工具（笔记、手帐、记账、健康生活）与云端活指南，让 Claude、Cursor、Antigravity 等助手无缝协同。
 icon: spark
 ---
 
 # AI 助手与统一 MCP 接入
 
-小有纪内置了 **平台级统一 Remote MCP 服务**（基于 Streamable HTTP / JSON-RPC 2.0），通过单一端点 `https://<你的小有纪域名>/mcp` 向主流 AI 客户端开放 **笔记、记账、健康与生活记录** 全部能力，无需在本地安装或运行任何 MCP 进程。
+小有纪内置了 **平台级统一 Remote MCP 服务**（基于 Streamable HTTP / JSON-RPC 2.0，兼容 **OAuth 2.1 + PKCE** 与个人访问令牌），通过单一端点 `https://<你的小有纪域名>/mcp` 向主流 AI 客户端开放 **笔记、手帐、记账、健康与生活记录** 70+ 项工具，无需在本地安装或运行任何 MCP 进程。
 
 {% hint style="success" %}
 **只接 MCP 即可开箱即用，无需强制下载本地 Skill**：服务端现已内置云端实时指南工具 `yoji_get_guide(topic)` 与原生资源 `yoji://guides/{topic}`。AI 平时保持极低上下文占用，真正需要写笔记、排版富内容语法、审账单或做复盘时会自动按需拉取服务端最新版指南，彻底告别手动下载和版本过期。
@@ -16,16 +16,20 @@ icon: spark
 
 {% stepper %}
 {% step %}
-### 创建个人访问令牌（PAT）
+### 方式 A：OAuth 2.1 一键登录（支持动态客户端注册的 AI 客户端推荐）
 
-打开网页版小有纪，进入 **笔记 → MCP 接入**（或在顶部工具栏点击 MCP 图标）：
+在支持 Remote MCP OAuth 2.1 的客户端（如 Claude、Cursor、Antigravity 等）中直接填入服务地址 `https://<你的小有纪域名>/mcp`，客户端会自动发现 `/.well-known/oauth-protected-resource` 与授权端点，弹出小有纪授权页勾选权限范围后即可完成接入，**无需手动复制令牌**。
+
+### 方式 B：创建个人访问令牌（PAT）
+
+打开小有纪，进入 **笔记 → MCP 接入**（或在顶部工具栏点击 MCP 图标）：
 
 1. 为令牌命名（例如 `Cursor 日常助手`、`AI 审阅写手` 或 `Claude 复盘专用`）。
 2. 选择三档细粒度权限：
    - **只读（`read`）**：仅允许查询、检索、巡检与统计复盘；
    - **仅写草稿（`draft`）**：可改草稿、上传资源、处理页内批注，**但严格禁止提交 Git、删书或改动公开分享**，最适合放手让 AI 改稿后由你逐块审阅；
-   - **完全读写（`write`）**：允许提交 Git、发布分享、记账、打卡与管理书籍。
-3. 按需勾选授权的应用模块（**全部应用 `*`** 或 **笔记 `notes`** / **记账 `ledger`** / **健康与生活 `life`** 任意组合），并可为笔记模块进一步勾选 **书籍空间白名单（`spaceIds`）**，把 AI 限制在指定几本书内。
+   - **完全读写（`write`）**：允许提交 Git、发布分享、写手帐、记账、打卡与管理书籍。
+3. 按需勾选授权的应用模块（**全部应用 `*`** 或 **笔记 `notes`** / **手帐 `journal`** / **记账 `ledger`** / **健康与生活 `life`** 任意组合），并可为笔记模块进一步勾选 **书籍空间白名单（`spaceIds`）**，把 AI 限制在指定几本书内。
 4. 点击创建并复制以 `yjn_` 开头的令牌（仅展示一次）。
 {% endstep %}
 
@@ -111,6 +115,17 @@ icon: spark
 | `life_list_anniversaries` / `life_add_anniversary` | 只读 / 读写 | 查看或新增纪念日与倒数日（支持阳历/农历与按年重复） |
 | `life_list_logs` / `life_delete_log` | 只读 / 读写 | 查询最近原始打卡明细，或按 ID 删除误记的运动/体重/习惯/学习记录 |
 | `life_overview` | 只读 | **一站式跨应用复盘聚合**：单次调用返回指定区间的收支、运动、体重、习惯、学习与近期纪念日全貌 |
+
+### 手帐模块（`journal_*`，12 个）
+
+| 工具 | 权限 | 用途 |
+|---|---|---|
+| `journal_list_books` / `journal_list_entries` | 只读 | 列出手帐本与按时间/手帐本筛选手帐条目 |
+| `journal_search` / `journal_on_this_day` | 只读 | 全文搜索手帐内容，或回顾「那年今日」的历年记录 |
+| `journal_stats` / `journal_summary` | 只读 | 汇总区间书写频率、字数、心情分布与手帐摘要，方便与周/月/年复盘联动 |
+| `journal_add_entry` / `journal_update_entry` | 读写 | 新建或修改手帐条目（支持日期、心情、天气、标签与正文） |
+| `journal_search_photos` / `journal_attach_photos` | 只读 / 读写 | 检索手帐照片库并将指定照片关联到对应手帐页 |
+| `journal_add_photo` / `journal_create_photo_upload_url` | 读写 | 直接上传照片，或签发一次性大尺寸照片直传上传券（零上下文膨胀） |
 
 ### 内置 MCP Prompts 与原生 Resources
 

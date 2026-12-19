@@ -3,22 +3,24 @@
 ## Meet Yoji
 
 * [What is Yoji](README.md)
-* [Design Philosophy & Advantages](philosophy.md)
+* [Design Philosophy & Five Core Strengths](philosophy.md)
+* [Cross-Platform Native Clients](features/platforms.md)
 
-## Capabilities
+## Flagship & Daily Apps
 
-* [Daily Tracking & Growth](features/daily-apps.md)
-* [Smart Ledger & Shared Budgets](features/ledger.md)
 * [Git Knowledge Base & Docs Site](features/notes.md)
   * [Notes Syntax & Block Showcase](features/notes-syntax.md)
-* [AI Assistant & Unified MCP](guides/ai-mcp.md)
+* [Paper Journal & Photo Diary](features/journal.md)
+* [Smart Ledger & Shared Budgets](features/ledger.md)
+* [Daily Tracking & Growth](features/daily-apps.md)
 
-## Getting Started
+## AI & Data Sovereignty
+
+* [AI Assistant & Unified MCP](guides/ai-mcp.md)
+* [Data Privacy & Unified Storage (BYOS Vault)](features/sync-privacy.md)
+
+## Getting Started & Extending
 
 * [3-Minute Quick Start](quickstart.md)
-* [Sync & Data Sovereignty](features/sync-privacy.md)
-
-## Self-Hosting & Extending
-
 * [Self-Hosting & Operations](guides/self-host.md)
-* [Architecture & Module Development](guides/module-dev.md)
+* [App Store Extensions & Module Development](guides/module-dev.md)

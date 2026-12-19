@@ -53,7 +53,7 @@ Database migrations run automatically on startup. After 5–10 seconds, verify:
 
 ```bash
 curl http://127.0.0.1:18787/healthz
-# Expected: {"ok":true}
+# Expected: {"ok":true,"version":"1.7.8"}
 ```
 {% endstep %}
 
@@ -118,7 +118,19 @@ All sensitive credentials saved in `/admin/` are encrypted at rest with AES-256-
 - **AI Receipt & Text Recognition**: Enter any OpenAI-compatible endpoint under **Apps → Ledger → Recognition**, or run `docker compose --profile ai up -d` with a local GGUF model in `./models/` and point to `http://ocr:8000` + `http://llm:8080`.
 - **Other Git Notes Platforms**: GitLab, self-hosted Gitea / Forgejo, Gitee, and generic HTTPS Git require zero server configuration — users connect directly from **Notes → Accounts & Repos**.
 
-## 4. Backup, Restore & Upgrades
+## 4. Connect Official Native Clients to Your Self-Hosted Server
+
+Once your self-hosted container is live, you **do not need to build your own desktop or mobile apps**:
+
+1. Install the official **macOS / Windows / Linux / Android / iOS** native app (Tauri v2).
+2. On first launch, choose **Connect to Self-Hosted Server** and enter your `PUBLIC_URL` (e.g., `https://yoji.example.com` or your home LAN address).
+3. Switch freely between Local-Only, Self-Hosted, or Official Cloud anytime under **Settings → Server & Connection**.
+
+{% hint style="success" %}
+Native clients talk to your server through Tauri's host networking bridge, so **no browser CORS allowlist tuning is needed** even for LAN/NAS instances.
+{% endhint %}
+
+## 5. Backup, Restore & Upgrades
 
 ```bash
 # Backup PostgreSQL

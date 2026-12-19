@@ -1,11 +1,13 @@
 ---
 title: 小有纪是什么
-description: 每天一点，小有所成。认识小有纪（Yoji）——轻量、克制、可私有化部署的个人成长与生活记录平台。
+description: 每天一点，小有所成。认识小有纪（Yoji）——数据私有化、全端原生覆盖、集 Git 知识库笔记与 A5 图文手帐于一体、支持应用商店式扩展与 AI 统一 MCP 无缝接入的个人生活与知识工作台。
 icon: book
 tags:
   - Yoji
-  - 个人成长
-  - 私有化部署
+  - 数据私有化
+  - 全端原生
+  - 手帐
+  - 笔记
   - MCP
 ---
 
@@ -13,39 +15,43 @@ tags:
 
 > 每天一点，小有所成。 / Little steps, lasting growth.
 
-**小有纪（Yoji）** 是一个轻量、克制、可私有化部署的**个人成长与生活记录平台**，原生支持 **网页版（桌面宽屏 + 移动 PWA）** 与 **微信小程序**。
+**小有纪（Yoji）** 是一个强调 **数据私有化、全端原生覆盖、重磅双旗舰应用（Git 笔记 & A5 图文手帐）、应用商店式热扩展与 AI 无缝接入** 的个人成长、生活记录与知识工作台。
 
-它把日常高频却常常分散在多个 App 里的记录——**习惯打卡、运动与体重、专注学习、智能记账与共享分账、纪念日、下班倒计时、约定小组、多人计分板，以及基于真实 Git 仓库的知识库与公开文档站**——统一在「应用 + 小组件 + 宿主」运行时中，让你<mark>免登录即可离线使用，登录或自建即可多端加密同步、多人协作并与 AI 助手深度联动</mark>。
+它用同一套工程底座覆盖 **macOS / Windows / Linux / Android / iOS 原生客户端（Tauri v2）**、**网页版（桌面宽屏 + 移动 PWA）** 与 **微信小程序**，让你<mark>免登录即可离线使用，官方全端壳可随时直连自己的 All-in-One 私有后端或 BYOS 加密云盘，并与 Claude / Cursor / Antigravity 等 AI 助手通过统一 MCP 深度协同</mark>。
 
 {% hint style="info" %}
 你正在阅读的这份官方文档，本身就是通过小有纪 **笔记模块** 编写、与 Git 仓库双向同步并由内置 SSR 引擎直接发布的公开文档站。
 {% endhint %}
 
-## 核心能力一览
+## 五大核心亮点
 
 <table data-view="cards">
   <thead>
     <tr>
-      <th>板块</th>
-      <th>能为你做什么</th>
+      <th>核心亮点</th>
+      <th>为什么值得托付十年数据</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>日常记录与成长</strong></td>
-      <td>习惯、运动（含自由运动）、体重、学习计时、纪念日、下班倒计时、约定小组与多人计分板；成长页以互动小树、8 阶段路线与 20 枚里程碑温和呈现你的坚持。</td>
+      <td><strong>数据私有化（L0–L4 自由选择）</strong></td>
+      <td>纯本地离线、统一 <strong>BYOS Vault（WebDAV / S3 + 客户端 AES-256-GCM 端到端加密）</strong>、三分钟 Docker All-in-One 自建，以及原生 Git 仓库与 Immich 私有相册直连；支持免密家人空间分享，随时一键迁移。</td>
     </tr>
     <tr>
-      <td><strong>智能记账与分账</strong></td>
-      <td>计算器键盘速记、一句话解析、截图 OCR + LLM 批量识别（支持离线模型）与公众号记账；覆盖多账本、账户转账、预算、周期账与多人共享分账。</td>
+      <td><strong>全端原生覆盖</strong></td>
+      <td>基于 <strong>Tauri v2</strong> 提供 macOS / Windows / Linux / Android / iOS 全端轻壳，搭配 Web / PWA 与微信小程序；官方壳支持「纯本地 / 自建后端（免配 CORS）/ 官方云」随时一键切换。</td>
     </tr>
     <tr>
-      <td><strong>Git 知识库与文档站</strong></td>
-      <td>双向对接 GitHub（App 一键授权）、GitLab、Gitea / Forgejo、Gitee 与通用 Git；支持安全草稿、GitBook 富内容块、<code>LANGS.md</code> 多语言与极速 SSR 公开分享。</td>
+      <td><strong>双旗舰重磅应用：笔记 & 手帐</strong></td>
+      <td><strong>Git 知识库笔记</strong>（GitBook 富内容块、安全草稿、<code>LANGS.md</code> 多语言、SSR 公开站）与 <strong>A5 纸面图文手帐</strong>（5 套纸张色板 + 深色纸面适配、照片流、那年今日、年度回顾）双核驱动。</td>
     </tr>
     <tr>
-      <td><strong>AI 助手与统一 MCP</strong></td>
-      <td>单一 Remote MCP 端点（<code>POST /mcp</code>）贯通笔记、记账与健康生活记录，按应用细粒度授权，配套 5 套官方方法论 Skill。</td>
+      <td><strong>应用商店式拓展</strong></td>
+      <td>习惯、运动、体重、学习、智能记账与共享分账、纪念日、小组、计分板按需启停；支持后台提交<strong>声明式 JSON 零代码热上架</strong>新应用，或用 TypeScript SDK 开发隔离内置模块。</td>
+    </tr>
+    <tr>
+      <td><strong>AI 无缝接入</strong></td>
+      <td>统一 Remote MCP（<code>POST /mcp</code>，支持 OAuth 2.1 + PKCE 与细粒度令牌）开放 70+ 工具贯通笔记、手帐、记账与健康生活；每本公开文档原生输出 <code>llms.txt</code> 与只读 MCP；记账支持任意 OpenAI 兼容 API 或本地离线 OCR + LLM。</td>
     </tr>
   </tbody>
 </table>
@@ -53,22 +59,22 @@ tags:
 ## 怎么开始用？
 
 {% tabs %}
-{% tab title="日常使用者（0 门槛）" %}
-1. 打开网页版直接点击「进入应用」，免登录即可本地记录。
-2. 在 **「应用」** 中按需启用关心的模块，点击首页 **「编辑首页」** 自由编排小组件与「今日小事」。
-3. 需要多端同步或协作时，支持账号密码、第三方 OAuth / 多自定义 OIDC、微信扫码登录，也支持不注册账号直接绑定自己的 **WebDAV / S3（BYOS）** 端到端加密同步。
+{% tab title="全端原生 / 网页版（0 门槛）" %}
+1. 下载对应平台客户端（macOS / Windows / Linux / Android / iOS）或直接打开网页版，首次启动即可选择 **本地离线 / 直连自建 / 官方云**。
+2. 在 **「应用」** 中按需启用笔记、手帐、记账、习惯、运动等模块，点击首页 **「编辑首页」** 自由编排小组件。
+3. 随时在「设置 → 数据与存储」中绑定自己的 **WebDAV / S3（统一 BYOS Vault）** 开启零知识端到端加密同步，或在「服务与连接」中切换为你的自建后端。
 {% endtab %}
-{% tab title="AI 助手联动（MCP）" %}
-1. 在网页版 **「笔记 → MCP 接入」** 创建带读写权限与模块范围的个人访问令牌（`yjn_...`）。
-2. 将 `https://<你的域名>/mcp` 接入 Claude、Cursor、Antigravity、Windsurf 等客户端。
-3. 直接在本站下载 **[全部 5 套官方 Skill 打包（`yoji-skills.zip`）](/docs/~skills/yoji-skills.zip)**（或前往 [AI 助手与统一 MCP](guides/ai-mcp.md) 按需单独下载），让 AI 按方法论协同记账、写书翻译与生成周/月复盘。
+{% tab title="AI 助手联动（统一 MCP）" %}
+1. 在支持 OAuth 2.1 的 AI 客户端中直接填写 `https://<你的域名>/mcp` 一键授权，或在 **「笔记 → MCP 接入」** 创建细粒度个人访问令牌（`yjn_...`）。
+2. 即可让 Claude、Cursor、Antigravity 协同写书翻译、记录手帐与照片、批量记账审预算，以及生成基于真实数据的周/月复盘。
+3. 服务端内置云端活指南 `yoji_get_guide`，也可按需下载 **[全部 5 套官方 Skill 打包（`yoji-skills.zip`）](/docs/~skills/yoji-skills.zip)**。
 {% endtab %}
-{% tab title="私有化部署（3 分钟）" %}
-1. 任意支持 Docker Compose v2 的 1C1G VPS 或家庭 NAS 均可流畅运行。
+{% tab title="三分钟私有化部署" %}
+1. 任意支持 Docker Compose v2 的 1C1G VPS 或家用 NAS 均可流畅运行（基础常驻内存 `< 150 MB`）。
 2. 克隆仓库并在 `.env` 中仅填写 **3 个必填项**（`POSTGRES_PASSWORD`、`JWT_SECRET`、`PUBLIC_URL`），执行 `docker compose up -d`。
-3. 浏览器打开 `/admin/` 初始化首个管理员，在 **「第三方集成」** 与 **「站点配置」** 中在线热配置。
+3. 浏览器打开 `/admin/` 初始化首个管理员，随后即可用官方 macOS / Android / iOS / Web 壳直接填入你的域名连接（原生端直连免配 CORS）。
 {% endtab %}
-{% tab title="开发者（扩展模块）" %}
+{% tab title="应用商店与开发者扩展" %}
 - **零代码热上架**：在后台提交声明式 JSON，无需重新编译客户端即可动态下发新记录应用。
 - **内置模块开发**：在 `src/modules/<id>/` 按标准清单新增应用，`pnpm gen` 自动生成路由与注册表，`pnpm ci:check` 一键校验架构边界与包体积。
 {% endtab %}
@@ -78,21 +84,20 @@ tags:
 
 ```mermaid
 flowchart LR
-    U["用户终端<br/>网页版（桌面 / PWA） · 微信小程序"] --> H["小有纪宿主运行时<br/>首页小组件 · 离线分片存储 · 同步队列"]
-    H --> M1["日常记录与成长<br/>习惯 · 运动 · 体重 · 学习 · 纪念日 · 计分 · 小组"]
-    H --> M2["智能记账<br/>多账本 · AI 识别 · 共享分账 · 公众号"]
-    H --> M3["Git 知识库<br/>安全草稿 · LANGS.md · 公开文档站"]
-    H -->|HTTPS 增量同步| API["Go All-in-One 后端<br/>API · /admin · /s 公开站"]
-    H -->|E2EE AES-256-GCM| BYOS["自有云盘<br/>WebDAV / S3"]
-    AI["AI 助手<br/>Claude / Cursor / Antigravity"] -->|Streamable HTTP| MCP["统一 Remote MCP<br/>POST /mcp"]
+    U["全端客户端<br/>Tauri v2 (macOS/Win/Linux/Android/iOS)<br/>Web PWA · 微信小程序"] --> H["小有纪宿主运行时<br/>应用商店 · 首页小组件 · 本地分片 · 同步队列"]
+    H --> F1["旗舰应用<br/>Git 知识库笔记 · A5 图文手帐"]
+    H --> F2["生活与效率应用<br/>智能记账 · 习惯 · 运动 · 体重 · 学习 · 纪念日 · 小组 · 远程模块"]
+    H -->|原生直连 / HTTPS 增量同步| API["Go All-in-One 后端<br/>API · /admin · /docs · /s 公开站"]
+    H -->|统一 BYOS Vault (E2EE)| BYOS["自有存储与相册<br/>WebDAV / S3 / Immich"]
+    AI["AI 助手<br/>Claude / Cursor / Antigravity"] -->|OAuth 2.1 / Bearer| MCP["统一 Remote MCP<br/>POST /mcp (70+ 工具)"]
     MCP --> API
     API --> DB["PostgreSQL 16"]
     API <--> GIT["Git 平台<br/>GitHub / Gitea / GitLab / Gitee"]
 ```
 
-## 文档导览
+## 系统文档导览
 
-- **认识小有纪**：继续阅读 [设计理念与优势](philosophy.md)，了解「轻芽系」设计原则与差异化优势。
-- **能做什么**：按需浏览 [日常记录与成长](features/daily-apps.md)、[智能记账与分账](features/ledger.md)、[Git 知识库与文档站](features/notes.md) 与 [AI 助手与统一 MCP](guides/ai-mcp.md)。
-- **怎么用**：查看 [三分钟快速上手](quickstart.md) 与 [数据同步与隐私自主](features/sync-privacy.md)。
-- **自建与扩展**：参阅 [私有化部署与运维](guides/self-host.md) 与 [应用架构与模块开发](guides/module-dev.md)。
+- **认识小有纪**：[设计理念与五大优势](philosophy.md) · [全端原生覆盖与多模式连接](features/platforms.md)
+- **重磅应用与日常能力**：[Git 知识库与文档站](features/notes.md) · [图文手帐与纸面日记](features/journal.md) · [智能记账与分账](features/ledger.md) · [日常记录与成长](features/daily-apps.md)
+- **AI 与数据主权**：[AI 助手与统一 MCP](guides/ai-mcp.md) · [数据私有化与统一存储（BYOS Vault）](features/sync-privacy.md)
+- **上手与自建扩展**：[三分钟快速上手](quickstart.md) · [私有化部署与运维](guides/self-host.md) · [应用商店扩展与模块开发](guides/module-dev.md)

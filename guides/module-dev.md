@@ -1,10 +1,10 @@
 ---
-title: 应用架构与模块开发
-description: 了解小有纪的「应用 + 小组件 + 宿主」运行时架构、声明式远程模块热上架与内置模块开发规范。
+title: 应用商店扩展与模块开发
+description: 了解小有纪的「应用 + 小组件 + 宿主」运行时架构、应用商店声明式 JSON 热上架、内置模块开发与全端 Tauri v2 编译发布流水线。
 icon: terminal
 ---
 
-# 应用架构与模块开发
+# 应用商店扩展与模块开发
 
 小有纪在工程上是一个**模块化记录运行时**：宿主只提供条目、记录、计划、目标、统计、表单、本地分片存储与多端同步；具体记录方式由一个个完全隔离的应用模块提供。
 
@@ -22,12 +22,14 @@ icon: terminal
 `src/` 严格划分为 8 个职责清晰的顶层目录，由 `scripts/check-boundaries.mjs` 自动拦截跨层反向依赖：
 
 ```text
+apps/tauri/     # Tauri v2 全端原生壳（macOS / Windows / Linux / Android / iOS）
+releases/       # 标准化发版产物归档（按 v<ver>/ 自动生成 SHA256SUMS.txt & manifest.json）
 src/
 ├── ui/         # 纯展示设计原语与样式令牌（不依赖业务、Store 或平台）
 ├── host/       # 宿主外壳、宽屏布局与通用业务容器
-├── engine/     # 核心运行时 SDK、领域逻辑、状态存储与同步引擎
-├── platform/   # 跨端适配层（H5 / 微信小程序网络、存储、通知、视口）
-├── modules/    # 完全隔离的功能模块（习惯、记账、运动、笔记等）
+├── engine/     # 核心运行时 SDK、领域逻辑、状态存储（含统一 Vault 适配器）与同步引擎
+├── platform/   # 跨端适配层（Web H5 / Tauri v2 原生桥接 / 微信小程序）
+├── modules/    # 完全隔离的功能模块（笔记、手帐、记账、习惯、运动等）
 ├── pages/      # 主包 Tab 页面
 ├── subpages/   # 独立分包二级页面
 └── static/     # 静态资源
@@ -106,8 +108,13 @@ pnpm gen
 
 # 4. 运行与 CI 一致的完整质量检查（代码生成、架构边界、类型、Lint、单测、包体积）
 pnpm ci:check
+
+# 5. 同步全端版本号并编译归档各平台原生安装包至 releases/v<ver>/
+pnpm version:sync 1.7.8
+pnpm build:tauri:macos
+pnpm build:tauri:android
 ```
 
 {% hint style="info" %}
-关于完整的 `ModuleContext` 契约、分包体积预算、存储选型与测试规范，可参阅源码仓库中的 `docs/MODULES.md` 与 `docs/ARCHITECTURE.md`。
+关于完整的系统文档地图、统一存储架构、多端发版清单与 `ModuleContext` 契约，可参阅源码仓库中的 `docs/README.md`、`docs/STORAGE.md`、`docs/RELEASE.md`、`docs/MODULES.md` 与 `docs/ARCHITECTURE.md`。
 {% endhint %}

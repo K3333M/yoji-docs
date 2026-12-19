@@ -1,12 +1,12 @@
 ---
 title: AI Assistant & Unified MCP
-description: Connect Claude, Cursor, or Antigravity to Yoji via the unified Remote MCP endpoint (POST /mcp) with built-in live guides (yoji_get_guide), scoped sandboxes, and full-app tools.
+description: Connect Claude, Cursor, or Antigravity to Yoji via the unified Remote MCP endpoint (POST /mcp) with OAuth 2.1 + PKCE or scoped PATs, 70+ tools across Notes, Journal, Ledger, and Life, plus built-in live guides.
 icon: spark
 ---
 
 # AI Assistant & Unified MCP
 
-Yoji includes a **platform-wide Unified Remote MCP server** (Streamable HTTP / JSON-RPC 2.0) at a single endpoint — `https://<your-yoji-domain>/mcp` — exposing **Notes, Ledger, and Health/Life** tools with zero local MCP daemon setup.
+Yoji includes a **platform-wide Unified Remote MCP server** (Streamable HTTP / JSON-RPC 2.0 with **OAuth 2.1 + PKCE** and scoped PAT auth) at a single endpoint — `https://<your-yoji-domain>/mcp` — exposing 70+ tools across **Notes, Journal, Ledger, and Health/Life** with zero local MCP daemon setup.
 
 {% hint style="success" %}
 **Zero-Download Built-In Guides**: Connecting `/mcp` alone is self-sufficient. The server natively exposes `yoji_get_guide(topic)` and MCP Resource `yoji://guides/{topic}` so your AI pulls the latest writing, rich-syntax, finance, and review guidelines on demand — zero idle token bloat and never out of date.
@@ -16,16 +16,20 @@ Yoji includes a **platform-wide Unified Remote MCP server** (Streamable HTTP / J
 
 {% stepper %}
 {% step %}
-### Create a Personal Access Token (PAT)
+### Option A: One-Click OAuth 2.1 Sign-In (Recommended)
 
-In the Web App, open **Notes → MCP Access**:
+In MCP clients supporting OAuth 2.1 + Dynamic Client Registration (Claude, Cursor, Antigravity, etc.), simply enter `https://<your-yoji-domain>/mcp`. Your client discovers `/.well-known/oauth-protected-resource` automatically and opens Yoji's consent screen — **no manual token copying needed**.
+
+### Option B: Create a Personal Access Token (PAT)
+
+Open **Notes → MCP Access**:
 
 1. Give the token a clear name (e.g., `Cursor Daily Assistant`, `AI Draft Editor`, or `Weekly Review Read-Only`).
 2. Choose from three permission tiers:
    - **Read-only (`read`)**: Query, search, lint, and run analytics/reviews;
    - **Draft-only (`draft`)**: Edit drafts, upload assets, and resolve in-page AI comments — **strictly blocked from Git commits, deleting books, or changing public shares**;
-   - **Read & Write (`write`)**: Full Git commits, publishing/cloning shares, logging bills, and check-ins.
-3. Select authorized app modules (**All Apps `*`** or any subset of `notes`, `ledger`, `life`), plus an optional **Book Whitelist (`spaceIds`)** to sandbox the token to specific books.
+   - **Read & Write (`write`)**: Full Git commits, publishing/cloning shares, writing journal entries, logging bills, and check-ins.
+3. Select authorized app modules (**All Apps `*`** or any subset of `notes`, `journal`, `ledger`, `life`), plus an optional **Book Whitelist (`spaceIds`)** to sandbox the token to specific books.
 4. Copy the generated `yjn_...` token (shown once).
 {% endstep %}
 
@@ -111,6 +115,17 @@ Every tool carries a module prefix, and tokens automatically filter out unauthor
 | `life_list_anniversaries` / `life_add_anniversary` | Read / Write | Inspect or create anniversaries & countdowns (solar or lunar) |
 | `life_list_logs` / `life_delete_log` | Read / Write | List recent raw check-in logs or delete erroneous workout/weight/habit/study logs |
 | `life_overview` | Read | **Cross-app review aggregator**: fetch ledger, workouts, weight, habits, study, and upcoming anniversaries in one call |
+
+### Journal (`journal_*`, 12)
+
+| Tool | Access | Purpose |
+|---|---|---|
+| `journal_list_books` / `journal_list_entries` | Read | List journal books and filter entries by book or date range |
+| `journal_search` / `journal_on_this_day` | Read | Full-text search across journal entries or resurface "On This Day" memories |
+| `journal_stats` / `journal_summary` | Read | Aggregate writing frequency, mood distribution, and period summaries for reviews |
+| `journal_add_entry` / `journal_update_entry` | Write | Create or edit paper journal entries (date, mood, weather, tags, content) |
+| `journal_search_photos` / `journal_attach_photos` | Read / Write | Search your photo stream and attach photos to journal entries |
+| `journal_add_photo` / `journal_create_photo_upload_url` | Write | Upload photos directly or issue a one-time direct upload URL for high-res images |
 
 ### Built-In MCP Prompts & Native Resources
 
